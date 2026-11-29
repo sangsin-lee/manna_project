@@ -2061,6 +2061,40 @@
         "완숙 통조림콩 사용",
         "밥 준비 기준 30분"
       ]
+    },
+    {
+      "date": "2026-11-29",
+      "recipeSlug": "valais-inspired-potato-raclette",
+      "title": "발레주식 가을감자 라클렛",
+      "canonicalDish": "Raclette du Valais with potatoes",
+      "aliases": [
+        "라클레트",
+        "감자 라클렛",
+        "Valais raclette"
+      ],
+      "keyIngredients": [
+        "감자",
+        "라클렛 치즈",
+        "오이피클"
+      ],
+      "method": "감자를 삶아 쪼개고, 별도 팬에서 한 사람 몫씩 녹인 치즈를 감자 단면에 밀어 얹는다.",
+      "selectionReason": "11월에 수확하는 국내 가을감자와 녹인 치즈로 발레주의 따뜻한 저녁 식탁을 차립니다.",
+      "videoIdea": "팬을 기울여 반짝이는 치즈를 감자 위로 밀어 내리는 순간을 가까이에서 담습니다.",
+      "duplicateReview": "기존 퐁뒤는 치즈 냄비에 빵을 찍고, 알리고는 으깬 감자에 치즈를 섞어 늘입니다. 라클렛은 따로 익힌 감자에 녹인 치즈를 한 겹씩 얹습니다. 기존 식문화 글에 언급되었으나 독립 레시피는 없었습니다.",
+      "research": {
+        "checkedAt": "2026-11-29",
+        "seasonalNote": "발레주에서는 숙성 치즈로 라클렛을 사계절 즐깁니다. 국내에서는 제주와 남부 해안의 가을감자를 11월에 수확합니다. 다른 작형과 저장 감자도 있어 연중 만들 수 있습니다. 외식업협회의 세계 가정식 전망을 선정에 참고했습니다.",
+        "sources": [
+          "https://discover.valais.ch/hubfs/Brochures/Brochure%20Restaurants%20Saveurs%20du%20Valais%20EN.pdf?hsLang=en",
+          "https://www.nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?cntntsNo=30699&menuId=PS00087&sKidofcomdtySeCode=210005&totalSearchYn=Y",
+          "https://www.foodsafety.gov/food-poisoning/bacteria-and-viruses",
+          "https://www.restaurant.org/research-and-media/research/research-reports/whats-hot-food-beverage-trends"
+        ]
+      },
+      "preparationLabels": [
+        "전용 그릴 없이",
+        "작은 팬 한 개"
+      ]
     }
   ]
 }

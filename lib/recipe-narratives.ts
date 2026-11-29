@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "valais-inspired-potato-raclette": narrative(
+    ["발레의 불가에서 녹인 치즈","발레주 관광 자료에는 이 지역에서 녹인 치즈를 먹었다는 기록이 적어도 1574년까지 거슬러 올라간다고 나옵니다. 커다란 치즈 덩이의 자른 면을 불 가까이 대고, 열을 받아 말랑해진 겉층부터 접시로 긁어 냅니다."],
+    ["한 번에 한 접시씩","발레에서는 삶은 감자와 작은 오이피클, 절인 양파 등을 식탁에 올립니다. 한 사람이 막 녹인 치즈를 받아 먹는 동안 다음 몫이 익습니다. 집에서도 작은 팬에 치즈를 나눠 녹이면 그 속도에 맞춰 먹을 수 있습니다."],
+    ["치즈가 감자의 틈을 채울 때","칼로 반듯하게 자르는 대신 포크로 감자를 벌려 보세요. 부스러진 단면에 치즈가 걸려 한 입에 함께 떠집니다. 따뜻하고 짭짤한 한 입 뒤에 차가운 피클을 씹으면 입안에 산뜻한 신맛이 남습니다."],
+    [{"label":"발레주 관광청 · 라클렛의 역사와 식탁","url":"https://discover.valais.ch/hubfs/Brochures/Brochure%20Restaurants%20Saveurs%20du%20Valais%20EN.pdf?hsLang=en"},{"label":"농촌진흥청 농사로 · 국내 감자의 작형별 수확기","url":"https://www.nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?cntntsNo=30699&menuId=PS00087&sKidofcomdtySeCode=210005&totalSearchYn=Y"}],
+  ),
   "new-orleans-red-beans-and-rice": narrative(
     ["빨래하던 월요일의 냄비","뉴올리언스에서는 월요일에 빨래를 하는 동안 붉은콩 냄비를 약한 불에 올려 두곤 했습니다. 손이 바쁜 날에도 천천히 익힐 수 있는 음식이어서 오늘날까지 월요일 식탁과 식당 메뉴에 남아 있습니다."],
     ["집집마다 다른 돼지고기 한 조각","어떤 집은 햄 뼈를, 어떤 집은 소시지를 넣어 콩에 짭짤한 맛을 냅니다. 여기서는 완숙 콩과 훈제 소시지를 써서 오래 끓이는 과정을 줄이고 양파·피망·셀러리를 충분히 볶아 향을 냅니다."],

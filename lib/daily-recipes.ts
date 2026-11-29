@@ -5,6 +5,98 @@ import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buck
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
   {
+    "slug": "valais-inspired-potato-raclette",
+    "title": "발레주식 가을감자 라클렛",
+    "country": "switzerland",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "김이 오르는 감자를 갈라 작은 팬에서 막 녹인 치즈를 한 겹 덮습니다. 포슬한 감자와 짭짤한 치즈 사이에 아삭한 오이피클을 한 입씩 곁들입니다.",
+    "culturalNote": "발레주의 라클렛 식탁을 작은 프라이팬으로 옮긴 2인용 가정식입니다.",
+    "localTable": {
+      "region": "스위스 · 발레주",
+      "ingredient": "발레주의 라클렛 치즈 · 국내 가을감자",
+      "season": "현지 라클렛은 연중 · 국내 가을감자는 11월 수확",
+      "note": "발레주에서는 숙성 치즈로 라클렛을 사계절 즐깁니다. 국내에서는 제주와 남부 해안의 가을감자를 11월에 수확합니다. 다른 작형과 저장 감자도 있어 연중 만들 수 있습니다."
+    },
+    "cookingTime": 35,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "VALAIS / RACLETTE",
+    "visualCaption": "치즈의 황금빛과 알프스 능선에서 영감 받은 등고선",
+    "keywords": [
+      "스위스",
+      "발레주",
+      "감자",
+      "라클렛",
+      "치즈"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "2인분 장보기와 사용량",
+        "items": [
+          "감자 1봉 → 600g, 지름 4cm 안팎으로 맞추기",
+          "라클렛 치즈 또는 어린 고다 치즈 1팩 → 180g, 얇게 썰기",
+          "오이피클 1병 → 물기를 뺀 피클 80g",
+          "통후추 1통 → 두 꼬집, 삶는 물 약 1L"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "감자를 같은 크기로 삶기",
+        "description": "감자를 깨끗이 문질러 씻고 큰 것은 반으로 자릅니다. 냄비에 담고 찬물을 잠길 만큼 부어 끓입니다. 끓기 시작하면 중불에서 15~20분, 꼬치가 가운데까지 가볍게 들어갈 때까지 삶습니다."
+      },
+      {
+        "title": "감자는 따뜻하게, 피클은 차게 준비하기",
+        "description": "감자를 건져 물기를 날리고 뚜껑을 덮어 둡니다. 피클은 물기를 빼서 먹기 좋게 썹니다. 감자 몇 조각을 접시에 담고 포크로 살짝 벌려 치즈가 머물 자리를 만듭니다."
+      },
+      {
+        "title": "작은 팬에서 치즈 한 겹 녹이기",
+        "description": "작은 논스틱 팬에 치즈 45g을 한 겹 깔고 약불에 올립니다. 1~2분 뒤 가운데까지 부드러워져 표면이 반짝이면 불에서 내립니다. 기름이 분리될 때까지 기다리지 마세요."
+      },
+      {
+        "title": "감자 위로 밀어 바로 먹기",
+        "description": "팬을 감자 가까이 기울이고 실리콘 주걱으로 치즈를 밀어 단면을 덮습니다. 후추와 피클을 곁들입니다. 남은 감자를 따뜻하게 두고 치즈를 세 번 더 녹여 둘이 번갈아 먹습니다."
+      }
+    ],
+    "substitutions": [
+      "라클렛 치즈가 없으면 어린 고다 슬라이스 180g으로 만드세요. 순한 우유 맛이 더해지는 가정용 대체입니다.",
+      "작은 코르니숑은 보통 오이피클로 바꿔도 좋습니다. 큰 피클은 얇게 썰어 곁들입니다."
+    ],
+    "tips": [
+      "치즈와 피클에 간이 있어 감자는 맹물에 삶아도 좋습니다.",
+      "남은 음식은 얕은 용기에 나눠 2시간 안에 냉장하고 다시 데울 때 중심이 74°C에 이르도록 합니다."
+    ],
+    "publishedAt": "2026-11-29",
+    "relatedStorySlugs": [
+      "swiss-fondue-shared-table"
+    ],
+    "sources": [
+      {
+        "label": "발레주 관광청 · 라클렛의 역사와 식탁",
+        "url": "https://discover.valais.ch/hubfs/Brochures/Brochure%20Restaurants%20Saveurs%20du%20Valais%20EN.pdf?hsLang=en"
+      },
+      {
+        "label": "농촌진흥청 농사로 · 국내 감자의 작형별 수확기",
+        "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbl/workScheduleDtl.ps?cntntsNo=30699&menuId=PS00087&sKidofcomdtySeCode=210005&totalSearchYn=Y"
+      },
+      {
+        "label": "FoodSafety.gov · 남은 음식의 냉장과 재가열",
+        "url": "https://www.foodsafety.gov/food-poisoning/bacteria-and-viruses"
+      },
+      {
+        "label": "미국 외식업협회 · 2026년 세계 가정식 전망",
+        "url": "https://www.restaurant.org/research-and-media/research/research-reports/whats-hot-food-beverage-trends"
+      }
+    ],
+    "palette": {
+      "from": "#fff0bd",
+      "mid": "#e3ba71",
+      "to": "#ac703e",
+      "ink": "#38281f"
+    }
+  },
+  {
     "slug": "new-orleans-red-beans-and-rice",
     "title": "뉴올리언스식 붉은콩 스튜와 햅쌀밥",
     "country": "usa",

@@ -2095,6 +2095,44 @@
         "전용 그릴 없이",
         "작은 팬 한 개"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "recipeSlug": "chiang-mai-inspired-chicken-khao-soi",
+      "title": "치앙마이풍 닭고기 카오소이와 가을무 초절임",
+      "canonicalDish": "Chiang Mai chicken khao soi",
+      "aliases": [
+        "ข้าวซอยไก่",
+        "카오 소이 까이",
+        "카우소이",
+        "khao soi gai"
+      ],
+      "keyIngredients": [
+        "닭다리살",
+        "달걀면",
+        "코코넛밀크",
+        "커리 페이스트",
+        "무"
+      ],
+      "method": "닭을 코코넛 커리 국물에 익히고 삶은 면에 부은 뒤 따로 구운 바삭한 면과 새콤한 무를 얹는다.",
+      "selectionReason": "따뜻한 코코넛 국물에 두 가지 식감의 면을 담고 11월 가을무를 새콤하게 곁들입니다.",
+      "videoIdea": "국물을 부은 뒤 바삭하게 구운 면 둥지를 올리고 젓가락으로 깨뜨리는 순간을 담습니다.",
+      "duplicateReview": "팟타이는 쌀국수 볶음이고 방콕식 게 커리는 달걀을 풀어 볶습니다. 이 요리는 닭을 끓인 코코넛 국물에 삶은 면과 바삭한 면을 함께 담습니다.",
+      "research": {
+        "checkedAt": "2026-11-30",
+        "seasonalNote": "치앙마이에서는 절인 갓과 라임을 곁들입니다. 여기서 11월은 국내 가을무의 수확기를 가리킵니다. 국내에서는 다른 작형의 무와 저장무도 유통됩니다. 외식업협회의 면 요리 전망도 참고했습니다.",
+        "sources": [
+          "https://www.law.cmu.ac.th/lasc/conference/life-in-chiang-mai-2/",
+          "https://www.soc.cmu.ac.th/images/lanna_and_beyond/2025-Lan-Na-and-Beyond-Proceedings.pdf",
+          "https://nongsaro.go.kr/mfood/kfi/foodMonth/view?cntntsNo=207815&dtlCode=2&menuId=PS03924&month=11&tabCode=1",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+          "https://www.restaurant.org/research-and-media/research/research-reports/whats-hot-food-beverage-trends"
+        ]
+      },
+      "preparationLabels": [
+        "두 가지 면 식감",
+        "무 초절임 곁들임"
+      ]
     }
   ]
 }

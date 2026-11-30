@@ -5,6 +5,101 @@ import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buck
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
   {
+    "slug": "chiang-mai-inspired-chicken-khao-soi",
+    "title": "치앙마이풍 닭고기 카오소이와 가을무 초절임",
+    "country": "thailand",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "코코넛밀크에 닭다리살을 끓여 부드러운 면 위에 붓고, 노릇하게 구운 면을 마지막에 얹습니다. 얇게 절인 가을무가 진한 국물 사이사이에 아삭하게 씹힙니다.",
+    "culturalNote": "치앙마이 카오소이의 두 가지 면 식감을 작은 팬으로 살린 가정용 응용입니다. 현지에서 곁들이는 절인 갓은 국내 가을무 초절임으로 바꿨습니다.",
+    "localTable": {
+      "region": "태국 북부 · 치앙마이",
+      "ingredient": "카오소이의 바삭한 면과 절인 갓 · 국내 가을무",
+      "season": "한국 가을무 수확기 11월",
+      "note": "치앙마이에서는 절인 갓과 라임을 곁들입니다. 여기서 11월은 국내 가을무의 수확기를 가리킵니다. 국내에서는 다른 작형의 무와 저장무도 유통됩니다."
+    },
+    "cookingTime": 35,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "CHIANG MAI / KHAO SOI",
+    "visualCaption": "커리의 호박빛과 치앙마이 산자락에서 떠올린 등고선",
+    "keywords": [
+      "치앙마이",
+      "태국",
+      "코코넛",
+      "달걀면",
+      "가을무"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "2인분 장보기와 사용량",
+        "items": [
+          "뼈 없는 닭다리살 1팩 → 260g, 건조 달걀면 1봉 → 160g",
+          "무 작은 것 1개 → 90g, 양파 1개 → 40g, 라임 1개 → ½개",
+          "무가당 코코넛밀크 1캔 → 300mL, 물 300mL",
+          "레드커리 페이스트 1팩 → 20g, 강황가루 1병 → ¼작은술, 피시소스 1병 → 1작은술 이내",
+          "식초 1병 → 1큰술, 설탕 1봉 → 1작은술, 소금 한 꼬집, 식용유 1병 → 2작은술"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "무를 얇게 절이기",
+        "description": "씻은 무를 얇은 반달로 썰어 식초·설탕·소금에 버무립니다. 면을 준비하는 동안 15분 이상 두고 중간에 한 번 뒤집습니다. 양파는 얇게 썰고 라임은 두 조각으로 나눕니다."
+      },
+      {
+        "title": "코코넛 국물에 닭 익히기",
+        "description": "닭은 별도 도마에서 2~3cm로 썹니다. 냄비에 기름 1작은술과 페이스트·강황을 넣고 약불에서 30초 볶습니다. 코코넛밀크와 물을 붓고 끓으면 닭을 넣어 중약불로 10~15분 익힙니다. 가장 두꺼운 조각의 중심이 74°C 이상인지 확인하고 피시소스로 간합니다."
+      },
+      {
+        "title": "삶은 면 한 줌을 바삭하게 굽기",
+        "description": "국물이 끓는 동안 다른 냄비에서 면을 포장 지시에 맞춰 삶아 물기를 뺍니다. 삶은 면 ¼을 덜어 키친타월로 물기를 눌러 닦고, 남은 기름을 두른 팬에 얇은 둥지 두 개로 펼칩니다. 중불에서 앞뒤로 2~3분씩 노릇하게 구워 건집니다."
+      },
+      {
+        "title": "국물을 붓고 면 둥지 얹기",
+        "description": "남은 부드러운 면을 두 그릇에 나눠 담고 뜨거운 국물과 닭을 얹습니다. 무와 양파를 곁에 두고 바삭한 면을 맨 위에 올립니다. 라임즙은 먹기 직전 취향껏 짭니다."
+      }
+    ],
+    "substitutions": [
+      "달걀면을 구하기 어려우면 얇은 건조 밀국수 160g으로 응용하세요. 굽기 전 물기를 충분히 제거합니다.",
+      "라임은 레몬으로, 피시소스는 간장으로 대체할 수 있습니다. 페이스트의 염도가 달라 마지막 간은 조금씩 보세요."
+    ],
+    "tips": [
+      "35분은 두 화구를 함께 쓰는 기준입니다. 무를 먼저 절이고 생닭을 다룬 도마와 칼은 세척하세요.",
+      "바삭한 면은 먹기 직전에 올려야 국물을 머금기 전의 식감을 즐길 수 있습니다."
+    ],
+    "publishedAt": "2026-11-30",
+    "relatedStorySlugs": [],
+    "sources": [
+      {
+        "label": "치앙마이대학교 · 현지 카오소이와 곁들임",
+        "url": "https://www.law.cmu.ac.th/lasc/conference/life-in-chiang-mai-2/"
+      },
+      {
+        "label": "치앙마이대학교 학술대회 · 도시 식문화와 카오소이",
+        "url": "https://www.soc.cmu.ac.th/images/lanna_and_beyond/2025-Lan-Na-and-Beyond-Proceedings.pdf"
+      },
+      {
+        "label": "농촌진흥청 · 가을무의 수확기와 작형",
+        "url": "https://nongsaro.go.kr/mfood/kfi/foodMonth/view?cntntsNo=207815&dtlCode=2&menuId=PS03924&month=11&tabCode=1"
+      },
+      {
+        "label": "FoodSafety.gov · 닭고기의 안전한 중심 온도",
+        "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+      },
+      {
+        "label": "미국 외식업협회 · 2026년 면 요리 전망",
+        "url": "https://www.restaurant.org/research-and-media/research/research-reports/whats-hot-food-beverage-trends"
+      }
+    ],
+    "palette": {
+      "from": "#ffe8af",
+      "mid": "#e5a14e",
+      "to": "#ae603a",
+      "ink": "#38251b"
+    }
+  },
+  {
     "slug": "valais-inspired-potato-raclette",
     "title": "발레주식 가을감자 라클렛",
     "country": "switzerland",

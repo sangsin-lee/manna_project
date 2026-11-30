@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "chiang-mai-inspired-chicken-khao-soi": narrative(
+    ["치앙마이의 시장과 국수 그릇","치앙마이의 카오소이가 지금의 지역 대표 음식으로 자리 잡은 과정을 두고, 현지 대학 학술대회에서는 상업과 관광의 변화, 도시 사람들의 식사 경험을 함께 살폈습니다. 가게마다 다른 한 그릇에는 이 도시에서 먹고 장사한 사람들의 기억이 담겨 있습니다."],
+    ["절인 채소를 곁에 두는 이유","치앙마이에서는 카오소이에 절인 갓과 샬롯, 라임을 곁들입니다. 집에서는 얇게 썬 가을무를 잠깐 초절임해 그 자리에 놓습니다. 국물을 먼저 맛본 뒤 무 한 점과 라임즙을 보태면 산미를 조절하기 쉽습니다."],
+    ["첫 젓가락과 마지막 젓가락","처음에는 바삭한 면 끝을 부러뜨려 닭고기와 함께 맛봅니다. 국물에 잠긴 면은 코코넛 향을 머금고 부드러워져, 같은 면 한 줌으로도 한 그릇 안에서 식감이 달라집니다."],
+    [{"label":"치앙마이대학교 · 현지 카오소이와 곁들임","url":"https://www.law.cmu.ac.th/lasc/conference/life-in-chiang-mai-2/"},{"label":"치앙마이대학교 학술대회 · 도시 식문화와 카오소이","url":"https://www.soc.cmu.ac.th/images/lanna_and_beyond/2025-Lan-Na-and-Beyond-Proceedings.pdf"}],
+  ),
   "valais-inspired-potato-raclette": narrative(
     ["발레의 불가에서 녹인 치즈","발레주 관광 자료에는 이 지역에서 녹인 치즈를 먹었다는 기록이 적어도 1574년까지 거슬러 올라간다고 나옵니다. 커다란 치즈 덩이의 자른 면을 불 가까이 대고, 열을 받아 말랑해진 겉층부터 접시로 긁어 냅니다."],
     ["한 번에 한 접시씩","발레에서는 삶은 감자와 작은 오이피클, 절인 양파 등을 식탁에 올립니다. 한 사람이 막 녹인 치즈를 받아 먹는 동안 다음 몫이 익습니다. 집에서도 작은 팬에 치즈를 나눠 녹이면 그 속도에 맞춰 먹을 수 있습니다."],

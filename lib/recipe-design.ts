@@ -20,6 +20,7 @@ const places: Record<CountrySlug, [string, RecipePattern]> = {
 
 // Visual interpretations of ingredients and places, not claims of traditional patterns.
 const details: Record<string, { art: RecipeArt; caption: string; place?: string; pattern?: RecipePattern; colors?: [string, string, string, string] }> = {
+  "lyon-inspired-winter-spinach-salad": { art: "bowl", pattern: "tiles", place: "프랑스 · 리옹", caption: "달걀노른자와 구운 빵의 색, 리옹 식당의 식탁보를 떠올리는 격자" },
   "chiang-mai-inspired-chicken-khao-soi": { art: "noodles", pattern: "contours", place: "태국 · 치앙마이", caption: "커리의 호박빛과 치앙마이 산자락에서 떠올린 등고선" },
   "valais-inspired-potato-raclette": { art: "potato", pattern: "contours", place: "스위스 · 발레주", caption: "치즈의 황금빛과 알프스 능선에서 영감 받은 등고선" },
   "new-orleans-red-beans-and-rice": { art: "bowl", pattern: "waves", place: "뉴올리언스", caption: "붉은콩과 쌀밥의 색, 미시시피강에서 따온 물결" },

@@ -2133,6 +2133,42 @@
         "두 가지 면 식감",
         "무 초절임 곁들임"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "recipeSlug": "lyon-inspired-winter-spinach-salad",
+      "title": "겨울 시금치로 만든 리옹식 달걀 샐러드",
+      "canonicalDish": "Salade lyonnaise",
+      "aliases": [
+        "살라드 리요네즈",
+        "Lyonnaise salad",
+        "프랑스 리옹식 샐러드"
+      ],
+      "keyIngredients": [
+        "시금치",
+        "달걀",
+        "베이컨",
+        "바게트",
+        "머스터드"
+      ],
+      "method": "베이컨을 굽고 남은 기름에 식초와 머스터드를 풀어 시금치를 가볍게 버무린 뒤 크루통과 삶은 달걀을 얹는다.",
+      "selectionReason": "겨울 시금치에 따뜻한 베이컨 드레싱을 입히고 구운 빵과 달걀을 곁들여 한 접시 저녁을 만듭니다.",
+      "videoIdea": "베이컨 팬에 드레싱을 풀고 시금치 잎에 윤기가 돌 때 크루통을 흩뿌리는 모습을 담습니다.",
+      "duplicateReview": "포도 샐러드와 달리 베이컨에서 나온 기름을 따뜻한 드레싱으로 만들고 달걀과 구운 빵을 함께 담습니다. 크로크무슈는 빵 사이에 속을 채워 굽는 샌드위치입니다.",
+      "research": {
+        "checkedAt": "2026-12-01",
+        "seasonalNote": "리옹 관광청은 프리제를 쓰는 현지 샐러드를 여름 메뉴로 소개합니다. 이 접시는 국내 남해의 겨울 재배 시금치를 활용한 12월 응용입니다. 다른 산지와 작형의 시금치도 사용할 수 있습니다. 현지 재료를 활용한 가정식이라는 외식업협회의 전망을 참고했습니다.",
+        "sources": [
+          "https://pro.lyon-france.com/content/download/49408/1075072?version=1#page=13",
+          "https://council.namhae.go.kr/CLRecords/Retrieval2/index.php?daesu=7&hfile=7E0110197041.html",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+          "https://restaurant.org/education-and-resources/resource-library/what%E2%80%99s-hot-in-2026-comfort-health-and-value/"
+        ]
+      },
+      "preparationLabels": [
+        "팬에 구운 크루통",
+        "따뜻한 겨자 드레싱"
+      ]
     }
   ]
 }

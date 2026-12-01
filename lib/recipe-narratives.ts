@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "lyon-inspired-winter-spinach-salad": narrative(
+    ["리옹 부숑의 첫 접시","리옹의 전통 식당인 부숑에서는 프리제 잎에 도톰한 라르동과 구운 빵, 수란을 얹어 전채로 냅니다. 리옹 관광청의 2026년 봄·여름 안내서에도 이 조합이 도시의 식당에서 만날 수 있는 대표 음식으로 실려 있습니다."],
+    ["겨울에는 시금치를 한 단","리옹의 여름 접시에서 곱슬곱슬한 프리제가 맡던 자리에 국내 겨울 시금치를 담습니다. 남해에서는 시금치를 겨울 작물로 재배해 왔습니다. 연한 줄기를 조금 남기면 잎이 따뜻한 드레싱에 숨이 죽어도 씹는 맛이 살아 있습니다."],
+    ["빵을 맨 마지막에 올리는 이유","접시 아래에는 식초와 겨자 향이 밴 시금치를, 위에는 구운 빵과 베이컨을 둡니다. 포크로 달걀노른자를 조금 부숴 잎과 함께 먹으면 새콤한 드레싱이 부드러워지고, 마지막에 얹은 빵은 가장자리가 바삭합니다."],
+    [{"label":"리옹 관광청 · 부숑의 리옹식 샐러드","url":"https://pro.lyon-france.com/content/download/49408/1075072?version=1#page=13"},{"label":"남해군의회 · 남해 시금치의 겨울 재배","url":"https://council.namhae.go.kr/CLRecords/Retrieval2/index.php?daesu=7&hfile=7E0110197041.html"}],
+  ),
   "chiang-mai-inspired-chicken-khao-soi": narrative(
     ["치앙마이의 시장과 국수 그릇","치앙마이의 카오소이가 지금의 지역 대표 음식으로 자리 잡은 과정을 두고, 현지 대학 학술대회에서는 상업과 관광의 변화, 도시 사람들의 식사 경험을 함께 살폈습니다. 가게마다 다른 한 그릇에는 이 도시에서 먹고 장사한 사람들의 기억이 담겨 있습니다."],
     ["절인 채소를 곁에 두는 이유","치앙마이에서는 카오소이에 절인 갓과 샬롯, 라임을 곁들입니다. 집에서는 얇게 썬 가을무를 잠깐 초절임해 그 자리에 놓습니다. 국물을 먼저 맛본 뒤 무 한 점과 라임즙을 보태면 산미를 조절하기 쉽습니다."],

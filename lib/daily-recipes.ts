@@ -5,6 +5,97 @@ import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buck
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
   {
+    "slug": "lyon-inspired-winter-spinach-salad",
+    "title": "겨울 시금치로 만든 리옹식 달걀 샐러드",
+    "country": "france",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "베이컨을 구운 팬에 머스터드와 식초를 풀어 따뜻할 때 시금치에 끼얹습니다. 달걀과 바삭한 바게트 조각을 넉넉히 담아 두 사람의 저녁으로 차립니다.",
+    "culturalNote": "리옹의 작은 전통 식당인 부숑에서 전채로 내는 샐러드를 겨울 시금치와 완숙 달걀로 응용했습니다.",
+    "localTable": {
+      "region": "프랑스 · 리옹",
+      "ingredient": "리옹식 라르동과 프리제 · 국내 겨울 시금치",
+      "season": "현지 여름 샐러드 · 국내 겨울 시금치",
+      "note": "리옹 관광청은 프리제를 쓰는 현지 샐러드를 여름 메뉴로 소개합니다. 이 접시는 국내 남해의 겨울 재배 시금치를 활용한 12월 응용입니다. 다른 산지와 작형의 시금치도 사용할 수 있습니다."
+    },
+    "cookingTime": 25,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "LYON / SALADE LYONNAISE",
+    "visualCaption": "달걀노른자와 구운 빵의 색, 리옹 식당의 식탁보를 떠올리는 격자",
+    "keywords": [
+      "리옹",
+      "부숑",
+      "시금치",
+      "달걀",
+      "크루통"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "2인분 장보기와 사용량",
+        "items": [
+          "시금치 1단 → 뿌리를 손질한 잎과 연한 줄기 160g",
+          "달걀 1팩 → 4개, 베이컨 1팩 → 100g",
+          "작은 바게트 1개 → 180g",
+          "올리브유 1병 → 2작은술, 사과식초 1병 → 1큰술",
+          "디종 머스터드 1병 → 2작은술, 물 1큰술, 후추 두 꼬집"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "달걀 삶고 시금치 손질하기",
+        "description": "달걀을 냄비에 한 겹 놓고 잠기도록 찬물을 붓습니다. 끓으면 약하게 끓는 상태로 10~12분 익혀 찬물에 식힙니다. 시금치는 뿌리 쪽 흙을 흐르는 물로 깨끗이 씻고 물기를 털어 한입 크기로 나눕니다."
+      },
+      {
+        "title": "크루통과 베이컨 따로 굽기",
+        "description": "바게트를 2cm 크기로 찢어 올리브유에 버무립니다. 팬에 중약불로 4~5분 뒤집어 가며 구워 접시에 덜어 둡니다. 같은 팬에 1cm 폭으로 썬 베이컨을 넣고 제품의 가열 지시에 따라 충분히 익혀 가장자리가 바삭해지면 건집니다."
+      },
+      {
+        "title": "따뜻한 드레싱으로 잎 버무리기",
+        "description": "팬에 베이컨 기름을 1큰술 정도 남기고 불을 끕니다. 지글거림이 잦아들면 식초·물·머스터드를 넣고 주걱으로 갈색으로 눌어붙은 부분을 풀어 줍니다. 큰 볼의 시금치에 먼저 절반을 넣어 고루 섞고 나머지는 맛을 보며 더합니다."
+      },
+      {
+        "title": "달걀과 구운 빵 얹기",
+        "description": "껍질을 벗긴 달걀 하나를 잘라 흰자와 노른자가 단단히 익었는지 확인합니다. 덜 익었으면 더 익힙니다. 시금치를 나눠 담고 달걀을 반으로 갈라 얹습니다. 베이컨과 크루통을 흩뿌리고 후추로 마무리합니다."
+      }
+    ],
+    "substitutions": [
+      "바게트는 통밀 식빵 180g으로 바꿔도 좋습니다. 수분이 많은 빵은 팬에서 조금 더 말리듯 굽습니다.",
+      "시금치 대신 현지식 프리제나 로메인을 써도 좋습니다. 디종 머스터드 대신 홀그레인 머스터드를 같은 양 사용하면 겨자씨가 씹힙니다."
+    ],
+    "tips": [
+      "잎의 물기를 충분히 털면 드레싱이 묽어지지 않습니다. 크루통은 먹기 직전에 얹어야 바삭합니다.",
+      "현지에서는 수란을 즐겨 올립니다. 이 레시피는 흰자와 노른자가 모두 굳은 달걀을 씁니다."
+    ],
+    "publishedAt": "2026-12-01",
+    "relatedStorySlugs": [],
+    "sources": [
+      {
+        "label": "리옹 관광청 · 부숑의 리옹식 샐러드",
+        "url": "https://pro.lyon-france.com/content/download/49408/1075072?version=1#page=13"
+      },
+      {
+        "label": "남해군의회 · 남해 시금치의 겨울 재배",
+        "url": "https://council.namhae.go.kr/CLRecords/Retrieval2/index.php?daesu=7&hfile=7E0110197041.html"
+      },
+      {
+        "label": "FoodSafety.gov · 달걀 익힘 기준",
+        "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+      },
+      {
+        "label": "미국 외식업협회 · 2026 지역 식재료와 가정식 전망",
+        "url": "https://restaurant.org/education-and-resources/resource-library/what%E2%80%99s-hot-in-2026-comfort-health-and-value/"
+      }
+    ],
+    "palette": {
+      "from": "#ffebbc",
+      "mid": "#d6aa76",
+      "to": "#a86650",
+      "ink": "#38271e"
+    }
+  },
+  {
     "slug": "chiang-mai-inspired-chicken-khao-soi",
     "title": "치앙마이풍 닭고기 카오소이와 가을무 초절임",
     "country": "thailand",

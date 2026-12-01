@@ -1246,7 +1246,7 @@ export const countries: Country[] = [
       "paris-boulangerie-cafe-daily-life",
       "french-regional-gastronomy",
     ],
-    recipeSlugs: ["aubrac-inspired-aligot-sausage", "savoie-inspired-tartiflette", "brittany-inspired-buckwheat-galette", "normandy-inspired-apple-cream-chicken", "auvergne-inspired-lentil-sausage-stew", "french-croque-monsieur", "french-onion-soup"],
+    recipeSlugs: ["lyon-inspired-winter-spinach-salad", "aubrac-inspired-aligot-sausage", "savoie-inspired-tartiflette", "brittany-inspired-buckwheat-galette", "normandy-inspired-apple-cream-chicken", "auvergne-inspired-lentil-sausage-stew", "french-croque-monsieur", "french-onion-soup"],
     updatedAt: "2026-10-17",
     palette: {
       from: "#ece4d5",

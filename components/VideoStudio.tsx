@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PresentationFrame } from "@/lib/presentation";
+import RecipeAiTools from "./RecipeAiTools";
 import { buildScenes, buildTimeline, captionsFor, dimensions, draftFromFrames, MAX_DURATION, scriptFor, srtFor, timelineDuration, VIDEO_QUALITIES, VOICE_LEAD, type DraftScene, type VideoFormat, type VideoResolution, type VoiceClip } from "@/lib/video-project";
 import { drawVideoFrame } from "@/lib/video-canvas";
 import { defaultRecipeDesign, recipeDesignStyle } from "@/lib/recipe-design";
 
-type RecipeOption = { slug: string; title: string; frames: PresentationFrame[] };
+type RecipeOption = { slug: string; title: string };
+type StudioRecipe = RecipeOption & { frames: PresentationFrame[] };
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
 function downloadText(text: string, filename: string) {
@@ -17,11 +19,12 @@ function downloadText(text: string, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function VideoStudio({ recipes, initialRecipe }: { recipes: RecipeOption[]; initialRecipe: string }) {
-  const initial = recipes.find((recipe) => recipe.slug === initialRecipe)!;
-  const [recipeSlug, setRecipeSlug] = useState(initialRecipe);
+export default function VideoStudio({ recipes, initialRecipe, initialTool }: { recipes: RecipeOption[]; initialRecipe: StudioRecipe; initialTool?: "chatgpt" | "higgsfield" }) {
+  const [loadedRecipe, setLoadedRecipe] = useState(initialRecipe);
+  const [recipeSlug, setRecipeSlug] = useState(initialRecipe.slug);
   const [storyOnly, setStoryOnly] = useState(true);
-  const [drafts, setDrafts] = useState(() => draftFromFrames(initial.frames, true));
+  const [loadError, setLoadError] = useState("");
+  const [drafts, setDrafts] = useState(() => draftFromFrames(initialRecipe.frames, true));
   const [selected, setSelected] = useState(0);
   const [format, setFormat] = useState<VideoFormat>("landscape");
   const [resolution, setResolution] = useState<VideoResolution>("4k");
@@ -34,7 +37,7 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
   const [password, setPassword] = useState("");
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [busy, setBusy] = useState<"voice" | "render" | null>(null);
+  const [busy, setBusy] = useState<"voice" | "render" | "recipe" | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [progress, setProgress] = useState(0);
@@ -76,9 +79,29 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
   function pause() { stopPlayback.current?.(); stopPlayback.current = null; setPlaying(false); }
   function invalidate() { pause(); setResult(null); setError(""); setStatus(""); setTime(0); }
   function changeOutput() { pause(); setResult(null); setError(""); setStatus(""); }
-  function loadRecipe() {
-    const recipe = recipes.find((item) => item.slug === recipeSlug)!;
-    invalidate(); setDrafts(draftFromFrames(recipe.frames, storyOnly)); setSelected(0); setVoices(new Map());
+  async function loadRecipe() {
+    const controller = new AbortController();
+    abort.current = controller;
+    setBusy("recipe");
+    setLoadError("");
+    try {
+      let recipe = loadedRecipe;
+      if (recipeSlug !== loadedRecipe.slug) {
+        const response = await fetch(`/api/video/recipes/${encodeURIComponent(recipeSlug)}`, { signal: controller.signal });
+        if (!response.ok) throw new Error("레시피 불러오기 실패");
+        recipe = await response.json() as StudioRecipe;
+      }
+      invalidate();
+      setLoadedRecipe(recipe);
+      setDrafts(draftFromFrames(recipe.frames, storyOnly));
+      setSelected(0);
+      setVoices(new Map());
+    } catch {
+      if (!controller.signal.aborted) setLoadError("레시피를 불러오지 못했습니다. 현재 대본을 계속 편집하거나 다시 시도해 주세요.");
+    } finally {
+      setBusy(null);
+      abort.current = null;
+    }
   }
   function updateDraft(update: Partial<DraftScene>) {
     const next = drafts.map((item, i) => i === selected ? { ...item, ...update } : item);
@@ -185,8 +208,9 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
             <select id="studio-recipe" value={recipeSlug} onChange={(event) => setRecipeSlug(event.target.value)}>{recipes.map((recipe) => <option key={recipe.slug} value={recipe.slug}>{recipe.title}</option>)}</select>
             <label htmlFor="studio-preset">영상 구성</label>
             <select id="studio-preset" value={storyOnly ? "story" : "recipe"} onChange={(event) => setStoryOnly(event.target.value === "story")}><option value="story">식문화 이야기 · 유래, 문화, 맛</option><option value="recipe">전체 레시피 · 이야기부터 조리법까지</option></select>
-            <button className="studio-outline studio-wide" onClick={loadRecipe}>선택한 구성으로 대본 불러오기</button>
+            <button className="studio-outline studio-wide" onClick={loadRecipe}>{busy === "recipe" ? "레시피 불러오는 중…" : "선택한 구성으로 대본 불러오기"}</button>
             <p className="studio-help">불러오면 현재 대본을 교체합니다. 수정한 글은 먼저 아래에서 저장해 주세요.</p>
+            {loadError && <p className="studio-error" role="alert">{loadError}</p>}
             <div className="studio-divider" />
             <div className="studio-section-heading"><span>02</span><h2>장면과 대본 다듬기</h2><small>{drafts.length}장</small></div>
             <div className="studio-scene-list" aria-label="편집할 장면 선택">{drafts.map((item, i) => <button key={item.id} className={selected === i ? "is-selected" : ""} aria-pressed={selected === i} onClick={() => selectScene(i)}><span>{String(i + 1).padStart(2, "0")}</span><span>{item.title}</span>{item.kind === "sources" && <small>출처</small>}</button>)}</div>
@@ -211,6 +235,7 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
             <div className="studio-playback"><button className="studio-play" disabled={busy !== null || !valid} onClick={preview}>{playing ? "일시 정지" : "▶ 재생"}</button><input aria-label="영상 재생 위치" type="range" min={0} max={Math.max(0.001, duration - 0.001)} step={0.05} value={Math.min(time, Math.max(0.001, duration - 0.001))} disabled={busy !== null} onChange={(event) => { pause(); setTime(Number(event.target.value)); }} /><span>{clock(time)} / {clock(duration)}</span></div>
             <p className="studio-preview-note">{scenes.length}개 화면 · {voiced ? `내레이션 ${voiced}/${narrations.length} 완성` : "현재 무음 미리 보기"}{!allVoiced && voiced > 0 ? " · 미완성 장면은 무음" : ""} · {showCaptions ? hasEstimated ? "자막 시간 추정" : "음성에 맞춘 자막" : "하단 자막 없음"}</p>
           </section>
+          <RecipeAiTools key={loadedRecipe.slug} initialTool={initialTool} title={loadedRecipe.title} frames={loadedRecipe.frames} drafts={drafts} format={format} showCaptions={showCaptions} />
           <section className="studio-produce" aria-label="음성과 영상 만들기">
             <div className="studio-section-heading"><span>03</span><h2>목소리를 입혀 완성하기</h2><small className={ready ? "studio-connected" : ""}>{ready ? `${provider} 음성 설정됨` : connectionError ? "연결 확인 실패" : ready === null ? "연결 확인 중" : "AI 음성 연결 전"}</small></div>
             {ready ? <><div className="studio-voice-row"><div><label htmlFor="studio-password">제작실 비밀번호</label><input type="password" id="studio-password" autoComplete="off" maxLength={256} placeholder="운영자에게 받은 비밀번호" value={password} disabled={busy !== null} onChange={(event) => setPassword(event.target.value)} /></div><button className="studio-outline" disabled={busy !== null || !password || allVoiced || !valid} onClick={() => generateVoice()}>{allVoiced ? "내레이션 완성" : voiced ? "남은 내레이션 만들기" : "AI 내레이션 만들기"}</button></div>{voiced === 0 && <button className="studio-text-button" disabled={busy !== null || !password || !valid} onClick={() => generateVoice(true)}>첫 장면 음성만 만들어 보기</button>}</> : <p className="studio-connection-note">{connectionError ? "음성 연결 상태를 확인하지 못했어요. 대본을 저장한 뒤 새로고침해 주세요. 무음 영상은 계속 만들 수 있습니다." : ready === null ? "음성 서비스 연결을 확인하고 있어요." : connectionIssue === "studio-password" ? "음성 서비스 키가 등록되어 있습니다. 운영자가 제작실 비밀번호를 설정하면 한국어 내레이션을 만들 수 있어요." : "음성 서비스 키 등록을 기다리고 있어요. 운영자 설정을 마친 뒤 새로고침해 주세요. 지금도 대본 편집, 자막과 무음 영상 저장은 가능합니다."}</p>}
@@ -218,7 +243,7 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
             {!valid && <p className="studio-error" role="alert">제목과 대본을 채우고, 영상 길이를 10분 이내로 줄여 주세요.</p>}
             <div className="studio-export-actions"><button className="studio-primary" disabled={busy !== null || !allVoiced || !valid} onClick={() => exportVideo(true)}>음성 포함 영상 만들기 ↓</button><button className="studio-outline" disabled={busy !== null || !valid} onClick={() => exportVideo(false)}>무음 영상 만들기</button><button className="studio-text-button" disabled={busy !== null || !valid} onClick={() => downloadText(srtFor(timeline), "manna-captions.srt")}>자막 저장 .srt</button></div>
             <p className="studio-help">{VIDEO_QUALITIES[resolution].label} · {showCaptions ? "자막 포함" : "자막 없이"} 설정으로 저장합니다. 자막 파일은 별도로 저장할 수 있어요. MP4를 우선 사용하고, 지원하지 않는 브라우저는 WebM으로 저장합니다.{resolution !== "1080p" ? " 고화질은 제작 시간과 파일 크기가 늘어날 수 있어요." : ""} 영상이 완성될 때까지 이 탭을 열어 두세요.</p>
-            {busy && <div className="studio-progress"><progress max={100} value={progress} aria-label="영상 제작 진행률" /><button className="studio-text-button" onClick={() => abort.current?.abort()}>중단</button></div>}
+            {(busy === "voice" || busy === "render") && <div className="studio-progress"><progress max={100} value={progress} aria-label="영상 제작 진행률" /><button className="studio-text-button" onClick={() => abort.current?.abort()}>중단</button></div>}
             <p className="studio-status" role="status" aria-live="polite">{status}</p>
             {error && <p className="studio-error" role="alert">{error}</p>}
             {result && <div className="studio-result"><div><strong>{VIDEO_QUALITIES[result.resolution].label} · {result.withVoice ? "내레이션" : "무음"} · {result.showCaptions ? "자막 포함" : "자막 없음"}</strong><a className="studio-primary" href={result.url} download={`manna-table-${result.resolution}${result.showCaptions ? "-captions" : "-no-captions"}.${result.extension}`}>{result.extension.toUpperCase()} 내려받기 ↓</a></div><video src={result.url} controls playsInline aria-label="완성된 영상 확인" /></div>}

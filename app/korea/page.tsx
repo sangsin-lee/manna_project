@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import KoreaFoodMap from "@/components/KoreaFoodMap";
+import { toRecipeCard } from "@/components/RecipeCard";
 import { recipes } from "@/lib/content";
 import { seasonInSeoul } from "@/lib/korea-table";
 import "./korea.css";
@@ -11,8 +12,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/korea" },
 };
 
+const mapRecipes = recipes.flatMap((recipe) => recipe.domesticRegion
+  ? [{ ...toRecipeCard(recipe), domesticRegion: recipe.domesticRegion }]
+  : []);
+
 export default async function KoreaPage({ searchParams }: { searchParams: Promise<{ region?: string; season?: string }> }) {
   // Request-time season avoids a stale build-time season and browser/server date differences.
   await searchParams;
-  return <Suspense fallback={<main className="atlas-loading">국내 미식 지도를 펼치고 있어요.</main>}><KoreaFoodMap initialSeason={seasonInSeoul()} recipes={recipes.filter(recipe => recipe.domesticRegion)}/></Suspense>;
+  return <Suspense fallback={<main className="atlas-loading">국내 미식 지도를 펼치고 있어요.</main>}><KoreaFoodMap initialSeason={seasonInSeoul()} recipes={mapRecipes}/></Suspense>;
 }

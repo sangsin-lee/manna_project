@@ -5,8 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useRef, type CSSProperties } from "react";
 import { getKoreanRegion, getSeason, koreanRegions, seasonalSpecialties, seasons, type Season } from "@/lib/korea-table";
 import { koreaCoastPaths, projectKorea } from "@/lib/korea-map";
-import type { Recipe } from "@/lib/content";
-import RecipeCard from "./RecipeCard";
+import RecipeCardView, { type RecipeCardData } from "./RecipeCardView";
 import SpecialtyIcon from "./SpecialtyIcon";
 
 // Spread small-screen labels into the surrounding sea; leader lines retain their anchors.
@@ -15,7 +14,7 @@ const mobilePins: Record<string, [number, number]> = {
   jeonbuk: [35, 60], jeonnam: [11, 83], gyeongbuk: [86, 48], gyeongnam: [64, 74], jeju: [40, 94],
 };
 
-export default function KoreaFoodMap({ initialSeason, recipes }: { initialSeason: Season; recipes: Recipe[] }) {
+export default function KoreaFoodMap({ initialSeason, recipes }: { initialSeason: Season; recipes: (RecipeCardData & { domesticRegion: string })[] }) {
   const searchParams = useSearchParams();
   const region = getKoreanRegion(searchParams.get("region"));
   const season = getSeason(searchParams.get("season"), initialSeason);
@@ -93,7 +92,7 @@ export default function KoreaFoodMap({ initialSeason, recipes }: { initialSeason
       <section key={`recipes-${region.id}`} className="atlas-recipes" aria-labelledby="atlas-recipes-title">
         <div className="atlas-section-heading"><div><p className="atlas-eyebrow">FROM THE MAP TO YOUR TABLE</p><h2 id="atlas-recipes-title">{region.name}의 재료로, 오늘 한 끼.</h2></div><span>{regionRecipes.length ? `${regionRecipes.length} RECIPES` : "KITCHEN NOTE"}</span></div>
         <p className="atlas-recipe-intro">{regionRecipes.length ? "재료와 조리 순서를 읽고, 음식의 이야기를 촬영 화면으로도 만나보세요. 사계절 메뉴는 선택한 계절과 함께 표시합니다." : "지역의 대표 재료를 집에서 즐기는 간단한 활용법입니다. 전통 향토음식의 고정된 배합을 뜻하지 않습니다."}</p>
-        {regionRecipes.length > 0 && <div className="atlas-recipe-grid">{regionRecipes.map(recipe=><RecipeCard key={recipe.slug} recipe={recipe}/>)}</div>}
+        {regionRecipes.length > 0 && <div className="atlas-recipe-grid">{regionRecipes.map(recipe=><RecipeCardView key={recipe.slug} recipe={recipe}/>)}</div>}
         {region.pantry && <article className="atlas-pantry"><div className="atlas-pantry-title"><SpecialtyIcon art={region.icon}/><p>{region.pantry.meta}</p><h3>{region.pantry.title}</h3><p>{region.pantry.ingredients}</p></div><div><ol>{region.pantry.steps.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,"0")}</span><p>{step}</p></li>)}</ol>{region.pantry.note && <p className="atlas-pantry-note">{region.pantry.note}</p>}</div></article>}
       </section>
       <footer className="atlas-references"><div><p className="atlas-eyebrow">FIELD NOTES / 지역과 계절의 근거</p><p>지역 소개는 관광·농업 자료를 참고했고, 조리법은 가정에서 만들기 쉽게 구성했습니다.</p><p>지도: Natural Earth · 아이콘과 풍경은 직접 그린 일러스트</p></div><ul>{region.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}</ul><Link href="/recipes?country=korea#recipe-archive">한국 레시피 전체 보기 ↗</Link></footer>

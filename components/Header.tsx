@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState, type ComponentProps } from "react";
 import { usePathname } from "next/navigation";
 
 const navigation = [
@@ -15,6 +16,19 @@ const navigation = [
   { label: "스테이소반", href: "/stay-soban" },
   { label: "소개", href: "/about" },
 ] as const;
+
+function NavigationLink(props: ComponentProps<typeof Link>) {
+  const [intent, setIntent] = useState(false);
+  return (
+    <Link
+      {...props}
+      prefetch={intent ? null : false}
+      onMouseEnter={() => setIntent(true)}
+      onFocus={() => setIntent(true)}
+      onTouchStart={() => setIntent(true)}
+    />
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -50,7 +64,7 @@ export default function Header() {
               const active = isActive(item.href);
 
               return (
-                <Link
+                <NavigationLink
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
@@ -67,7 +81,7 @@ export default function Header() {
                       className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-[#b9480c]"
                     />
                   )}
-                </Link>
+                </NavigationLink>
               );
             })}
           </nav>
@@ -105,7 +119,7 @@ export default function Header() {
             const active = isActive(item.href);
 
             return (
-              <Link
+              <NavigationLink
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
@@ -116,7 +130,7 @@ export default function Header() {
                 }`}
               >
                 {item.label}
-              </Link>
+              </NavigationLink>
             );
           })}
         </nav>

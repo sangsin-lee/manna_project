@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import YouTubeUploadsPlayer from "@/components/YouTubeUploadsPlayer";
+import history from "@/data/daily-menu-history.json";
+import { recipes } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
+import { getChannelUploads, youtubeChannelId } from "@/lib/youtube-feed";
+
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "영상",
@@ -32,7 +39,9 @@ const videoFormats = [
   },
 ];
 
-export default function VideosPage() {
+export default async function VideosPage() {
+  const uploads = await getChannelUploads();
+  const uploadsPlaylist = youtubeChannelId && `UU${youtubeChannelId.slice(2)}`;
   return (
     <main className="min-h-screen bg-[#fffdf9] text-neutral-950">
       <section className="border-b border-stone-200 bg-[#f4efe7]">
@@ -50,7 +59,16 @@ export default function VideosPage() {
             식문화의 모습을 영상으로 기록합니다.
           </p>
 
-          <Link href="/videos/studio" className="mt-8 mr-3 inline-flex rounded-full bg-[#294c34] px-6 py-3.5 text-sm font-black !text-white">글로 영상 만들기 ↗</Link>
+          <form action="/videos/studio#ai-tools" method="get" className="mt-8 max-w-2xl">
+            <label htmlFor="film-recipe" className="block text-sm font-bold">영상으로 만들 레시피</label>
+            <select id="film-recipe" name="recipe" defaultValue={history.daily.at(-1)?.recipeSlug} className="mt-2 w-full rounded-xl border border-stone-300 bg-white p-3">
+              {recipes.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
+            </select>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="submit" name="tool" value="chatgpt" className="rounded-full bg-[#294c34] px-5 py-3 text-sm font-bold text-white">ChatGPT로 대본 준비</button>
+              <button type="submit" name="tool" value="higgsfield" className="rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-bold">Higgsfield로 장면 준비</button>
+            </div>
+          </form>
           {siteConfig.youtubeUrl ? (
             <a
               href={siteConfig.youtubeUrl}
@@ -66,6 +84,32 @@ export default function VideosPage() {
             </p>
           )}
         </div>
+      </section>
+
+      <section aria-labelledby="channel-videos" className="mx-auto max-w-6xl px-6 pt-16">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="channel-videos" className="text-3xl font-black tracking-tight">만나의 식탁 유튜브</h2>
+          <a href={siteConfig.youtubeUrl} target="_blank" rel="noreferrer" className="text-sm font-bold underline underline-offset-4">채널에서 모두 보기 ↗</a>
+        </div>
+        {uploads.length > 0 ? (
+          <ul className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {uploads.map((video) => (
+              <li key={video.id}>
+                <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noreferrer" className="group block">
+                  <Image
+                    src={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`} alt="" width={320} height={180} unoptimized
+                    className="aspect-video w-full rounded-xl bg-stone-100 object-cover"
+                  />
+                  <h3 className="mt-3 break-keep font-bold group-hover:underline">{video.title}</h3>
+                  <time className="mt-1 block text-sm text-stone-600" dateTime={video.published}>{new Date(video.published).toLocaleDateString("ko-KR", {timeZone: "Asia/Seoul"})}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-6 text-stone-600">최신 영상은 채널에서 바로 확인할 수 있습니다.</p>
+        )}
+        {uploadsPlaylist && <div className="mt-6"><YouTubeUploadsPlayer playlist={uploadsPlaylist} /></div>}
       </section>
 
       <section aria-labelledby="published-videos" className="mx-auto max-w-6xl px-6 pt-16">

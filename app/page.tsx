@@ -2,7 +2,7 @@ import Link from "next/link";
 import CountryCard from "@/components/CountryCard";
 import JsonLd from "@/components/JsonLd";
 import RecipeCard from "@/components/RecipeCard";
-import ReservationForm from "@/components/ReservationForm";
+import HomeReservationForm from "@/components/HomeReservationForm";
 import StoryCard from "@/components/StoryCard";
 import TonightPick from "@/components/TonightPick";
 import SeasonalFeature from "@/components/SeasonalFeature";
@@ -350,7 +350,7 @@ export default function HomePage() {
               일정과 구성을 확인한 뒤 연락드립니다.
             </p>
           </div>
-          <ReservationForm />
+          <HomeReservationForm />
         </div>
       </section>
     </main>

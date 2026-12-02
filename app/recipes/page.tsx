@@ -49,20 +49,24 @@ const continentOptions: Array<{
 
 type CountryFilter = "all" | CountrySlug;
 type ContinentFilter = "all" | Continent;
+const recipesPerPage = 12;
 
 function buildRecipesHref({
   category,
   continent,
   country,
+  page = 1,
 }: {
   category: "all" | RecipeCategory;
   continent: ContinentFilter;
   country: CountryFilter;
+  page?: number;
 }) {
   const query = new URLSearchParams();
   if (category !== "all") query.set("category", category);
   if (continent !== "all") query.set("continent", continent);
   if (country !== "all") query.set("country", country);
+  if (page > 1) query.set("page", String(page));
   const queryString = query.toString();
 
   return queryString
@@ -75,6 +79,7 @@ type RecipesPageProps = {
     category?: string;
     continent?: string;
     country?: string;
+    page?: string;
   }>;
 };
 
@@ -127,7 +132,14 @@ export default async function RecipesPage({
       activeCountry === "all" || recipe.country === activeCountry;
 
     return categoryMatches && continentMatches && countryMatches;
-  });
+  }).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const pageCount = Math.max(1, Math.ceil(filteredRecipes.length / recipesPerPage));
+  const requestedPage = Number(params.page);
+  const page = Number.isSafeInteger(requestedPage)
+    ? Math.min(pageCount, Math.max(1, requestedPage))
+    : 1;
+  const offset = (page - 1) * recipesPerPage;
+  const pageRecipes = filteredRecipes.slice(offset, offset + recipesPerPage);
 
   const featuredRecipe = getRecipe("roman-cacio-e-pepe") ?? recipes[0]!;
   const featuredCountry = getCountry(featuredRecipe.country);
@@ -438,7 +450,7 @@ export default async function RecipesPage({
 
           {filteredRecipes.length > 0 ? (
             <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {filteredRecipes.map((recipe) => (
+              {pageRecipes.map((recipe) => (
                 <RecipeCard key={recipe.slug} recipe={recipe} />
               ))}
             </div>
@@ -454,6 +466,24 @@ export default async function RecipesPage({
                 전체 레시피 보기
               </Link>
             </div>
+          )}
+          {pageCount > 1 && (
+            <nav aria-label="레시피 목록 페이지" className="mt-10 flex flex-wrap justify-center gap-2">
+              {Array.from({ length: pageCount }, (_, i) => i + 1).map((number) => (
+                <Link
+                  key={number}
+                  href={buildRecipesHref({
+                    category: activeCategory, continent: activeContinent, country: activeCountry, page: number,
+                  })}
+                  prefetch={false}
+                  aria-label={`${number}페이지`}
+                  aria-current={number === page ? "page" : undefined}
+                  className={`grid min-h-11 min-w-11 place-items-center rounded-full border px-3 text-sm font-bold no-underline ${number === page ? "border-neutral-950 bg-neutral-950 !text-white" : "border-stone-300 bg-white"}`}
+                >
+                  {number}
+                </Link>
+              ))}
+            </nav>
           )}
         </div>
       </section>

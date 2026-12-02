@@ -2169,6 +2169,45 @@
         "팬에 구운 크루통",
         "따뜻한 겨자 드레싱"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "recipeSlug": "kyoto-inspired-yudofu",
+      "title": "교토식 유도후와 겨울무 간장",
+      "canonicalDish": "Kyoto yudofu",
+      "aliases": [
+        "湯豆腐",
+        "유도푸",
+        "교토 유두부",
+        "yu-dofu"
+      ],
+      "keyIngredients": [
+        "두부",
+        "다시마",
+        "무",
+        "간장",
+        "밥"
+      ],
+      "method": "다시마를 우린 물에 두부를 조용히 데운 뒤 건져서 간 무를 섞은 양념에 찍어 밥과 먹는다.",
+      "selectionReason": "제주 월동무가 출하되는 초겨울, 다시마 향을 머금은 따뜻한 두부에 갓 간 무의 산뜻함을 곁들입니다.",
+      "videoIdea": "맑은 냄비에서 두부 한 모서리를 흐트러뜨리지 않고 떠서 하얀 무 위에 간장을 흘리는 장면을 담습니다.",
+      "duplicateReview": "기존 두부전골은 여러 건더기를 함께 끓여 국물째 먹습니다. 유도후는 무염 다시마물에 두부만 데쳐 건진 뒤 개별 양념에 찍습니다. 마파두부처럼 양념에 졸이거나 전분으로 농도를 내지도 않습니다.",
+      "research": {
+        "checkedAt": "2026-12-02",
+        "seasonalNote": "교토에서 겨울은 따뜻한 유도후를 즐기는 계절입니다. 두부는 연중 만듭니다. 한국에서는 12월부터 이듬해 3월에 출하하는 제주 월동무를 양념에 쓰고, 다른 계절에는 그때 유통되는 무로 바꿀 수 있습니다. 외식업협회의 세계 가정식 전망도 참고했습니다.",
+        "sources": [
+          "https://kyoto.travel/en/food-and-drink/",
+          "https://www.japan.travel/en/destinations/kansai/kyoto/",
+          "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kyo_dohu.html",
+          "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpClipNo=6&mvpNo=254",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+          "https://restaurant.org/research-and-media/research/research-reports/whats-hot-food-beverage-trends"
+        ]
+      },
+      "preparationLabels": [
+        "다시마물에 데운 두부",
+        "따뜻한 밥 준비 기준"
+      ]
     }
   ]
 }

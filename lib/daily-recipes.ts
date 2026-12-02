@@ -5,6 +5,104 @@ import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buck
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
   {
+    "slug": "kyoto-inspired-yudofu",
+    "title": "교토식 유도후와 겨울무 간장",
+    "country": "japan",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "맑은 다시마물에서 따끈해진 두부를 한 점씩 건집니다. 겨울무를 갈아 넣은 새콤한 간장과 따뜻한 밥을 곁들이면 부드러운 두부의 콩 맛이 또렷해집니다.",
+    "culturalNote": "교토의 겨울 요리 유도후를 국내 포장 두부로 만들고 제주 월동무를 간 양념과 밥을 곁들인 가정용 한 상입니다.",
+    "localTable": {
+      "region": "일본 · 교토",
+      "ingredient": "교토 두부 · 국내 제주 월동무",
+      "season": "교토의 겨울 음식 · 국내 월동무 12~3월 출하",
+      "note": "교토에서 겨울은 따뜻한 유도후를 즐기는 계절입니다. 두부는 연중 만듭니다. 한국에서는 12월부터 이듬해 3월에 출하하는 제주 월동무를 양념에 쓰고, 다른 계절에는 그때 유통되는 무로 바꿀 수 있습니다."
+    },
+    "cookingTime": 30,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "KYOTO / YUDOFU",
+    "visualCaption": "두부의 상아색과 간장의 호박색, 교토 목조 건물의 격자에서 떠올린 표지",
+    "keywords": [
+      "유도후",
+      "교토",
+      "다시마",
+      "두부",
+      "월동무"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "2인분 장보기와 사용량",
+        "items": [
+          "찌개용 두부 2팩 → 총 500~600g, 다시마 1봉 → 마른 것 5g, 물 800mL",
+          "무 작은 것 1개 → 100g, 쪽파 1묶음 → 2줄기(10g)",
+          "양조간장 1병 → 2큰술, 식초 1병 → 1큰술, 따뜻한 다시마물 2큰술",
+          "밥 2공기 → 360g 또는 즉석밥 2개"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "다시마 향 우리기",
+        "description": "작은 냄비에 물과 다시마를 넣고 10분 둡니다. 약불에 올려 가장자리에 잔기포가 맺히면 다시마를 건지고, 양념에 쓸 국물 2큰술을 덜어 둡니다."
+      },
+      {
+        "title": "겨울무 갈아 찍는 간장 만들기",
+        "description": "다시마가 우러나는 동안 무와 쪽파를 씻습니다. 무는 곱게 갈아 체에 잠깐 받치고 쪽파는 송송 썹니다. 두 종지에 간장·식초·덜어 둔 다시마물을 나누고 간 무와 쪽파를 얹습니다."
+      },
+      {
+        "title": "두부를 흔들리지 않게 데우기",
+        "description": "두부를 한 변 3cm 정도로 잘라 다시마물에 숟가락으로 넣습니다. 중약불로 데우다가 물이 잔잔하게 움직이면 약불로 줄여 5~7분 더 둡니다. 한 점을 갈라 속까지 뜨거워졌는지 확인합니다."
+      },
+      {
+        "title": "한 점씩 건져 밥 곁에 담기",
+        "description": "밥을 두 그릇에 담습니다. 구멍 난 국자나 큰 숟가락으로 두부를 건져 물기를 잠깐 뺍니다. 첫 점은 그대로 맛보고 다음 점부터 무 간장을 조금씩 얹어 먹습니다."
+      }
+    ],
+    "substitutions": [
+      "찌개용 두부 대신 단단한 부침용 두부를 써도 좋습니다. 같은 크기로 잘라 속까지 천천히 데우세요.",
+      "쪽파는 대파의 연한 부분 10g으로, 식초는 레몬즙 같은 양으로 바꿀 수 있습니다."
+    ],
+    "tips": [
+      "30분은 밥이 준비된 기준입니다. 두부를 넣은 뒤 국자로 휘젓지 않으면 모서리가 잘 남습니다.",
+      "남은 두부와 밥은 빨리 소분해 냉장하고 다시 먹을 때 중심까지 74°C로 데우세요."
+    ],
+    "publishedAt": "2026-12-02",
+    "relatedStorySlugs": [],
+    "sources": [
+      {
+        "label": "교토시 관광 안내 · 겨울의 유도후",
+        "url": "https://kyoto.travel/en/food-and-drink/"
+      },
+      {
+        "label": "일본정부관광국 · 교토의 두부와 사찰 음식",
+        "url": "https://www.japan.travel/en/destinations/kansai/kyoto/"
+      },
+      {
+        "label": "일본 농림수산성 · 교토 두부의 역사",
+        "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kyo_dohu.html"
+      },
+      {
+        "label": "농촌진흥청 · 제주 월동무 출하 시기",
+        "url": "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpClipNo=6&mvpNo=254"
+      },
+      {
+        "label": "FoodSafety.gov · 남은 음식 재가열 온도",
+        "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+      },
+      {
+        "label": "미국 외식업협회 · 세계 가정식에 대한 2026 전망",
+        "url": "https://restaurant.org/research-and-media/research/research-reports/whats-hot-food-beverage-trends"
+      }
+    ],
+    "palette": {
+      "from": "#faf0d5",
+      "mid": "#d9bd91",
+      "to": "#a67853",
+      "ink": "#362c27"
+    }
+  },
+  {
     "slug": "lyon-inspired-winter-spinach-salad",
     "title": "겨울 시금치로 만든 리옹식 달걀 샐러드",
     "country": "france",

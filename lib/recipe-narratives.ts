@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "kyoto-inspired-yudofu": narrative(
+    ["절의 식탁에서 겨울의 교토로","일본 농림수산성은 두부가 나라 시대에 중국에서 전해져 사찰과 신사에 올리는 음식으로 쓰였다고 설명합니다. 교토의 불교 음식 문화에는 두부를 여러 방식으로 즐기는 전통이 남아 있고, 겨울이면 따뜻한 유도후가 그중 한 자리를 차지합니다."],
+    ["냄비와 종지가 나뉘는 까닭","교토의 유도후는 다시마물에 두부를 데우고 양념을 곁에 내는 음식입니다. 냄비의 간을 순하게 두면 같은 두부라도 각자 한 점씩 건져 취향에 맞게 맛을 더할 수 있습니다."],
+    ["무를 간 직후의 한 숟갈","먼저 따뜻한 두부 한 점을 혀로 눌러 콩의 은은한 단맛을 느껴 보세요. 다음 점에는 간 무를 조금 얹습니다. 촉촉한 무가 간장을 머금고 부드러운 두부에 닿으면 짠맛과 산미가 한 곳에 몰리지 않습니다."],
+    [{"label":"교토시 관광 안내 · 겨울의 유도후","url":"https://kyoto.travel/en/food-and-drink/"},{"label":"일본정부관광국 · 교토의 두부와 사찰 음식","url":"https://www.japan.travel/en/destinations/kansai/kyoto/"},{"label":"일본 농림수산성 · 교토 두부의 역사","url":"https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/kyo_dohu.html"}],
+  ),
   "lyon-inspired-winter-spinach-salad": narrative(
     ["리옹 부숑의 첫 접시","리옹의 전통 식당인 부숑에서는 프리제 잎에 도톰한 라르동과 구운 빵, 수란을 얹어 전채로 냅니다. 리옹 관광청의 2026년 봄·여름 안내서에도 이 조합이 도시의 식당에서 만날 수 있는 대표 음식으로 실려 있습니다."],
     ["겨울에는 시금치를 한 단","리옹의 여름 접시에서 곱슬곱슬한 프리제가 맡던 자리에 국내 겨울 시금치를 담습니다. 남해에서는 시금치를 겨울 작물로 재배해 왔습니다. 연한 줄기를 조금 남기면 잎이 따뜻한 드레싱에 숨이 죽어도 씹는 맛이 살아 있습니다."],

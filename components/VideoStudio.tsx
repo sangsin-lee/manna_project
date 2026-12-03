@@ -19,7 +19,7 @@ function downloadText(text: string, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function VideoStudio({ recipes, initialRecipe, initialTool }: { recipes: RecipeOption[]; initialRecipe: StudioRecipe; initialTool?: "chatgpt" | "higgsfield" }) {
+export default function VideoStudio({ recipes, initialRecipe }: { recipes: RecipeOption[]; initialRecipe: StudioRecipe }) {
   const [loadedRecipe, setLoadedRecipe] = useState(initialRecipe);
   const [recipeSlug, setRecipeSlug] = useState(initialRecipe.slug);
   const [storyOnly, setStoryOnly] = useState(true);
@@ -198,8 +198,9 @@ export default function VideoStudio({ recipes, initialRecipe, initialTool }: { r
     <main className="video-studio" style={recipeDesignStyle(design)} data-pattern={design.pattern}>
       <header className="studio-heading">
         <Link href="/videos" className="studio-back">← 영상 이야기</Link>
-        <div className="studio-title-row"><div><p className="studio-eyebrow">MANNA TABLE / FILM STUDIO</p><h1>한 편의 식탁 이야기.</h1><p>글을 다듬고, 목소리를 입히고, 영상으로 간직하세요.</p></div><span className="studio-badge">최대 4K · 자막 선택 · 부드러운 장면 전환</span></div>
+        <div className="studio-title-row"><div><p className="studio-eyebrow">MANNA TABLE / FILM STUDIO</p><h1>한 편의 식탁 이야기.</h1><p>글을 다듬고, 목소리를 입히고, 영상으로 간직하세요.</p></div><span className="studio-badge">슬라이드 영상 저장 · 최대 4K</span></div>
       </header>
+      <RecipeAiTools recipes={recipes} initialRecipe={initialRecipe.slug} password={password} onPassword={setPassword} />
       <div className="studio-layout">
         <section className="studio-editor" aria-label="영상 대본 편집">
           <fieldset disabled={busy !== null}>
@@ -235,7 +236,6 @@ export default function VideoStudio({ recipes, initialRecipe, initialTool }: { r
             <div className="studio-playback"><button className="studio-play" disabled={busy !== null || !valid} onClick={preview}>{playing ? "일시 정지" : "▶ 재생"}</button><input aria-label="영상 재생 위치" type="range" min={0} max={Math.max(0.001, duration - 0.001)} step={0.05} value={Math.min(time, Math.max(0.001, duration - 0.001))} disabled={busy !== null} onChange={(event) => { pause(); setTime(Number(event.target.value)); }} /><span>{clock(time)} / {clock(duration)}</span></div>
             <p className="studio-preview-note">{scenes.length}개 화면 · {voiced ? `내레이션 ${voiced}/${narrations.length} 완성` : "현재 무음 미리 보기"}{!allVoiced && voiced > 0 ? " · 미완성 장면은 무음" : ""} · {showCaptions ? hasEstimated ? "자막 시간 추정" : "음성에 맞춘 자막" : "하단 자막 없음"}</p>
           </section>
-          <RecipeAiTools key={loadedRecipe.slug} initialTool={initialTool} title={loadedRecipe.title} frames={loadedRecipe.frames} drafts={drafts} format={format} showCaptions={showCaptions} />
           <section className="studio-produce" aria-label="음성과 영상 만들기">
             <div className="studio-section-heading"><span>03</span><h2>목소리를 입혀 완성하기</h2><small className={ready ? "studio-connected" : ""}>{ready ? `${provider} 음성 설정됨` : connectionError ? "연결 확인 실패" : ready === null ? "연결 확인 중" : "AI 음성 연결 전"}</small></div>
             {ready ? <><div className="studio-voice-row"><div><label htmlFor="studio-password">제작실 비밀번호</label><input type="password" id="studio-password" autoComplete="off" maxLength={256} placeholder="운영자에게 받은 비밀번호" value={password} disabled={busy !== null} onChange={(event) => setPassword(event.target.value)} /></div><button className="studio-outline" disabled={busy !== null || !password || allVoiced || !valid} onClick={() => generateVoice()}>{allVoiced ? "내레이션 완성" : voiced ? "남은 내레이션 만들기" : "AI 내레이션 만들기"}</button></div>{voiced === 0 && <button className="studio-text-button" disabled={busy !== null || !password || !valid} onClick={() => generateVoice(true)}>첫 장면 음성만 만들어 보기</button>}</> : <p className="studio-connection-note">{connectionError ? "음성 연결 상태를 확인하지 못했어요. 대본을 저장한 뒤 새로고침해 주세요. 무음 영상은 계속 만들 수 있습니다." : ready === null ? "음성 서비스 연결을 확인하고 있어요." : connectionIssue === "studio-password" ? "음성 서비스 키가 등록되어 있습니다. 운영자가 제작실 비밀번호를 설정하면 한국어 내레이션을 만들 수 있어요." : "음성 서비스 키 등록을 기다리고 있어요. 운영자 설정을 마친 뒤 새로고침해 주세요. 지금도 대본 편집, 자막과 무음 영상 저장은 가능합니다."}</p>}

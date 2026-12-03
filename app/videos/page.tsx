@@ -64,10 +64,7 @@ export default async function VideosPage() {
             <select id="film-recipe" name="recipe" defaultValue={history.daily.at(-1)?.recipeSlug} className="mt-2 w-full rounded-xl border border-stone-300 bg-white p-3">
               {recipes.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
             </select>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="submit" name="tool" value="chatgpt" className="rounded-full bg-[#294c34] px-5 py-3 text-sm font-bold text-white">ChatGPT로 대본 준비</button>
-              <button type="submit" name="tool" value="higgsfield" className="rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-bold">Higgsfield로 장면 준비</button>
-            </div>
+            <button type="submit" className="mt-3 rounded-full bg-[#294c34] px-5 py-3 text-sm font-bold text-white">이 레시피로 AI 영상 만들기</button>
           </form>
           {siteConfig.youtubeUrl ? (
             <a

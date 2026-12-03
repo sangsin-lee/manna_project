@@ -10,10 +10,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function VideoStudioPage({ searchParams }: { searchParams: Promise<{ recipe?: string; tool?: string }> }) {
-  const { recipe, tool } = await searchParams;
+export default async function VideoStudioPage({ searchParams }: { searchParams: Promise<{ recipe?: string }> }) {
+  const { recipe } = await searchParams;
   const selected = recipes.find((item) => item.slug === recipe) ?? recipes[0];
   const options = recipes.map(({ slug, title }) => ({ slug, title }));
-  const initialTool = tool === "chatgpt" || tool === "higgsfield" ? tool : undefined;
-  return <VideoStudio key={`${selected.slug}-${initialTool ?? ""}`} recipes={options} initialTool={initialTool} initialRecipe={{ slug: selected.slug, title: selected.title, frames: recipeFrames(selected) }} />;
+  return <VideoStudio key={selected.slug} recipes={options} initialRecipe={{ slug: selected.slug, title: selected.title, frames: recipeFrames(selected) }} />;
 }

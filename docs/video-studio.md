@@ -1,5 +1,23 @@
 # 만나의 식탁 영상 제작실
 
+## 레시피로 AI 영상 만들기
+
+제작실 첫 화면에서 레시피와 화면 비율을 고른 뒤 제작실 비밀번호를 입력하고 생성을 누릅니다. OpenAI가 실제 재료와 조리 단계에서 한 장면을 골라 한국어 내레이션과 촬영 대본을 씁니다. Higgsfield의 Kling 3.0 Standard가 그 장면을 8초 음식 영상으로 만들며 한국어 음성과 조리 소리도 함께 생성합니다. 모델이 만든 결과는 제작실에서 재생해 발음을 확인하고 내려받을 수 있습니다. 대본과 영상 생성에는 각 서비스의 API 요금이 적용됩니다.
+
+Vercel에서 다음 서버 전용 환경 변수를 **Production**에 저장하고 재배포합니다. 로컬에서는 `.env.local`에 같은 이름으로 저장합니다.
+
+| 환경 변수 | 설정할 값 |
+| --- | --- |
+| `OPENAI_API_KEY` | Responses API와 대본 모델에 접근할 수 있는 OpenAI 프로젝트 비밀키 |
+| `HIGGSFIELD_API_KEY` | Higgsfield API 키의 ID와 시크릿을 콜론으로 연결한 값 |
+| `VIDEO_STUDIO_PASSWORD` | 편집자가 제작실에서 사용할 16~256자 비밀번호 |
+
+키와 비밀번호는 채팅이나 Git에 올리지 마세요. 설정 화면의 연결 표시는 환경 변수 유무를 확인한 결과입니다. 실제 모델 권한과 잔액은 생성 시 각 서비스에서 확인합니다. [OpenAI 키 관리](https://platform.openai.com/api-keys) · [Higgsfield 키 관리](https://open.higgsfield.ai/api-keys) · [Vercel 운영 설정](https://vercel.com/sangsin-lee/manna-project/settings/environment-variables)
+
+대본이 완성되면 브라우저가 해당 기기에 작업 번호와 대본을 저장하고 영상을 요청합니다. 접수가 끊겨도 같은 레시피의 기존 요청으로 한 시간 안에 이어갈 수 있습니다. 접수된 작업은 같은 브라우저에서 레시피를 다시 선택하고 비밀번호를 입력하면 7일 동안 결과를 조회할 수 있습니다. 제작실 비밀번호를 바꾸면 이전 작업 번호는 만료됩니다. 결과 파일은 서비스의 보관 기간 안에 내려받으세요. [모델 사양](https://open.higgsfield.ai/models/kling-video/v3.0/std/text-to-video/api-reference) · [Higgsfield 결과 보관](https://docs.higgsfield.ai/docs/concepts/requests.md)
+
+## 슬라이드 영상 만들기
+
 `/videos/studio`에서 레시피를 불러오고 장면별 글을 편집합니다. 긴 글은 자동으로 나뉘며,
 사이트의 음식별 색상·지역에서 영감 받은 문양과 부드러운 전환을 담은 영상을 브라우저에서 만듭니다.
 하단 자막은 포함하거나 끌 수 있습니다. 가로 16:9와 세로 9:16을 지원하며 최대 10분입니다.
@@ -81,6 +99,8 @@ WebCodecs를 지원하는 최신 데스크톱 Chrome 또는 Edge를 권장합니
 유튜브 자동 업로드와 정기 실행은 포함하지 않습니다.
 
 ## 검증
+
+`npm run check:ai-video`는 모의 API 응답으로 대본, 영상 접수, 중복 접수 방지, 상태 조회 및 재생 주소 전달을 확인합니다.
 
 `npm run check:video`는 모든 레시피의 원문 보존, 자막 타이밍, 출처 보존,
 API 인증과 요청 크기 제한을 확인합니다. OpenAI 스트림의 WAV 변환, 잘린 음성 거절,

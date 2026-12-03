@@ -1,107 +1,253 @@
 "use client";
 
-import { memo, useMemo, useRef, useState } from "react";
-import type { PresentationFrame } from "@/lib/presentation";
-import { scriptFor, type DraftScene, type VideoFormat } from "@/lib/video-project";
+import { memo, useEffect, useRef, useState } from "react";
+import type { VideoFormat } from "@/lib/video-project";
 
+type Job = { requestId: string; format: VideoFormat; preparationToken?: string; script?: string; jobId?: string };
+type Setup = { ready: boolean; missing: string[] };
+type Result = { script: string; videoUrl?: string; status: "queued" | "running" | "completed" | "failed" };
 type Props = {
-  title: string;
-  frames: PresentationFrame[];
-  drafts: DraftScene[];
-  format: VideoFormat;
-  showCaptions: boolean;
-  initialTool?: keyof typeof services;
+  recipes: { slug: string; title: string }[];
+  initialRecipe: string;
+  password: string;
+  onPassword: (password: string) => void;
 };
 
-const services = {
-  chatgpt: { name: "ChatGPT", url: "https://chatgpt.com/" },
-  higgsfield: { name: "Higgsfield", url: "https://higgsfield.ai/ai/video" },
-} as const;
+const messages = {
+  queued: "제작 요청이 대기 중입니다.",
+  running: "음식 영상을 만들고 있습니다.",
+  completed: "영상이 완성됐습니다.",
+  failed: "영상 생성에 실패했습니다.",
+};
+const storageKey = (slug: string) => `manna:ai-video:v1:${slug}`;
 
-function shotsFor(frames: PresentationFrame[]) {
-  const steps = new Map<string, string[]>();
-  for (const frame of frames) {
-    if (frame.kind !== "step" || !frame.body) continue;
-    const parts = steps.get(frame.title) ?? [];
-    parts.push(frame.body);
-    steps.set(frame.title, parts);
+function readJob(slug: string): Job | null {
+  try {
+    const job = JSON.parse(localStorage.getItem(storageKey(slug)) ?? "null");
+    if (typeof job?.requestId !== "string" || !["landscape", "portrait"].includes(job.format)) return null;
+    if (job.jobId !== undefined && typeof job.jobId !== "string") return null;
+    if (job.preparationToken !== undefined && typeof job.preparationToken !== "string") return null;
+    if (job.script !== undefined && typeof job.script !== "string") return null;
+    return job;
+  } catch {
+    return null;
   }
-  return [
-    { title: "완성 접시", text: "완성한 음식을 접시에 담아 재료의 색과 질감이 보이는 클로즈업으로 마무리한다." },
-    ...Array.from(steps, ([title, parts]) => ({ title, text: parts.join(" ") })),
-  ];
 }
 
-export default memo(function RecipeAiTools({ title, frames, drafts, format, showCaptions, initialTool }: Props) {
-  const [open, setOpen] = useState(Boolean(initialTool));
-  const [provider, setProvider] = useState<keyof typeof services>(initialTool ?? "chatgpt");
-  const [shotIndex, setShotIndex] = useState(0);
-  const [feedback, setFeedback] = useState<{ prompt: string; text: string } | null>(null);
-  const promptField = useRef<HTMLTextAreaElement>(null);
-  const shots = useMemo(() => shotsFor(frames), [frames]);
-  const service = services[provider];
-  const ratio = format === "portrait" ? "세로 9:16" : "가로 16:9";
-  const prompt = useMemo(() => {
-    if (!open) return "";
-    const ingredients = frames.filter((frame) => frame.kind === "ingredients")
-      .flatMap((frame) => frame.items ?? (frame.body ? [frame.body] : [])).join("\n");
-    if (provider === "higgsfield") {
-      const shot = shots[shotIndex];
-      return [
-        `${title} 요리 영상 · ${ratio} · 한 장면`,
-        `화면에 담을 장면: ${shot.title}. ${shot.text}`,
-        `재료 참고 (이 장면에 쓰이는 것만 화면에 등장):\n${ingredients}`,
-        "자연광이 드는 주방. 손과 음식의 질감에 초점을 맞춘 근접 촬영. 한 동작을 끊김 없이 따라가고 음식의 색과 그릇의 모양을 일관되게 유지한다.",
-        "화면에는 글자나 로고를 넣지 않는다.",
-      ].join("\n\n");
-    }
-    return [
-      `만나의 식탁 유튜브 채널에서 소개할 ‘${title}’의 ${ratio} 영상 콘티를 만들어 주세요.`,
-      `편집 대본을 바탕으로 장면마다 예상 길이, 촬영 동작, 한국어 내레이션${showCaptions ? ", 짧은 한국어 자막" : ""}, Higgsfield에서 쓸 장면 생성 프롬프트를 작성해 주세요.`,
-      "조리 순서·재료량·안전 기준을 유지하고, 유래와 지역에 관한 내용은 제공한 출처 안에서 설명해 주세요.",
-      "콘티를 먼저 보여 주세요. 이 대화에 Higgsfield가 연결되어 있고 내가 장면과 크레딧 사용을 확인하면, 선택한 장면부터 영상 클립으로 만들어 주세요.",
-      `레시피 재료\n${ingredients}`,
-      `조리 순서\n${shots.slice(1).map((shot, i) => `${i + 1}. ${shot.title} — ${shot.text}`).join("\n")}`,
-      `조리 메모와 대체 재료\n${frames.filter((frame) => frame.kind === "note").map((frame) => frame.body).join("\n")}`,
-      `편집 대본과 출처\n${scriptFor(drafts)}`,
-    ].join("\n\n");
-  }, [drafts, frames, open, provider, ratio, shotIndex, shots, showCaptions, title]);
+function saveJob(slug: string, job: Job | null) {
+  try {
+    if (job) localStorage.setItem(storageKey(slug), JSON.stringify(job));
+    else localStorage.removeItem(storageKey(slug));
+  } catch { /* Private browsing can disable persistence. The current job is still available in memory. */ }
+}
 
-  async function copyPrompt() {
+function errorText(cause: unknown) {
+  return cause instanceof Error ? cause.message : "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+}
+
+async function readResponse(response: Response) {
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data) {
+    throw new Error(typeof data?.error === "string" ? data.error : `서버 응답을 확인하지 못했습니다 (HTTP ${response.status}).`);
+  }
+  return data;
+}
+
+export default memo(function RecipeAiTools({ recipes, initialRecipe, password, onPassword }: Props) {
+  const [slug, setSlug] = useState(initialRecipe);
+  const [format, setFormat] = useState<VideoFormat>("portrait");
+  const [setup, setSetup] = useState<Setup | null>(null);
+  const [setupError, setSetupError] = useState(false);
+  const [setupAttempt, setSetupAttempt] = useState(0);
+  const [job, setJob] = useState<Job | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [watchPassword, setWatchPassword] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const [downloading, setDownloading] = useState(false);
+  const createLock = useRef(false);
+  const memory = useRef(new Map<string, Job>());
+  const jobId = job?.jobId;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    (async () => {
+      if (setupAttempt === 0) {
+        const restored = readJob(initialRecipe);
+        setJob(restored);
+        if (restored) setFormat(restored.format);
+      }
+      try {
+        const response = await fetch("/api/video/create", { cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
+        const configuration = await readResponse(response);
+        if (!controller.signal.aborted) setSetup(configuration);
+      } catch { if (!controller.signal.aborted) setSetupError(true); }
+    })();
+    return () => controller.abort();
+  }, [initialRecipe, setupAttempt]);
+
+  useEffect(() => {
+    if (!jobId || !watchPassword) return;
+    let active = true;
+    let timer: ReturnType<typeof setTimeout>;
+    let attempts = 0;
+    const controller = new AbortController();
+    const poll = async () => {
+      try {
+        const response = await fetch(`/api/video/create/status?jobId=${encodeURIComponent(jobId)}`, {
+          cache: "no-store", headers: { "x-studio-password": watchPassword },
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]),
+        });
+        const data = await readResponse(response);
+        if (!active) return;
+        if (!Object.hasOwn(messages, data.status)) throw new Error("알 수 없는 작업 상태입니다. 잠시 후 다시 확인해 주세요.");
+        if (data.status === "completed" && (typeof data.videoUrl !== "string" || !data.videoUrl.startsWith("https://"))) {
+          throw new Error("영상 주소를 아직 확인하지 못했습니다. 잠시 후 결과를 다시 확인해 주세요.");
+        }
+        setResult((previous) => ({ status: data.status, script: data.script || previous?.script || "", videoUrl: data.videoUrl }));
+        if (data.status === "failed" || data.status === "completed") {
+          setWatchPassword(null);
+          if (data.status === "failed") setError(data.error || messages.failed);
+        } else if (++attempts >= 120) {
+          setWatchPassword(null);
+        } else {
+          timer = setTimeout(poll, 5000);
+        }
+      } catch (cause) {
+        if (!active) return;
+        setWatchPassword(null);
+        setError(errorText(cause));
+      }
+    };
+    void poll();
+    return () => { active = false; clearTimeout(timer); controller.abort(); };
+  }, [jobId, watchPassword]);
+
+  function remember(nextJob: Job | null) {
+    if (nextJob) memory.current.set(slug, nextJob);
+    else memory.current.delete(slug);
+    saveJob(slug, nextJob);
+    setJob(nextJob);
+  }
+
+  function chooseRecipe(nextSlug: string) {
+    const saved = memory.current.get(nextSlug) ?? readJob(nextSlug);
+    setSlug(nextSlug);
+    setJob(saved);
+    if (saved) setFormat(saved.format);
+    setResult(null);
+    setWatchPassword(null);
+    setError("");
+    const url = new URL(window.location.href);
+    url.searchParams.set("recipe", nextSlug);
+    window.history.replaceState(window.history.state, "", url);
+  }
+
+  async function createVideo() {
+    if (createLock.current || !password || !setup?.ready) return;
+    createLock.current = true;
+    setSubmitting(true);
+    setError("");
     try {
-      await navigator.clipboard.writeText(prompt);
-      setFeedback({ prompt, text: `복사했습니다. ${service.name}의 입력창에 붙여 넣으세요.` });
-    } catch {
-      promptField.current?.focus();
-      promptField.current?.select();
-      setFeedback({ prompt, text: "아래 입력문을 선택했습니다. 기기의 복사 기능을 사용해 주세요." });
+      let pending = job ?? { requestId: crypto.randomUUID(), format };
+      remember(pending);
+      const submit = async (current: Job) => readResponse(await fetch("/api/video/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-studio-password": password },
+        body: JSON.stringify({ recipeSlug: slug, format: current.format, requestId: current.requestId, preparationToken: current.preparationToken }),
+        signal: AbortSignal.timeout(120000),
+      }));
+      let data = await submit(pending);
+      if (!pending.preparationToken && typeof data.preparationToken === "string" && data.preparationToken) {
+        pending = { ...pending, preparationToken: data.preparationToken, script: data.script };
+        remember(pending);
+        data = await submit(pending);
+      }
+      if (typeof data.jobId !== "string" || !data.jobId) throw new Error("요청 번호를 확인하지 못했습니다. 같은 요청을 다시 확인해 주세요.");
+      const script = data.script || pending.script || "";
+      remember({ requestId: pending.requestId, format: pending.format, script, jobId: data.jobId });
+      setResult({ script, status: "queued" });
+      setWatchPassword(password);
+    } catch (cause) {
+      setError(errorText(cause));
+    } finally {
+      createLock.current = false;
+      setSubmitting(false);
     }
+  }
+
+  async function downloadVideo() {
+    if (!result?.videoUrl) return;
+    setDownloading(true);
+    setError("");
+    try {
+      const response = await fetch(result.videoUrl, { credentials: "omit", signal: AbortSignal.timeout(90000) });
+      if (!response.ok) throw new Error();
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${slug}-ai.mp4`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch {
+      setError("자동 다운로드가 어려운 환경입니다. 영상 원본을 열고 플레이어 메뉴에서 저장해 주세요.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  const terminal = result?.status === "completed" || result?.status === "failed";
+  function clearJob() {
+    if (!terminal && !window.confirm("이 기기에서 작업 기록을 지울까요? 서버에 접수된 영상은 계속 생성될 수 있습니다.")) return;
+    remember(null); setResult(null); setError("");
   }
 
   return (
-    <details id="ai-tools" className="studio-produce studio-ai" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary>ChatGPT 대본 · Higgsfield 영상 만들기</summary>
-      {open && <>
-        <p className="studio-help">{title}의 제작 지시문을 복사한 뒤 사용할 서비스에 붙여 넣으세요.</p>
-        <label htmlFor="studio-ai-service">제작 도구</label>
-        <select id="studio-ai-service" value={provider} onChange={(event) => setProvider(event.target.value as keyof typeof services)}>
-          <option value="chatgpt">ChatGPT · 한국어 대본과 장면 구성</option>
-          <option value="higgsfield">Higgsfield · 음식 영상 클립</option>
-        </select>
-        {provider === "higgsfield" && <>
-          <label htmlFor="studio-ai-shot">만들 장면</label>
-          <select id="studio-ai-shot" value={shotIndex} onChange={(event) => setShotIndex(Number(event.target.value))}>
-            {shots.map((shot, i) => <option key={i} value={i}>{shot.title}</option>)}
+    <section id="ai-tools" className="studio-produce studio-ai" aria-labelledby="clip-heading">
+      <h2 id="clip-heading">레시피로 AI 영상 만들기</h2>
+      <p className="studio-help">레시피를 고르면 OpenAI가 한국어 대본을 쓰고 Higgsfield가 8초 음식 영상을 만듭니다. 생성 시 연결한 계정에 이용료가 발생할 수 있습니다.</p>
+      <div className="studio-ai-fields">
+        <div><label htmlFor="clip-recipe">음식</label>
+          <select id="clip-recipe" disabled={submitting || downloading || !setup && !setupError} value={slug} onChange={(event) => chooseRecipe(event.target.value)}>
+            {recipes.map((recipe) => <option key={recipe.slug} value={recipe.slug}>{recipe.title}</option>)}
           </select>
-        </>}
-        <label htmlFor="studio-ai-prompt">{service.name} 입력문</label>
-        <textarea id="studio-ai-prompt" ref={promptField} rows={5} readOnly value={prompt} />
-        <div className="studio-export-actions">
-          <button type="button" className="studio-primary" onClick={copyPrompt}>입력문 복사</button>
-          <a className="studio-outline" href={service.url} target="_blank" rel="noopener noreferrer">{service.name} 열기 ↗</a>
         </div>
-        <p className="studio-status" role="status">{feedback?.prompt === prompt ? feedback.text : ""}</p>
+        <div><label htmlFor="clip-format">화면 비율</label>
+          <select id="clip-format" value={format} disabled={!!job || submitting} onChange={(event) => setFormat(event.target.value as VideoFormat)}>
+            <option value="portrait">세로 9:16 · 쇼츠</option><option value="landscape">가로 16:9</option>
+          </select>
+        </div>
+      </div>
+      {setupError ? <p role="alert" className="studio-error">연결 상태를 확인하지 못했습니다. <button type="button" onClick={() => { setSetupError(false); setSetupAttempt((n) => n + 1); }}>다시 확인</button></p>
+        : !setup ? <p className="studio-help" role="status">연결 확인 중…</p>
+        : !setup.ready && <div className="studio-connection-note">
+          <strong>운영자 설정이 필요합니다.</strong>
+          <p>프로젝트의 Production 환경에 {setup.missing.join(", ")} 값을 저장하고 다시 배포해 주세요.</p>
+          <a href="https://vercel.com/sangsin-lee/manna-project/settings/environment-variables" target="_blank" rel="noopener noreferrer">Vercel 환경 변수 설정 열기 ↗</a>
+        </div>}
+      {(setup?.ready || job?.jobId) && <>
+        <label htmlFor="clip-password">제작실 비밀번호</label>
+        <input type="password" id="clip-password" autoComplete="off" maxLength={256} value={password} onChange={(event) => onPassword(event.target.value)} />
       </>}
-    </details>
+      <div className="studio-export-actions">
+        {!job?.jobId && <button type="button" className="studio-primary" disabled={!setup?.ready || !password || submitting} onClick={createVideo}>
+          {submitting ? "대본 준비 및 영상 요청 중…" : job ? "같은 제작 요청 이어가기" : "대본과 8초 영상 생성"}
+        </button>}
+        {watchPassword && <button type="button" className="studio-outline" onClick={() => setWatchPassword(null)}>상태 확인 일시 정지</button>}
+        {job?.jobId && !watchPassword && <button type="button" className="studio-outline" disabled={!password} onClick={() => { setError(""); setWatchPassword(password); }}>기존 영상 결과 확인</button>}
+        {job && !watchPassword && !submitting && <button type="button" className="studio-text-button" onClick={clearJob}>{terminal ? "새 영상 준비" : "이 기기의 작업 기록 지우기"}</button>}
+      </div>
+      <p className="studio-status" role="status">{watchPassword && result ? messages[result.status] : result?.status === "completed" ? messages.completed : job?.jobId ? "저장된 작업의 진행 상태와 결과를 다시 확인할 수 있습니다." : ""}</p>
+      {job && <p className="studio-help">{job.jobId ? "작업 번호로 결과를 다시 확인할 수 있는 기간은 7일입니다. 완성한 영상은 파일로 저장해 주세요." : job.preparationToken ? "준비된 대본으로 1시간 안에 영상 요청을 이어갈 수 있습니다." : ""}</p>}
+      {error && <p className="studio-error" role="alert">{error}</p>}
+      {(result?.script || job?.script) && <details className="studio-ai-script" open><summary>한국어 대본</summary><p>{result?.script || job?.script}</p></details>}
+      {result?.videoUrl && <div className="studio-result">
+        <video controls playsInline preload="metadata" src={result.videoUrl} aria-label="AI 음식 영상" />
+        <div className="studio-export-actions">
+          <button type="button" className="studio-primary" disabled={downloading} onClick={downloadVideo}>{downloading ? "저장 준비 중…" : "영상 내려받기"}</button>
+          <a href={result.videoUrl} target="_blank" rel="noopener noreferrer" className="studio-outline">영상 원본 열기 ↗</a>
+        </div>
+      </div>}
+    </section>
   );
 });

@@ -25,4 +25,46 @@
 .video-studio .studio-playback input,.video-studio .studio-progress progress{accent-color:var(--dish-accent)}
 .studio-theme-note{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:2px 0 17px;font-size:11px;line-height:1.7;color:var(--dish-muted)}
 .studio-theme-note strong{font-weight:700;color:var(--dish-accent)}
-.studio-ai summary{cursor:pointer;font-size:16px;font-weight:700}.studio-ai summary:focus-visible{outline:3px solid var(--dish-accent);outline-offset:4px}
+.studio-ai {
+  margin: 0 0 24px;
+  scroll-margin-top: 75px;
+}
+.studio-ai h2 {
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 700;
+}
+.studio-ai-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(150px, 1fr);
+  gap: 18px;
+}
+.studio-ai input[type="password"] {
+  max-width: 28rem;
+}
+.studio-ai .studio-connection-note,
+.studio-ai-script {
+  margin-top: 18px;
+}
+.studio-ai .studio-connection-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.studio-ai-script summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.studio-ai-script p {
+  white-space: pre-wrap;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.studio-ai .studio-result video {
+  max-height: 440px;
+  object-fit: contain;
+}
+@media (max-width: 620px) {
+  .studio-ai-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

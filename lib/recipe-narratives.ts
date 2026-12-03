@@ -1,6 +1,6 @@
 import type { Recipe, SourceLink } from "./content";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
-import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
+import { bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
 import { usChickenSources } from "./us-chicken-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "piemontese-inspired-bagna-cauda": narrative(
+    ["18세기 요리책에 남은 한입", "18세기 피에몬테의 요리책에는 기름에 마늘과 소금을 넣고 앤초비를 풀어 카르도 줄기를 찍어 먹는 법이 나옵니다. 지금도 니차 몬페라토에서는 카르도를 흙으로 덮어 기릅니다. 빛을 찾아 휘어진 줄기는 희고 연해서 생으로도 아삭합니다."],
+    ["따뜻한 소스가 식탁에 오르면", "피에몬테에서는 따뜻한 마늘 소스 곁에 생채소와 익힌 채소를 펼쳐 놓습니다. 먹고 싶은 채소를 찍고 빵으로 기름을 받아 먹습니다. 2026년 11월 아스티에서 열린 제14회 바냐 카우다 축제에서도 작은 토기 화로에 소스를 데워 이 식사를 함께 즐겼습니다."],
+    ["배추 속대에 묻어나는 마늘 소스", "마늘이 숟가락에 쉽게 으깨질 만큼 익으면 매운 향이 누그러지고, 앤초비는 따뜻한 기름에 풀려 짭짤한 감칠맛을 냅니다. 집에서는 국내 가을배추의 흰 속대를 찍어 보세요. 씹을 때 배어 나오는 단물이 소스와 어울리고, 포슬하게 갈라진 감자에는 마늘이 소복하게 묻습니다."],
+    bagnaCaudaSources,
+  ),
   "kyoto-inspired-yudofu": narrative(
     ["절의 식탁에서 겨울의 교토로","일본 농림수산성은 두부가 나라 시대에 중국에서 전해져 사찰과 신사에 올리는 음식으로 쓰였다고 설명합니다. 교토의 불교 음식 문화에는 두부를 여러 방식으로 즐기는 전통이 남아 있고, 겨울이면 따뜻한 유도후가 그중 한 자리를 차지합니다."],
     ["냄비와 종지가 나뉘는 까닭","교토의 유도후는 다시마물에 두부를 데우고 양념을 곁에 내는 음식입니다. 냄비의 간을 순하게 두면 같은 두부라도 각자 한 점씩 건져 취향에 맞게 맛을 더할 수 있습니다."],

@@ -1,9 +1,91 @@
 import type { Recipe } from "./content";
+import { bagnaCaudaSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "piemontese-inspired-bagna-cauda",
+    "title": "피에몬테식 바냐 카우다와 겨울 채소",
+    "country": "italy",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "따뜻한 마늘·앤초비 소스를 두 종지에 나눠 담습니다. 배추 속대는 아삭하게, 감자는 포슬하게 찍어 먹고 마지막 한 방울은 바게트로 훑어 먹는 저녁입니다.",
+    "culturalNote": "피에몬테의 바냐 카우다에서 가져온 한 상입니다. 현지에서 즐기는 카르도 자리에 국내 가을배추를 놓고, 삶은 달걀과 빵을 곁들여 두 사람의 저녁으로 차립니다.",
+    "localTable": {
+      "region": "이탈리아 · 피에몬테주 니차 몬페라토와 아스티 일대",
+      "ingredient": "니차 몬페라토의 카르도 · 국내 가을배추 속대",
+      "season": "피에몬테 카르도 10월 초~2월 · 국내 가을배추 10월 중순~12월 하순 수확",
+      "note": "피에몬테에서는 카르도의 줄기를 굽혀 흙으로 덮어 희고 연하게 키운 뒤 생으로 소스에 찍습니다. 국내에서는 가을배추 안쪽의 도톰한 흰 줄기를 씁니다. 다른 계절에도 그때 유통되는 배추나 양배추 속잎으로 만들 수 있습니다."
+    },
+    "cookingTime": 35,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "PIEMONTE / BAGNA CÀUDA",
+    "visualCaption": "마늘의 상아빛과 올리브유의 금빛, 피에몬테 언덕에서 떠올린 곡선",
+    "keywords": [
+      "바냐 카우다",
+      "피에몬테",
+      "카르도",
+      "앤초비",
+      "배추 속대",
+      "따뜻한 딥"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "따뜻한 바냐 카우다 소스",
+        "items": [
+          "깐마늘 1봉 → 중간 크기 8쪽(약 35g)",
+          "기름에 담근 앤초비 필레 1병 또는 1캔 → 기름을 뺀 살 25g",
+          "올리브유 1병 → 4큰술(60mL), 마늘 삶을 물 약 150mL"
+        ]
+      },
+      {
+        "title": "찍어 먹을 채소와 곁들임",
+        "items": [
+          "알배추 1통 → 안쪽 흰 줄기가 붙은 잎 약 180g",
+          "감자 2개 → 약 300g, 달걀 1팩 → 2개",
+          "바게트 1개 → 약 150g, 감자와 달걀 삶을 물 약 1L"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "감자와 달걀 삶기",
+        "description": "씻어 껍질을 벗긴 감자를 3cm 크기로 자릅니다. 냄비에 감자와 껍데기가 온전한 달걀을 넣고 찬물을 잠길 만큼 붓습니다. 끓기 시작하면 불을 줄이고 10~12분 뒤 달걀을 건져 찬물에 식힙니다. 감자는 꼬치가 부드럽게 들어갈 때까지 익혀 물을 뺍니다."
+      },
+      {
+        "title": "마늘을 숟가락으로 눌러 으깨기",
+        "description": "감자가 익는 동안 마늘을 얇게 썹니다. 작은 냄비에 마늘과 물 150mL를 넣고 뚜껑을 덮어 약불에서 10~12분 익힙니다. 마늘이 부드러워지면 체에 밭치고 빈 냄비에 다시 담아 숟가락 등으로 으깹니다."
+      },
+      {
+        "title": "약한 불에서 앤초비 풀기",
+        "description": "불을 끈 냄비의 마늘에 잘게 썬 앤초비와 올리브유를 더합니다. 가장 약한 불에 올려 5~7분 저으며 필레를 눌러 풉니다. 마늘이 갈색으로 변하기 전에, 소스에 작은 마늘 알갱이만 남고 가장자리가 따뜻해지면 불에서 내립니다. 기름이 지글거리면 잠시 냄비를 들어 온도를 낮춥니다."
+      },
+      {
+        "title": "한입씩 찍어 먹는 상 차리기",
+        "description": "배추는 잎 사이까지 씻고 물기를 닦아 흰 줄기를 따라 5~6cm로 자릅니다. 달걀은 껍질을 벗겨 노른자까지 익었는지 확인하고 반으로 가릅니다. 배추·감자·달걀·빵을 접시에 놓고 따뜻한 소스는 각자 종지에 덜어 냅니다. 배추 줄기로 바닥의 마늘까지 살짝 떠 올려 보세요."
+      }
+    ],
+    "substitutions": [
+      "알배추 대신 양배추 속잎이나 셀러리 줄기를 같은 무게로 준비해도 아삭함이 살아납니다.",
+      "바게트는 도톰하게 썬 통밀빵 150g으로 바꿔도 좋습니다. 앤초비는 염장 필레도 쓸 수 있습니다. 겉소금을 씻고 뼈를 제거한 살을 조금씩 넣어 간을 맞추세요."
+    ],
+    "tips": [
+      "배추의 물기를 닦으면 줄기에 소스가 고루 묻습니다. 종지가 식기 쉬우니 미리 따뜻한 물로 데우고 물기를 닦아 두세요.",
+      "마늘을 넣은 기름은 상온에 보관하지 마세요. 찍어 먹은 종지에 남은 소스는 버리고, 따로 덜어 둔 소스는 바로 냉장해 4일 안에 사용하세요."
+    ],
+    "publishedAt": "2026-12-03",
+    "relatedStorySlugs": [],
+    "sources": bagnaCaudaSources,
+    "palette": {
+      "from": "#f3e6ca",
+      "mid": "#c8a269",
+      "to": "#a15e47",
+      "ink": "#552d3b"
+    }
+  },
   {
     "slug": "kyoto-inspired-yudofu",
     "title": "교토식 유도후와 겨울무 간장",

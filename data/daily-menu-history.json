@@ -2208,6 +2208,47 @@
         "다시마물에 데운 두부",
         "따뜻한 밥 준비 기준"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "recipeSlug": "piemontese-inspired-bagna-cauda",
+      "title": "피에몬테식 바냐 카우다와 겨울 채소",
+      "canonicalDish": "Piedmontese bagna càuda",
+      "aliases": [
+        "bagna cauda",
+        "bagna caoda",
+        "바냐카우다",
+        "바냐 카오다"
+      ],
+      "keyIngredients": [
+        "앤초비",
+        "마늘",
+        "올리브유",
+        "배추",
+        "감자",
+        "달걀",
+        "바게트"
+      ],
+      "method": "마늘을 부드럽게 익히고 앤초비와 올리브유에 으깨어 따뜻한 소스를 만든다. 생배추 줄기와 삶은 감자, 달걀, 빵에 곁들여 각자 찍어 먹는다.",
+      "selectionReason": "피에몬테에서 카르도를 수확하는 초겨울, 국내 가을배추의 아삭한 속대와 포슬한 감자를 따뜻한 앤초비·마늘 소스에 찍어 먹습니다.",
+      "videoIdea": "작은 냄비에 앤초비가 풀리는 순간을 가까이 잡고, 흰 배추 줄기에 반짝이는 마늘 소스가 묻어나는 모습으로 마무리합니다.",
+      "duplicateReview": "풀리아의 브로콜리 앤초비 파스타는 삶은 면에 기름 소스를 버무린다. 바냐 카우다는 마늘과 앤초비를 으깬 따뜻한 소스를 따로 내어 생채소와 감자를 한입씩 찍는다. 퐁뒤와 라클렛은 녹인 치즈가 중심이다.",
+      "research": {
+        "checkedAt": "2026-12-03",
+        "seasonalNote": "니차 몬페라토의 굽은 카르도는 10월 초부터 2월까지 수확한다. 국내에서는 10월 중순~12월 하순에 수확하는 가을배추 속대로 식감을 살린다. 아스티에서 11월 29일 마무리된 제14회 바냐 카우다 데이의 주최 측 기록도 확인했다.",
+        "sources": [
+          "https://bagnacaudaday.it/la-ricetta-della-bagna-cauda/",
+          "https://www.fondazioneslowfood.com/it/presidi-slow-food/cardo-gobbo-di-nizza-monferrato/",
+          "https://www.biodiversita-agricola.piemonte.it/cardo-gobbo-di-nizza-monferrato",
+          "https://www.mafra.go.kr/bbs/mafra/68/244519/download.do#page=4",
+          "https://bagnacaudaday.it/comunicati/bagna-cauda-day-una-tavolata-grande-come-il-mondo/",
+          "https://www.cdc.gov/botulism/prevention/index.html"
+        ]
+      },
+      "preparationLabels": [
+        "겨울 채소와 바냐 카우다",
+        "감자·달걀 삶는 시간 포함"
+      ]
     }
   ]
 }

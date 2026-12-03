@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { CountrySlug, Recipe } from "./content";
 
 export type RecipePattern = "grain" | "tiles" | "waves" | "contours" | "linen";
-export type RecipeArt = "miso-katsu" | "labskaus" | "aligot" | "lion-head" | "gnocchi" | "rice" | "steak" | "bowl" | "noodles" | "bread" | "toast" | "potato" | "dessert" | "tart" | "drink" | "minchi" | "loco" | "pork-noodles" | "fish-stew" | "grilled-fish" | "citrus" | "sweet-potato-chicken" | "pear-shrimp" | "pine-noodles" | "tofu-hotpot" | "ongsimi" | "cabbage-jeon" | "deodeok-gui" | "corn-soup" | "chestnut-pasta" | "salt-shrimp" | "ginger-pork" | "apple-crumble" | "lentil-stew" | "jujube-porridge" | "garlic-chicken" | "perilla-kalguksu" | "grape-salad" | "berry-duck" | "cheese-jeon" | "shiitake-japchae" | "apple-pork-rolls" | "yuja-salmon" | "fig-toast" | "octopus-soup" | "cockle-rice" | "persimmon-curry" | "chestnut-yullan" | "oyster-jeon" | "spinach-soup" | "apple-pancakes" | "ginseng-soup" | "chili-tteok" | "crab-custard" | "onion-tart" | "barley-soup" | "salmon-chanchan" | "calabacitas" | "quesadilla" | "chipotle-bowl" | "fried-chicken" | "buffalo-wings" | "ribollita" | "apple-cream-chicken" | "lotus-rib-soup" | "bread-dumplings" | "sundae-bokkeum" | "imoni" | "crab-curry" | "pumpkin-risotto" | "cha-ca" | "alpine-macaroni" | "shrimp-etouffee" | "kiritanpo" | "cabbage-rolls" | "buckwheat-galette" | "rice-steamed-pork" | "broccoli-pasta" | "papet-vaudois" | "fruit-mochi" | "dubai-mochi" | "radish-cake" | "clam-chowder" | "pumpkin-oyaki";
+export type RecipeArt = "bagna-cauda" | "miso-katsu" | "labskaus" | "aligot" | "lion-head" | "gnocchi" | "rice" | "steak" | "bowl" | "noodles" | "bread" | "toast" | "potato" | "dessert" | "tart" | "drink" | "minchi" | "loco" | "pork-noodles" | "fish-stew" | "grilled-fish" | "citrus" | "sweet-potato-chicken" | "pear-shrimp" | "pine-noodles" | "tofu-hotpot" | "ongsimi" | "cabbage-jeon" | "deodeok-gui" | "corn-soup" | "chestnut-pasta" | "salt-shrimp" | "ginger-pork" | "apple-crumble" | "lentil-stew" | "jujube-porridge" | "garlic-chicken" | "perilla-kalguksu" | "grape-salad" | "berry-duck" | "cheese-jeon" | "shiitake-japchae" | "apple-pork-rolls" | "yuja-salmon" | "fig-toast" | "octopus-soup" | "cockle-rice" | "persimmon-curry" | "chestnut-yullan" | "oyster-jeon" | "spinach-soup" | "apple-pancakes" | "ginseng-soup" | "chili-tteok" | "crab-custard" | "onion-tart" | "barley-soup" | "salmon-chanchan" | "calabacitas" | "quesadilla" | "chipotle-bowl" | "fried-chicken" | "buffalo-wings" | "ribollita" | "apple-cream-chicken" | "lotus-rib-soup" | "bread-dumplings" | "sundae-bokkeum" | "imoni" | "crab-curry" | "pumpkin-risotto" | "cha-ca" | "alpine-macaroni" | "shrimp-etouffee" | "kiritanpo" | "cabbage-rolls" | "buckwheat-galette" | "rice-steamed-pork" | "broccoli-pasta" | "papet-vaudois" | "fruit-mochi" | "dubai-mochi" | "radish-cake" | "clam-chowder" | "pumpkin-oyaki";
 export type RecipeDesign = {
   paper: string; soft: string; from: string; mid: string; to: string;
   ink: string; muted: string; accent: string; dark: string; line: string;
@@ -20,6 +20,11 @@ const places: Record<CountrySlug, [string, RecipePattern]> = {
 
 // Visual interpretations of ingredients and places, not claims of traditional patterns.
 const details: Record<string, { art: RecipeArt; caption: string; place?: string; pattern?: RecipePattern; colors?: [string, string, string, string] }> = {
+  "piemontese-inspired-bagna-cauda": {
+    art: "bagna-cauda", pattern: "contours", place: "이탈리아 · 피에몬테",
+    caption: "마늘의 상아빛과 올리브유의 금빛, 피에몬테 언덕에서 떠올린 곡선",
+    colors: ["#f3e6ca", "#c8a269", "#a15e47", "#552d3b"],
+  },
   "kyoto-inspired-yudofu": { art: "tofu-hotpot", pattern: "tiles", place: "일본 · 교토", caption: "두부의 상아색과 간장의 호박색, 교토 목조 건물의 격자에서 떠올린 표지" },
   "lyon-inspired-winter-spinach-salad": { art: "bowl", pattern: "tiles", place: "프랑스 · 리옹", caption: "달걀노른자와 구운 빵의 색, 리옹 식당의 식탁보를 떠올리는 격자" },
   "chiang-mai-inspired-chicken-khao-soi": { art: "noodles", pattern: "contours", place: "태국 · 치앙마이", caption: "커리의 호박빛과 치앙마이 산자락에서 떠올린 등고선" },

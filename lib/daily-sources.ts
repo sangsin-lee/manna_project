@@ -1,5 +1,14 @@
 import type { SourceLink } from "./content";
 
+export const bagnaCaudaSources: SourceLink[] = [
+  { label: "아스티 문화협회 — 이탈리아 요리 아카데미 아스티 지부가 기록한 바냐 카우다", url: "https://bagnacaudaday.it/la-ricetta-della-bagna-cauda/" },
+  { label: "슬로푸드 재단 — 니차 몬페라토 카르도의 수확기와 식탁 풍습", url: "https://www.fondazioneslowfood.com/it/presidi-slow-food/cardo-gobbo-di-nizza-monferrato/" },
+  { label: "피에몬테 농업생물다양성 자료관 — 카르도 재배와 18세기 조리 기록", url: "https://www.biodiversita-agricola.piemonte.it/cardo-gobbo-di-nizza-monferrato" },
+  { label: "농림축산식품부 — 작형별 배추 재배 달력과 가을배추 수확기 (PDF 4쪽)", url: "https://www.mafra.go.kr/bbs/mafra/68/244519/download.do#page=4" },
+  { label: "아스티 문화협회 — 2026년 11월 바냐 카우다 축제 현장", url: "https://bagnacaudaday.it/comunicati/bagna-cauda-day-una-tavolata-grande-come-il-mondo/" },
+  { label: "미국 질병통제예방센터 — 가정에서 만든 마늘기름의 냉장 보관", url: "https://www.cdc.gov/botulism/prevention/index.html" },
+];
+
 export const oyakiSources = {
   oyaki: { label: "일본 농림수산성 — 나가노의 오야키, 화덕 조리와 굽고 찌는 방법", url: "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/oyaki_nagano.html" },
   autumn: { label: "일본 농림수산성 — 신슈의 가루 음식과 가을 호박 소", url: "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/nagano.html" },

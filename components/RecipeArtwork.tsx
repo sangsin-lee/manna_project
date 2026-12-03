@@ -12,6 +12,25 @@ export default function RecipeArtwork({ design, label, compact = false }: { desi
         <circle cx="300" cy="186" r="117" fill={to} fillOpacity=".18" />
 
 
+        {art === "bagna-cauda" && <g strokeLinejoin="round" strokeLinecap="round">
+          {[[-12, 12, -49], [0, 2, -23], [12, 0, 3]].map(([x, y, tilt]) => (
+            <g key={tilt} transform={`translate(${221 + x} ${174 + y}) rotate(${tilt})`}>
+              <path d="M-7 22Q-13-3-26-25Q-33-33-24-40Q-26-50-16-51Q-11-62-1-54Q8-60 15-50Q27-49 23-39Q30-32 21-22Q10 1 7 22Z" fill="#e3dfa4" stroke="#a9a768" strokeWidth="2"/>
+              <path d="M0 18Q1-12-5-45m6 28 12-15m-13 3-12-12" stroke="#faf1cf" strokeWidth="5"/>
+            </g>
+          ))}
+          <path d="M272 215H351L357 260Q314 278 266 260Z" fill={to} stroke={accent} strokeWidth="3"/>
+          <path d="M292 263v-9a18 18 0 0 1 36 0v9" fill="#754432"/>
+          <path d="M309 259q-9-5 0-18q9 9 5 17Z" fill="#efbc72"/>
+          <path d="M238 172Q242 229 296 239Q364 249 382 173Z" fill={to} stroke={accent} strokeWidth="4"/>
+          <ellipse cx="310" cy="171" rx="73" ry="33" fill="#cc8a62" stroke={accent} strokeWidth="3"/>
+          <ellipse cx="310" cy="172" rx="63" ry="24" fill="#a97c42"/>
+          <path d="M260 173q16-15 39-12m21 20q22 1 36-9m-61 9 6 1m21-18 9 1" stroke="#e5bc73" strokeWidth="4"/>
+          <path d="M188 232q8-20 28-20q19 3 25 20q3 14-16 20q-22 9-36-1q-5-7-1-19Z" fill="#d6ad73" stroke="#ac8454" strokeWidth="2"/>
+          <path d="M201 228q9-12 19-9" stroke="#eed4a1" strokeWidth="4"/>
+          <path d="M350 113q30-30 45-16q13 14-12 32l-19 13Z" fill="#faf1cf" stroke="#b4a47b" strokeWidth="2"/>
+          <ellipse cx="378" cy="115" rx="10" ry="8" transform="rotate(-32 378 115)" fill="#e4ad57"/>
+        </g>}
         {art === "miso-katsu" && <g>
           <g stroke="#a8ad76" strokeWidth="5" strokeLinecap="round">
             {[0,1,2,3,4,5].map(i => <path key={i} d={`M${302+i*9} 168q17-40 46-37m-48 32q41-6 51-27`}/>)}

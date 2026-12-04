@@ -2249,6 +2249,46 @@
         "겨울 채소와 바냐 카우다",
         "감자·달걀 삶는 시간 포함"
       ]
+    },
+    {
+      "date": "2026-12-04",
+      "recipeSlug": "oldenburg-inspired-gruenkohl",
+      "title": "올덴부르크식 케일 조림과 훈제 소시지",
+      "canonicalDish": "Oldenburger Grünkohl mit Pinkel",
+      "aliases": [
+        "Grünkohl und Pinkel",
+        "Gruenkohl mit Pinkel",
+        "그륀콜 미트 핑켈",
+        "올덴부르크식 케일과 소시지"
+      ],
+      "keyIngredients": [
+        "케일",
+        "훈제 소시지",
+        "감자",
+        "귀리",
+        "양파",
+        "머스터드"
+      ],
+      "method": "잘게 썬 케일과 양파를 자작하게 조리고 귀리로 국물을 잡는다. 훈제 소시지를 잎 위에서 데우고 따로 삶은 감자를 곁들인다.",
+      "selectionReason": "올덴부르크에서는 겨울 산책 끝에 케일과 소시지를 먹는다. 초겨울 저녁에 국내 쌈케일을 부드럽게 조려 포슬한 감자와 한 접시에 담는다.",
+      "videoIdea": "수북한 케일이 냄비 안에서 숨이 죽는 순간을 담고, 감자를 반으로 갈라 귀리로 걸쭉해진 조림을 한 술 얹는 장면으로 마무리한다.",
+      "duplicateReview": "보주의 파페 보두아는 대파와 감자를 함께 익혀 감자를 으깨고, 토스카나 리볼리타는 흰콩과 빵으로 수프를 걸쭉하게 만든다. 이 접시는 케일 잎 자체를 귀리와 조려 소시지와 통감자 곁에 낸다.",
+      "research": {
+        "checkedAt": "2026-12-04",
+        "seasonalNote": "올덴부르크시가 소개하는 케일 음식의 계절은 11월 초~3월 말이다. 니더작센 관광청이 취재한 지역 농가의 수확기는 10월~4월이다. 국내에는 케일을 포함한 쌈채소의 연중 시설재배 사례가 있다. 2026년 11월 8일 시청 광장 행사 프로그램에서도 전통 요리와 새로운 케일 요리를 함께 소개했다.",
+        "sources": [
+          "https://www.kohltourhauptstadt.de/oldenburg/gruenkohl-rezept",
+          "https://www.reiseland-niedersachsen.de/gruenkohl-hauptstadt-oldenburg",
+          "https://www.oldenburg.de/startseite/kultur/veranstaltungen/veranstaltungshoehepunkte.html",
+          "https://business.oldenburg-tourismus.de/presse/pressemitteilungen/hallo-gruenkohl-terminankuendigung",
+          "https://repository.krei.re.kr/bitstream/2018.oak/19493/1/%EB%8F%84%EC%8B%9C%EB%86%8D%EC%97%85%EC%9D%98%20%EB%B9%84%EC%A0%84%EA%B3%BC%20%EA%B3%BC%EC%A0%9C.pdf#page=68",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+        ]
+      },
+      "preparationLabels": [
+        "귀리로 조린 겨울 케일",
+        "감자 삶는 시간 포함"
+      ]
     }
   ]
 }

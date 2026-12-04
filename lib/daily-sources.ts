@@ -1,5 +1,14 @@
 import type { SourceLink } from "./content";
 
+export const oldenburgKaleSources: SourceLink[] = [
+  { label: "올덴부르크 관광청 — 케일을 귀리와 조려 핑켈·감자를 곁들이는 조리법", url: "https://www.kohltourhauptstadt.de/oldenburg/gruenkohl-rezept" },
+  { label: "니더작센 관광청 — 올덴부르크 케일 농가의 수확기와 1889년부터 이어진 식당", url: "https://www.reiseland-niedersachsen.de/gruenkohl-hauptstadt-oldenburg" },
+  { label: "올덴부르크시 — 겨울 케일 산책의 역사와 식사철", url: "https://www.oldenburg.de/startseite/kultur/veranstaltungen/veranstaltungshoehepunkte.html" },
+  { label: "올덴부르크 관광청 — 2026년 11월 8일 시청 광장의 케일 축제 안내", url: "https://business.oldenburg-tourismus.de/presse/pressemitteilungen/hallo-gruenkohl-terminankuendigung" },
+  { label: "한국농촌경제연구원 — 케일을 포함한 쌈채소의 연중 시설재배 사례 (PDF 68쪽)", url: "https://repository.krei.re.kr/bitstream/2018.oak/19493/1/%EB%8F%84%EC%8B%9C%EB%86%8D%EC%97%85%EC%9D%98%20%EB%B9%84%EC%A0%84%EA%B3%BC%20%EA%B3%BC%EC%A0%9C.pdf#page=68" },
+  { label: "미국 FoodSafety.gov — 소시지의 고기 종류별 조리 온도와 남은 음식 재가열", url: "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" },
+];
+
 export const bagnaCaudaSources: SourceLink[] = [
   { label: "아스티 문화협회 — 이탈리아 요리 아카데미 아스티 지부가 기록한 바냐 카우다", url: "https://bagnacaudaday.it/la-ricetta-della-bagna-cauda/" },
   { label: "슬로푸드 재단 — 니차 몬페라토 카르도의 수확기와 식탁 풍습", url: "https://www.fondazioneslowfood.com/it/presidi-slow-food/cardo-gobbo-di-nizza-monferrato/" },

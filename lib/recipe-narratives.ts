@@ -1,6 +1,6 @@
 import type { Recipe, SourceLink } from "./content";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
-import { bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
+import { oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
 import { usChickenSources } from "./us-chicken-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "oldenburg-inspired-gruenkohl": narrative(
+    ["1889년부터 케일을 끓여 온 주방", "독일 북서부 올덴부르크에는 1889년부터 인근에서 난 케일을 요리해 온 식당이 있습니다. 이 집 주방에서는 지금도 케일 잎을 양파와 굵게 부순 귀리, 머스터드, 육수와 함께 오래 조립니다. 접시에는 곡물이 든 지역 소시지 핑켈과 감자를 곁들입니다."],
+    ["겨울 산책 끝에 기다리는 식사", "올덴부르크에서는 여럿이 겨울 길을 걷고 나서 따뜻한 케일 요리로 허기를 달래는 나들이를 ‘콜투어’라고 부릅니다. 이곳의 케일 식사철은 11월 초부터 3월 말까지입니다. 2026년 11월 8일 시청 광장의 시즌 개막 행사에도 케일을 맛보는 자리가 마련됐습니다."],
+    ["포슬한 감자 위에 케일 한 술", "집에서는 다 익혀 판매하는 훈제 소시지로 핑켈의 자리를 채우고, 케일에는 납작하게 누른 압착 귀리를 넣습니다. 귀리가 국물을 머금으면 부드러워진 잎이 한 숟가락에 모입니다. 삶은 감자를 반으로 갈라 조림을 얹으면 소시지의 훈연 향 사이로 머스터드 향이 올라옵니다."],
+    oldenburgKaleSources,
+  ),
   "piemontese-inspired-bagna-cauda": narrative(
     ["18세기 요리책에 남은 한입", "18세기 피에몬테의 요리책에는 기름에 마늘과 소금을 넣고 앤초비를 풀어 카르도 줄기를 찍어 먹는 법이 나옵니다. 지금도 니차 몬페라토에서는 카르도를 흙으로 덮어 기릅니다. 빛을 찾아 휘어진 줄기는 희고 연해서 생으로도 아삭합니다."],
     ["따뜻한 소스가 식탁에 오르면", "피에몬테에서는 따뜻한 마늘 소스 곁에 생채소와 익힌 채소를 펼쳐 놓습니다. 먹고 싶은 채소를 찍고 빵으로 기름을 받아 먹습니다. 2026년 11월 아스티에서 열린 제14회 바냐 카우다 축제에서도 작은 토기 화로에 소스를 데워 이 식사를 함께 즐겼습니다."],

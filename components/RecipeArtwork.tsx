@@ -12,6 +12,24 @@ export default function RecipeArtwork({ design, label, compact = false }: { desi
         <circle cx="300" cy="186" r="117" fill={to} fillOpacity=".18" />
 
 
+        {art === "gruenkohl" && <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M186 183q-8-21 12-31-3-21 19-24 9-23 29-14 17-19 36-6 19-14 36-2 25-10 34 13 28-6 31 18 28 7 15 30 20 15 2 33 10 19-12 28-4 25-29 18-15 20-32 9-21 18-40 1-23 13-35-6-27 6-33-15-25 2-24-23-24-9-9-29Z" fill="#647044" stroke="#435335" strokeWidth="3"/>
+          {[[216,164],[250,133],[302,125],[354,143],[377,179],[339,220],[285,234],[241,218],[205,193],[292,185]].map(([x,y]) => (
+            <path key={x} transform={`translate(${x} ${y})`} d="m-12 3 6-7 5 6 6-10 7 5m-7 8 6-2" stroke="#9aa06c" strokeWidth="4"/>
+          ))}
+          {[[222,226,-18],[245,253,14],[194,249,31]].map(([x,y,tilt]) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`}>
+              <path d="M-24-4q0-14 16-19 15-6 28 5 10 15-2 28-15 13-34 4-11-5-8-18Z" fill="#eaca88" stroke="#af854a" strokeWidth="3"/>
+              <path d="M-15-7q6-9 18-10" stroke="#f8e4b3" strokeWidth="4"/>
+            </g>
+          ))}
+          <g transform="rotate(-21 310 182)">
+            <path d="m235 169-7-7-5 5 9 9m151 5 9 6 3-6-9-6" fill={to} stroke="#694137" strokeWidth="2"/>
+            <path d="M235 161C269 137 337 134 381 161c19 12 12 40-8 41-6 0-12-3-18-6-30-16-68-14-96 1-22 13-43-20-24-36Z" fill={to} stroke="#713e33" strokeWidth="4"/>
+            <path d="M245 166q45-27 99-12" stroke="#d58b67" strokeWidth="7"/>
+            <path d="m265 157 5 10m18-16 5 10m21-13 5 9m22-5 4 8" stroke="#874737" strokeWidth="3"/>
+          </g>
+        </g>}
         {art === "bagna-cauda" && <g strokeLinejoin="round" strokeLinecap="round">
           {[[-12, 12, -49], [0, 2, -23], [12, 0, 3]].map(([x, y, tilt]) => (
             <g key={tilt} transform={`translate(${221 + x} ${174 + y}) rotate(${tilt})`}>

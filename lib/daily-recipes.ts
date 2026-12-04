@@ -1,10 +1,96 @@
 import type { Recipe } from "./content";
-import { bagnaCaudaSources } from "./daily-sources";
+import { bagnaCaudaSources, oldenburgKaleSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "oldenburg-inspired-gruenkohl",
+    "title": "올덴부르크식 케일 조림과 훈제 소시지",
+    "country": "germany",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "케일 한 냄비가 숨이 죽으면 양파와 훈제 소시지의 맛이 잎 사이로 배어듭니다. 귀리로 국물을 자작하게 잡고, 따끈한 감자를 한입씩 쪼개 조림을 얹어 먹습니다.",
+    "culturalNote": "독일 북서부 올덴부르크에서 겨울 나들이 끝에 먹는 케일 요리에서 가져왔습니다. 현지의 곡물 소시지 핑켈과 거칠게 부순 귀리를 국내에서 구하기 쉬운 훈제 소시지와 납작귀리로 바꾼 2인용 조리법입니다.",
+    "localTable": {
+      "region": "독일 · 니더작센주 올덴부르크",
+      "ingredient": "올덴부르크의 겨울 케일과 핑켈 · 국내 쌈케일",
+      "season": "올덴부르크의 케일 식사철 11월 초~3월 말 · 국내 쌈케일은 연중 시설재배 사례가 있음",
+      "note": "니더작센 관광청이 소개한 현지 농가는 품종을 달리해 10월부터 이듬해 4월까지 케일을 수확합니다. 한국농촌경제연구원은 국내 시설농가에서 케일을 포함한 쌈채소를 연중 재배하는 사례를 기록했습니다. 장을 볼 때는 줄기가 연한 쌈케일이나 곱슬케일을 고르세요."
+    },
+    "cookingTime": 40,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "OLDENBURG / GRÜNKOHL",
+    "visualCaption": "짙은 케일과 훈제 소시지의 적갈색, 올덴부르크 겨울 식탁보를 떠올린 선",
+    "keywords": [
+      "올덴부르크",
+      "그륀콜",
+      "핑켈",
+      "쌈케일",
+      "훈제 소시지",
+      "귀리"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "케일 조림",
+        "items": [
+          "쌈케일 또는 곱슬케일 100g 포장 3봉 → 굵은 줄기를 떼고 잎 약 240g",
+          "양파 1개 → 중간 크기 ½개(약 90g), 식용유 1병 → 2작은술(10mL)",
+          "무가당 납작귀리(롤드 오트) 1봉 → 20g, 물 250mL",
+          "완전히 익힌 훈제 소시지 1팩 → 2개(총 180~200g)"
+        ]
+      },
+      {
+        "title": "감자와 곁들임",
+        "items": [
+          "감자 중간 크기 2~3개 → 약 400g, 삶을 물 약 800mL",
+          "디종 머스터드 또는 홀그레인 머스터드 1병 → 2작은술, 후추 1통 → 한 꼬집"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "감자부터 불에 올리기",
+        "description": "감자는 껍질을 벗겨 3~4cm로 자릅니다. 작은 냄비에 찬물과 함께 담아 끓이고 중불로 낮춰 12~15분 삶습니다. 젓가락이 가운데까지 쑥 들어가면 물을 버리고 뚜껑을 살짝 열어 김을 날립니다."
+      },
+      {
+        "title": "케일 손질하고 양파 볶기",
+        "description": "감자가 익는 동안 케일을 흐르는 물에 씻고 굵은 가운데 줄기는 떼어냅니다. 잎을 겹쳐 1cm 폭으로 썰고 양파는 잘게 다집니다. 넓은 냄비에 기름을 두르고 중약불에서 양파를 3~4분 볶아 부드럽게 만듭니다."
+      },
+      {
+        "title": "케일을 뭉근하게 조리기",
+        "description": "양파 위에 케일을 두세 번 나눠 넣습니다. 물 250mL 중 조금을 부어 잎이 가라앉으면 다음 잎과 나머지 물을 넣습니다. 뚜껑을 덮고 약불에서 12~15분 조립니다. 잎을 맛보고 질기면 물을 두어 숟갈 보태 더 익힙니다."
+      },
+      {
+        "title": "귀리로 농도를 잡고 소시지 데우기",
+        "description": "납작귀리와 머스터드 1작은술을 케일에 섞고 소시지 2개를 위에 얹습니다. 뚜껑을 덮어 약불에서 7~10분, 제품의 가열 안내에 맞춰 속까지 데웁니다. 중간에 바닥을 한 번 저어 주세요. 국물이 많으면 마지막에 뚜껑을 열고 숟가락으로 케일을 떴을 때 촉촉하게 뭉칠 정도로 졸입니다."
+      },
+      {
+        "title": "감자를 갈라 조림 얹기",
+        "description": "따뜻한 접시에 케일을 도톰하게 담고 그 위에 소시지를 놓습니다. 감자와 남은 머스터드를 옆에 담고 후추를 뿌립니다. 감자를 포크로 갈라 케일 한 숟갈과 소시지 한 점을 함께 먹습니다."
+      }
+    ],
+    "substitutions": [
+      "쌈케일과 곱슬케일은 같은 무게로 바꿔 쓸 수 있습니다. 두껍고 질긴 잎은 가늘게 썰어 먼저 익히세요.",
+      "무가당 퀵오트를 쓰면 15g만 마지막 3분에 넣으세요. 얇은 귀리는 금세 퍼지므로 농도를 보고 물을 조금 더해도 좋습니다.",
+      "훈제 소시지 대신 완전히 익힌 프랑크 소시지를 같은 무게로 써도 좋습니다. 이때는 훈연 향이 한결 옅습니다."
+    ],
+    "tips": [
+      "소시지와 머스터드가 짭짤하니 접시에 담기 직전 케일을 먼저 맛보세요. 구수한 귀리와 케일 맛이 살아야 감자와도 잘 어울립니다.",
+      "이 조리 시간은 완전히 익힌 소시지 기준입니다. 생소시지를 쓸 때는 따로 충분히 익혀 온도계로 돼지고기·소고기는 중심 71°C, 닭고기·칠면조는 74°C를 확인한 뒤 곁들입니다."
+    ],
+    "publishedAt": "2026-12-04",
+    "relatedStorySlugs": [],
+    "sources": oldenburgKaleSources,
+    "palette": {
+      "from": "#f1e5ca",
+      "mid": "#d2a06f",
+      "to": "#9a5545",
+      "ink": "#343a2c"
+    }
+  },
   {
     "slug": "piemontese-inspired-bagna-cauda",
     "title": "피에몬테식 바냐 카우다와 겨울 채소",

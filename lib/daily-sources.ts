@@ -1,4 +1,13 @@
 import type { SourceLink } from "./content";
+import { gyeongnamSources } from "./gyeongnam-sources";
+
+export const tongyeongOysterRiceSources: SourceLink[] = [
+  gyeongnamSources.oyster,
+  { label: "한국관광공사 — 통영 도남동에서 뚝배기에 지어 내는 굴밥", url: "https://access.visitkorea.or.kr/food/detail.do?cotId=6e585c58-391c-4fa3-8bd0-0b4491107bb9" },
+  { label: "해양수산부 — 굴을 선정한 2026년 12월 이달의 수산물", url: "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=69589&menuSeq=971" },
+  { label: "농촌진흥청 농사로 — 제주 월동무의 재배와 12월부터 이듬해 3월까지의 출하", url: "https://www.nongsaro.go.kr/portal/ps/psb/psby/vodPlay.ps?mvpClipNo=6&mvpNo=254" },
+  { label: "식품의약품안전처 — 가열조리용 굴의 중심 온도와 가열 시간", url: "https://www.korea.kr/multi/visualNewsView.do?newsId=148939513" },
+];
 
 export const oldenburgKaleSources: SourceLink[] = [
   { label: "올덴부르크 관광청 — 케일을 귀리와 조려 핑켈·감자를 곁들이는 조리법", url: "https://www.kohltourhauptstadt.de/oldenburg/gruenkohl-rezept" },

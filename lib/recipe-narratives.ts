@@ -1,6 +1,6 @@
 import type { Recipe, SourceLink } from "./content";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
-import { oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
+import { tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
 import { usChickenSources } from "./us-chicken-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "tongyeong-oyster-radish-pot-rice": narrative(
+    ["통영 바다에 줄을 드리워 기른 굴", "가리비나 굴의 빈 껍데기에 어린 굴을 붙여 바닷속에 매달아 키우는 방식을 수하식이라고 합니다. 1960년 무렵 남해안에 이 방식이 자리 잡으면서 통영은 굴의 주요 산지가 됐습니다. 통영에서는 10월 말부터 햇굴 출하가 본격화됩니다."],
+    ["도남동 뚝배기에서 집 냄비로", "통영 도남동에는 굴밥을 지어 뚝배기째 내는 식당이 있습니다. 굴을 맛보기 좋은 12월이면 제주에서도 밭에서 겨울을 나는 무를 출하하기 시작합니다. 이 두 재료가 만나는 철에 맞춰 집에서는 채 썬 무를 쌀 위에 펴 얹고 냄비밥을 짓습니다."],
+    ["밥물에 남겨 두는 굴 향", "굴을 먼저 속까지 익혀 건져 두고 그 국물로 쌀과 무를 익힙니다. 뜸을 들일 때 굴을 다시 얹으면 밥알에는 굴 향이 배고 굴살은 오래 끓여 질겨지는 일을 피할 수 있습니다. 양념간장을 넣기 전에 무채와 밥을 한술 떠 보세요. 부드러워진 무의 단맛 뒤에 바다 향이 남습니다."],
+    tongyeongOysterRiceSources,
+  ),
   "oldenburg-inspired-gruenkohl": narrative(
     ["1889년부터 케일을 끓여 온 주방", "독일 북서부 올덴부르크에는 1889년부터 인근에서 난 케일을 요리해 온 식당이 있습니다. 이 집 주방에서는 지금도 케일 잎을 양파와 굵게 부순 귀리, 머스터드, 육수와 함께 오래 조립니다. 접시에는 곡물이 든 지역 소시지 핑켈과 감자를 곁들입니다."],
     ["겨울 산책 끝에 기다리는 식사", "올덴부르크에서는 여럿이 겨울 길을 걷고 나서 따뜻한 케일 요리로 허기를 달래는 나들이를 ‘콜투어’라고 부릅니다. 이곳의 케일 식사철은 11월 초부터 3월 말까지입니다. 2026년 11월 8일 시청 광장의 시즌 개막 행사에도 케일을 맛보는 자리가 마련됐습니다."],

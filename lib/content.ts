@@ -320,6 +320,7 @@ export const countries: Country[] = [
     ],
     storySlugs: [hanjeongseonStory.slug, "korean-banchan-culture", "korean-market-food"],
     recipeSlugs: [
+      "tongyeong-oyster-radish-pot-rice",
       ...hanjeongseonRecipes.map((recipe) => recipe.slug),
       "same-day-kimjang-kimchi",
       "mala-tteokbokki",

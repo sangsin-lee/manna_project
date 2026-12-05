@@ -1,10 +1,95 @@
 import type { Recipe } from "./content";
-import { bagnaCaudaSources, oldenburgKaleSources } from "./daily-sources";
+import { bagnaCaudaSources, oldenburgKaleSources, tongyeongOysterRiceSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "tongyeong-oyster-radish-pot-rice",
+    "title": "통영 굴무솥밥",
+    "country": "korea",
+    "domesticRegion": "gyeongnam",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "굴을 익힌 국물을 밥물로 쓰면 첫 숟갈부터 은은한 바다 향이 납니다. 흰쌀 사이에 부드럽게 익은 무채와 통통한 굴을 담고, 쪽파 양념간장은 먹을 만큼만 얹습니다.",
+    "culturalNote": "통영 도남동에서 뚝배기에 지어 내는 굴밥을 떠올리며 만든 가정용 냄비밥입니다. 이 레시피에서는 겨울무를 더하고 굴은 먼저 익혔다가 뜸 들일 때 다시 얹습니다.",
+    "localTable": {
+      "region": "한국 · 경상남도 통영",
+      "ingredient": "통영 굴 · 국내 겨울무",
+      "season": "통영 굴은 12월~2월 초가 별미 · 제주 월동무는 12~3월 출하",
+      "note": "통영 굴은 10월 말부터 본격적으로 출하됩니다. 장을 볼 때는 포장에서 굴의 산지와 냉장·냉동 표시를 확인하세요. 무는 12월부터 출하되는 제주 월동무나 단단한 가을 저장무가 잘 어울립니다. 해양수산부는 굴을 2026년 12월 이달의 수산물로 선정했습니다."
+    },
+    "cookingTime": 50,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "TONGYEONG / OYSTER RICE",
+    "visualCaption": "굴과 무의 진줏빛, 통영 앞바다에서 떠올린 겹물결",
+    "keywords": [
+      "통영",
+      "굴밥",
+      "굴솥밥",
+      "겨울무",
+      "경남",
+      "냄비밥"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "두 사람의 굴무솥밥",
+        "items": [
+          "멥쌀 1봉 → 마른 쌀 200g, 불릴 물 넉넉히",
+          "깐 굴 1봉 → 물기 뺀 굴 180g, 굴 익힐 물 350mL(이 중 국물 215mL를 밥물로 사용)",
+          "무 1토막 → 껍질 손질 후 120g"
+        ]
+      },
+      {
+        "title": "쪽파 양념간장",
+        "items": [
+          "쪽파 1묶음 → 2줄기(약 10g), 양조간장 1병 → 1큰술(15mL)",
+          "참기름 1병 → 1작은술, 볶은 참깨 1봉 → 1작은술, 마실 물 1큰술(15mL)"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "쌀을 불리는 동안 무채 썰기",
+        "description": "쌀을 씻어 찬물에 20분 불리고 체에 밭칩니다. 그사이 무는 4cm 길이, 3mm 굵기로 채 썹니다. 쪽파를 송송 썰어 간장·참기름·깨·물 1큰술을 섞어 두세요."
+      },
+      {
+        "title": "굴을 익히고 맑은 국물 받기",
+        "description": "찬물에 굴을 살살 헹구며 껍데기 조각을 골라냅니다. 바닥 두꺼운 냄비에 물 350mL를 끓이고 굴을 넣습니다. 다시 끓으면 가장 두꺼운 굴의 중심이 85°C 이상인 상태로 1분 이상 익힙니다. 깨끗한 국자로 굴을 접시에 건져 덮고, 국물은 고운 체에 걸러 215mL를 계량하세요. 부족한 양은 물로 채웁니다."
+      },
+      {
+        "title": "굴 국물로 무밥 짓기",
+        "description": "빈 냄비 바닥에 불린 쌀을 고르게 펴고 무채를 얹은 뒤 계량한 국물을 붓습니다. 뚜껑을 덮어 중불로 올리고 김이 오르며 끓기 시작하면 가장 약한 불로 줄여 12분 익힙니다."
+      },
+      {
+        "title": "익힌 굴 얹어 뜸 들이기",
+        "description": "뚜껑을 잠깐 열어 익힌 굴을 무채 위에 펼칩니다. 다시 덮어 약불로 1분 데운 다음 불을 끄고 10분 뜸을 들이세요. 이때 뚜껑을 닫아 두면 위쪽 쌀알까지 고루 익습니다."
+      },
+      {
+        "title": "굴을 살려 담고 양념 곁들이기",
+        "description": "큰 굴 몇 개를 먼저 덜어 둡니다. 주걱을 냄비 가장자리로 넣어 바닥의 밥과 무채를 가볍게 섞고 두 그릇에 나눕니다. 남겨 둔 굴을 얹고 양념간장은 맨밥을 한입 맛본 뒤 조금씩 더하세요."
+      }
+    ],
+    "substitutions": [
+      "냉장 굴 대신 냉동 굴을 쓸 때는 제품 안내에 따라 해동·가열하고, 해동해 쓸 제품은 냉장고에서 해동한 뒤 물기를 뺍니다. 굴의 중심 가열 기준은 같습니다.",
+      "쪽파 대신 대파의 연한 초록 부분을 잘게 썰어 같은 양으로 쓰세요. 겨울무 대신 다른 계절에 유통되는 무도 같은 굵기로 채 썰면 됩니다."
+    ],
+    "tips": [
+      "무에서도 물이 나오므로 굴을 익힌 국물은 꼭 계량하세요. 무른 밥을 피하려면 불린 쌀의 물기도 충분히 빼 주세요.",
+      "생굴을 만진 손과 도구는 씻고, 익힌 굴을 옮길 때는 깨끗한 접시와 국자를 쓰세요. 솥의 잔열로 뜸 들이기 전에 굴을 충분히 익히는 것이 이 조리법의 순서입니다."
+    ],
+    "publishedAt": "2026-12-05",
+    "relatedStorySlugs": [],
+    "sources": tongyeongOysterRiceSources,
+    "palette": {
+      "from": "#f3e9d8",
+      "mid": "#c6a488",
+      "to": "#709495",
+      "ink": "#30464a"
+    }
+  },
   {
     "slug": "oldenburg-inspired-gruenkohl",
     "title": "올덴부르크식 케일 조림과 훈제 소시지",

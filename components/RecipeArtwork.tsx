@@ -12,6 +12,28 @@ export default function RecipeArtwork({ design, label, compact = false }: { desi
         <circle cx="300" cy="186" r="117" fill={to} fillOpacity=".18" />
 
 
+        {art === "oyster-rice" && <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M180 166h-21q-15 0-15 11t15 11h20m238-22h18q14 0 14 11t-14 11h-17" stroke="#57483f" strokeWidth="9"/>
+          <path d="M175 172q4 70 46 87 75 32 153-1 42-19 45-86Z" fill="#80634e" stroke="#54483f" strokeWidth="4"/>
+          <path d="M193 209q10 32 40 42" stroke="#a98b6d" strokeWidth="5"/>
+          <ellipse cx="297" cy="170" rx="122" ry="59" fill="#594c42" stroke="#443f39" strokeWidth="4"/>
+          <ellipse cx="297" cy="169" rx="112" ry="50" fill="#f4e6cd" stroke="#bdab8b" strokeWidth="2"/>
+          {[[216,160],[232,184],[253,142],[291,131],[312,151],[340,136],[373,157],[354,185],[306,204],[265,197],[250,169]].map(([x,y]) => (
+            <path key={x} transform={`translate(${x} ${y})`} d="m-4 1 4-3m4 6 5-2" stroke="#d8c6a6" strokeWidth="3"/>
+          ))}
+          <path d="m238 155 39 17-3 5-39-17Zm53-18 43 9-1 5-44-8Zm43 39 45-11 1 6-43 11Zm-76 17 46-10 1 5-44 12Z" fill="#fff6df" stroke="#c8c5a7" strokeWidth="1.5"/>
+          {[[236,168,-18],[285,146,16],[348,155,-20],[295,188,14],[365,182,-9]].map(([x,y,tilt]) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`}>
+              <path d="M-20-3q1-9 11-11 12-7 19-1 12-1 13 9 4 7-3 10-2 6-9 5-6 5-13 2-7 2-12-4-7-2-6-10Z" fill="#e1d9c5" stroke="#7b7d73" strokeWidth="2"/>
+              <path d="M-12-4q15-14 22-2" stroke="#fbf2dd" strokeWidth="4"/>
+              <path d="M-7 7q4-3 8 0t7-2 7-3" stroke="#93938a" strokeWidth="2"/>
+            </g>
+          ))}
+          <g transform="rotate(-8 468 191)" stroke={ink} opacity=".7">
+            <ellipse cx="468" cy="140" rx="11" ry="20" fill="#c0c3b9" strokeWidth="2"/>
+            <path d="M468 160v106" strokeWidth="5"/>
+          </g>
+        </g>}
         {art === "gruenkohl" && <g strokeLinecap="round" strokeLinejoin="round">
           <path d="M186 183q-8-21 12-31-3-21 19-24 9-23 29-14 17-19 36-6 19-14 36-2 25-10 34 13 28-6 31 18 28 7 15 30 20 15 2 33 10 19-12 28-4 25-29 18-15 20-32 9-21 18-40 1-23 13-35-6-27 6-33-15-25 2-24-23-24-9-9-29Z" fill="#647044" stroke="#435335" strokeWidth="3"/>
           {[[216,164],[250,133],[302,125],[354,143],[377,179],[339,220],[285,234],[241,218],[205,193],[292,185]].map(([x,y]) => (
@@ -953,7 +975,7 @@ export default function RecipeArtwork({ design, label, compact = false }: { desi
         {art === "dessert" && <g><path d="m206 165 91-51 106 54-9 80-94 31-90-40Z" fill="#cd9957" stroke={accent} strokeWidth="3"/><path d="m214 176 87 38 91-36-3 34-88 34-87-35Z" fill="#fbebcb"/><path d="m206 165 94 42 103-39-106-54Z" fill="#a46a42"/><path d="m238 158 65 27 63-23-66-28Z" fill="#e8bf77"/><path d="m246 160 11-4m49 6 12 6m13-22 10 4" stroke={accent} strokeWidth="6" strokeLinecap="round"/></g>}
         {art === "tart" && <g><path d="m218 160 13 91q69 51 139 0l13-91Z" fill="#b77c45"/><ellipse cx="300" cy="164" rx="91" ry="75" fill="#e0ab60" stroke="#a26a36" strokeWidth="6"/><ellipse cx="300" cy="164" rx="73" ry="58" fill="#f4d388"/>{[0,1,2,3,4,5,6].map(i=><ellipse key={i} cx={259+(i*29)%88} cy={130+(i*19)%61} rx={i%2 ? 11 : 7} ry="5" transform={`rotate(${i*31} ${259+(i*29)%88} ${130+(i*19)%61})`} fill="#855038"/>)}</g>}
         {art === "drink" && <g><path d="M226 140h136l-14 119q-55 35-108 0Z" fill="#fff1d9" stroke={accent} strokeWidth="4"/><path d="M364 155c74-17 65 87-11 69" stroke={accent} strokeWidth="12"/><ellipse cx="294" cy="142" rx="67" ry="24" fill="#a97240" stroke={accent} strokeWidth="4"/><path d="M268 104q-23-23 0-48m43 48q-23-23 0-48" stroke={ink} strokeOpacity=".4" strokeWidth="3" strokeLinecap="round"/></g>}
-        {art !== "barley-soup" && art !== "corn-soup" && art !== "jujube-porridge" && (["salmon-chanchan", "ginseng-soup", "chili-tteok", "crab-custard", "oyster-jeon", "spinach-soup", "octopus-soup", "cockle-rice", "rice", "bowl", "noodles", "sweet-potato-chicken", "pear-shrimp", "pine-noodles", "tofu-hotpot", "ongsimi", "cabbage-jeon", "deodeok-gui", "salt-shrimp", "ginger-pork", "perilla-kalguksu"].includes(art) ? <path d="M453 113 486 283M466 107 500 279" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity=".6"/> : <path d="M458 132v152m-10-166v31q10 18 20 0v-31m-10 0v38m34-38v166m0-166q30 55 0 72" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity=".6"/>)}
+        {art !== "oyster-rice" && art !== "barley-soup" && art !== "corn-soup" && art !== "jujube-porridge" && (["salmon-chanchan", "ginseng-soup", "chili-tteok", "crab-custard", "oyster-jeon", "spinach-soup", "octopus-soup", "cockle-rice", "rice", "bowl", "noodles", "sweet-potato-chicken", "pear-shrimp", "pine-noodles", "tofu-hotpot", "ongsimi", "cabbage-jeon", "deodeok-gui", "salt-shrimp", "ginger-pork", "perilla-kalguksu"].includes(art) ? <path d="M453 113 486 283M466 107 500 279" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity=".6"/> : <path d="M458 132v152m-10-166v31q10 18 20 0v-31m-10 0v38m34-38v166m0-166q30 55 0 72" stroke={ink} strokeWidth="4" strokeLinecap="round" opacity=".6"/>)}
       </svg>
       <div className="artwork-caption"><strong>{label}</strong><span>{design.caption}</span></div>
     </div>

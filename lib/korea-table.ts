@@ -150,12 +150,12 @@ export const koreanRegions: KoreanRegion[] = [
   },
   {
     id: "gyeongnam", name: "경남", english: "GYEONGNAM", area: "김해 진영 · 하동 · 통영 · 남해", icon: "persimmon", pin: [128.12, 35.13],
-    headline: "가을 과수원에서 겨울 바다와 밭까지", description: "진영 단감의 주홍빛과 하동 밤의 포근함, 통영 굴의 바다 향과 남해 시금치의 구수한 국 한 그릇. 지역의 수확과 일상을 네 가지 가정식으로 이어 봅니다.",
+    headline: "가을 과수원에서 겨울 바다와 밭까지", description: "진영 단감과 하동 밤이 익는 가을을 지나, 겨울에는 통영 굴로 솥밥을 짓고 남해 시금치로 구수한 국을 끓입니다.",
     colors: ["#85502d", "#f2e1cf", "#d8a16c"], colorStory: "단감의 주홍과 밤의 갈색, 겨울 바다와 밭의 차분한 색",
     specialties: [
       { name: "진영 단감", art: "persimmon", timing: "가을 · 부유 10월 하순~11월 상순", seasons: ["autumn"], note: "농촌진흥청의 품종별 숙기를 참고합니다. 9월 하순의 서촌조생과 늦가을의 부유를 구분하며 모든 진영 단감이 9월 제철인 것은 아닙니다. 겨울 제품은 저장 여부를 확인합니다." },
       { name: "하동 밤", art: "chestnut", timing: "가을 수확 · 품종과 농장에 따라 차이", seasons: ["autumn"], note: "하동의 생산자가 소개하는 가을 알밤과 지역의 밤 가공 문화에서 출발합니다. 생깐밤, 냉동밤, 당을 더한 가공품은 수분과 단맛이 다릅니다. 저장품의 판매 시기를 수확철로 보지 않습니다." },
-      { name: "통영 굴", art: "oyster", timing: "10월 말 출하부터 · 겨울 중심", seasons: ["autumn", "winter"], note: "한국관광공사는 본격 출하를 10월 말부터, 맛보기 좋은 때를 12~2월 초로 소개합니다. 해황과 제품에 따라 달라지며 냉동 굴은 햇굴과 구분합니다. 요리할 때는 중심까지 충분히 익힙니다." },
+      { name: "통영 굴", art: "oyster", timing: "10월 말 출하부터 · 겨울 중심", seasons: ["autumn", "winter"], note: "한국관광공사는 본격 출하를 10월 말부터, 맛보기 좋은 때를 12월~2월 초로 소개합니다. 출하 시기는 해황에 따라 달라집니다. 겨울에는 굴을 충분히 익혀 전을 부치거나, 굴 국물과 무채로 솥밥을 지어 보세요." },
       { name: "남해 시금치", art: "spinach", timing: "늦가을~겨울 · 노지 보물초", seasons: ["autumn", "winter"], note: "남해군의 겨울 노지 재배 소개와 신흥해바리마을의 11~2월 수확 체험을 참고합니다. 체험 일정이 모든 농장의 수확 기간을 뜻하지는 않습니다. 다른 산지의 연중 유통 시금치와 구분합니다." },
     ],
     seasonNotes: {
@@ -165,7 +165,7 @@ export const koreanRegions: KoreanRegion[] = [
       winter: "통영 굴과 남해의 겨울 노지 시금치가 중심입니다. 가을 단감과 밤은 저장·가공 상태를 확인해 이어갑니다. 굴은 생식용 표시와 관계없이 이 레시피의 충분한 가열 기준을 지킵니다.",
     },
     pantry: { title: "단감 오이무침", meta: "2인분 · 15분", ingredients: "단감 1개(200g), 오이 1/2개(100g), 식초 2작은술, 소금 1/4작은술, 참깨 1작은술", steps: ["단감은 씻어 꼭지와 씨를 제거하고 얇게 썹니다. 오이도 같은 두께로 썹니다.", "오이에 소금 절반을 뿌려 5분 두었다가 생긴 물을 가볍게 뺍니다.", "단감과 오이에 식초, 남은 소금, 참깨를 넣어 살살 무치고 바로 먹습니다."], note: "제철 밖에는 단단한 사과로 바꾸면 사과 오이무침이 됩니다. 곶감을 그대로 대체하지 않습니다." },
-    recipeSlugs: ["jinyeong-persimmon-chicken-curry", "hadong-chestnut-yullan", "tongyeong-oyster-jeon", "namhae-spinach-tofu-doenjang-soup"], sources: [gyeongnamSources.persimmon, gyeongnamSources.persimmonHarvest, gyeongnamSources.chestnut, gyeongnamSources.oyster, gyeongnamSources.spinach, gyeongnamSources.spinachSeason],
+    recipeSlugs: ["tongyeong-oyster-radish-pot-rice", "jinyeong-persimmon-chicken-curry", "hadong-chestnut-yullan", "tongyeong-oyster-jeon", "namhae-spinach-tofu-doenjang-soup"], sources: [gyeongnamSources.persimmon, gyeongnamSources.persimmonHarvest, gyeongnamSources.chestnut, gyeongnamSources.oyster, gyeongnamSources.spinach, gyeongnamSources.spinachSeason],
   },
   {
     id: "jeju", name: "제주", english: "JEJU", area: "바다 · 돌담 · 감귤 과수원", icon: "citrus", pin: [126.52, 33.38],

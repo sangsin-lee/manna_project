@@ -550,8 +550,8 @@ export const countries: Country[] = [
       },
     ],
     storySlugs: ["chinese-regional-spiciness"],
-    recipeSlugs: ["yangzhou-inspired-lions-head-meatballs", "chengdu-inspired-mapo-tofu", "nanchang-inspired-rice-powder-steamed-pork", "hubei-inspired-lotus-root-pork-rib-soup", "mala-xiang-guo"],
-    updatedAt: "2026-10-19",
+    recipeSlugs: ["beijing-lamb-hotpot", "yangzhou-inspired-lions-head-meatballs", "chengdu-inspired-mapo-tofu", "nanchang-inspired-rice-powder-steamed-pork", "hubei-inspired-lotus-root-pork-rib-soup", "mala-xiang-guo"],
+    updatedAt: "2026-12-06",
     palette: {
       from: "#efd6c0",
       mid: "#e2b596",

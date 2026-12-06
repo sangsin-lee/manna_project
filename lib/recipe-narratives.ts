@@ -1,6 +1,6 @@
 import type { Recipe, SourceLink } from "./content";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
-import { tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
+import { beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
 import { usChickenSources } from "./us-chicken-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "beijing-lamb-hotpot": narrative(
+    ["접시 무늬가 비칠 만큼 얇은 양고기", "베이징의 둥라이순은 1903년 둥안시장 북문에서 죽을 팔던 가게로 출발했습니다. 훗날 이 집 요리사는 푸른 무늬가 새겨진 접시에 양고기를 깔면 그 무늬가 비칠 만큼 얇게 썰었습니다. 둥라이순의 솬양러우 조리 기술은 2008년 중국의 국가급 무형문화유산에 올랐습니다."],
+    ["구리 냄비 곁에 놓인 겨울 배추", "베이징에서는 가족이 구리 냄비를 둘러싸고 양고기와 배추를 익혀 참깨장에 찍어 먹습니다. 이 지역에서 겨우내 저장할 배추는 입동 무렵에 거둡니다. 한국에서는 12월부터 겨울배추 출하가 본격화돼 집에서도 단단한 흰 줄기까지 넉넉히 써 볼 만합니다."],
+    ["마지막 당면 한 젓가락", "집에서는 생강을 띄운 맑은 물에 배추와 얇은 양고기를 익힙니다. 양고기 한 점으로 배춧잎을 감싸 참깨 양념에 찍으면, 부드러운 고기 사이로 배추의 단물이 배어 나옵니다. 마지막에는 고구마 당면을 넣어 고기와 채소 맛이 밴 국물까지 즐깁니다."],
+    beijingLambHotpotSources,
+  ),
   "tongyeong-oyster-radish-pot-rice": narrative(
     ["통영 바다에 줄을 드리워 기른 굴", "가리비나 굴의 빈 껍데기에 어린 굴을 붙여 바닷속에 매달아 키우는 방식을 수하식이라고 합니다. 1960년 무렵 남해안에 이 방식이 자리 잡으면서 통영은 굴의 주요 산지가 됐습니다. 통영에서는 10월 말부터 햇굴 출하가 본격화됩니다."],
     ["도남동 뚝배기에서 집 냄비로", "통영 도남동에는 굴밥을 지어 뚝배기째 내는 식당이 있습니다. 굴을 맛보기 좋은 12월이면 제주에서도 밭에서 겨울을 나는 무를 출하하기 시작합니다. 이 두 재료가 만나는 철에 맞춰 집에서는 채 썬 무를 쌀 위에 펴 얹고 냄비밥을 짓습니다."],

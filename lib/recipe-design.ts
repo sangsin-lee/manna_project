@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { CountrySlug, Recipe } from "./content";
 
 export type RecipePattern = "grain" | "tiles" | "waves" | "contours" | "linen";
-export type RecipeArt = "oyster-rice" | "gruenkohl" | "bagna-cauda" | "miso-katsu" | "labskaus" | "aligot" | "lion-head" | "gnocchi" | "rice" | "steak" | "bowl" | "noodles" | "bread" | "toast" | "potato" | "dessert" | "tart" | "drink" | "minchi" | "loco" | "pork-noodles" | "fish-stew" | "grilled-fish" | "citrus" | "sweet-potato-chicken" | "pear-shrimp" | "pine-noodles" | "tofu-hotpot" | "ongsimi" | "cabbage-jeon" | "deodeok-gui" | "corn-soup" | "chestnut-pasta" | "salt-shrimp" | "ginger-pork" | "apple-crumble" | "lentil-stew" | "jujube-porridge" | "garlic-chicken" | "perilla-kalguksu" | "grape-salad" | "berry-duck" | "cheese-jeon" | "shiitake-japchae" | "apple-pork-rolls" | "yuja-salmon" | "fig-toast" | "octopus-soup" | "cockle-rice" | "persimmon-curry" | "chestnut-yullan" | "oyster-jeon" | "spinach-soup" | "apple-pancakes" | "ginseng-soup" | "chili-tteok" | "crab-custard" | "onion-tart" | "barley-soup" | "salmon-chanchan" | "calabacitas" | "quesadilla" | "chipotle-bowl" | "fried-chicken" | "buffalo-wings" | "ribollita" | "apple-cream-chicken" | "lotus-rib-soup" | "bread-dumplings" | "sundae-bokkeum" | "imoni" | "crab-curry" | "pumpkin-risotto" | "cha-ca" | "alpine-macaroni" | "shrimp-etouffee" | "kiritanpo" | "cabbage-rolls" | "buckwheat-galette" | "rice-steamed-pork" | "broccoli-pasta" | "papet-vaudois" | "fruit-mochi" | "dubai-mochi" | "radish-cake" | "clam-chowder" | "pumpkin-oyaki";
+export type RecipeArt = "copper-hotpot" | "oyster-rice" | "gruenkohl" | "bagna-cauda" | "miso-katsu" | "labskaus" | "aligot" | "lion-head" | "gnocchi" | "rice" | "steak" | "bowl" | "noodles" | "bread" | "toast" | "potato" | "dessert" | "tart" | "drink" | "minchi" | "loco" | "pork-noodles" | "fish-stew" | "grilled-fish" | "citrus" | "sweet-potato-chicken" | "pear-shrimp" | "pine-noodles" | "tofu-hotpot" | "ongsimi" | "cabbage-jeon" | "deodeok-gui" | "corn-soup" | "chestnut-pasta" | "salt-shrimp" | "ginger-pork" | "apple-crumble" | "lentil-stew" | "jujube-porridge" | "garlic-chicken" | "perilla-kalguksu" | "grape-salad" | "berry-duck" | "cheese-jeon" | "shiitake-japchae" | "apple-pork-rolls" | "yuja-salmon" | "fig-toast" | "octopus-soup" | "cockle-rice" | "persimmon-curry" | "chestnut-yullan" | "oyster-jeon" | "spinach-soup" | "apple-pancakes" | "ginseng-soup" | "chili-tteok" | "crab-custard" | "onion-tart" | "barley-soup" | "salmon-chanchan" | "calabacitas" | "quesadilla" | "chipotle-bowl" | "fried-chicken" | "buffalo-wings" | "ribollita" | "apple-cream-chicken" | "lotus-rib-soup" | "bread-dumplings" | "sundae-bokkeum" | "imoni" | "crab-curry" | "pumpkin-risotto" | "cha-ca" | "alpine-macaroni" | "shrimp-etouffee" | "kiritanpo" | "cabbage-rolls" | "buckwheat-galette" | "rice-steamed-pork" | "broccoli-pasta" | "papet-vaudois" | "fruit-mochi" | "dubai-mochi" | "radish-cake" | "clam-chowder" | "pumpkin-oyaki";
 export type RecipeDesign = {
   paper: string; soft: string; from: string; mid: string; to: string;
   ink: string; muted: string; accent: string; dark: string; line: string;
@@ -20,6 +20,11 @@ const places: Record<CountrySlug, [string, RecipePattern]> = {
 
 // Visual interpretations of ingredients and places, not claims of traditional patterns.
 const details: Record<string, { art: RecipeArt; caption: string; place?: string; pattern?: RecipePattern; colors?: [string, string, string, string] }> = {
+  "beijing-lamb-hotpot": {
+    art: "copper-hotpot", pattern: "tiles", place: "중국 · 베이징",
+    caption: "배춧속의 연노랑과 구리 냄비의 붉은빛, 베이징 골목의 벽돌을 떠올린 격자",
+    colors: ["#f3e5bc", "#d8a178", "#aa6048", "#50312e"],
+  },
   "tongyeong-oyster-radish-pot-rice": {
     art: "oyster-rice", pattern: "waves", place: "한국 · 경남 통영",
     caption: "굴과 무의 진줏빛, 통영 앞바다에서 떠올린 겹물결",

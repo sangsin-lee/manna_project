@@ -1,6 +1,15 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const beijingLambHotpotSources: SourceLink[] = [
+  { label: "베이징시 둥청구 — 둥라이순의 양고기 손질법과 국가급 무형문화유산 등재", url: "https://www.bjdch.gov.cn/ztzl/cyqn/jsmsjy/202407/t20240730_3762490.html" },
+  { label: "베이징시 문화관광 안내 — 2026년 11월에 소개한 겨울 양고기 훠궈와 참깨장", url: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261126_4958387.html" },
+  { label: "베이징시 농업농촌국 — 겨울에 저장할 배추의 수확 시기", url: "https://nyncj.beijing.gov.cn/nyj/zwgk/ztgk/nyjstgqk/436305661/index.html" },
+  { label: "농림축산식품부 — 국내 가을배추와 12월부터 본격 출하되는 겨울배추", url: "https://www.mafra.go.kr/bbs/home/792/611397/download.do#page=1" },
+  { label: "식품의약품안전처 — 육류의 중심 온도와 가열 시간", url: "https://www.korea.kr/news/policyNewsView.do?newsId=148968056" },
+  { label: "홍콩 식품안전센터 — 훠궈의 냉장 해동, 집게 구분과 나누어 익히는 법", url: "https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_210_02.html" },
+];
+
 export const tongyeongOysterRiceSources: SourceLink[] = [
   gyeongnamSources.oyster,
   { label: "한국관광공사 — 통영 도남동에서 뚝배기에 지어 내는 굴밥", url: "https://access.visitkorea.or.kr/food/detail.do?cotId=6e585c58-391c-4fa3-8bd0-0b4491107bb9" },

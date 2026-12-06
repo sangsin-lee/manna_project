@@ -1,10 +1,96 @@
 import type { Recipe } from "./content";
-import { bagnaCaudaSources, oldenburgKaleSources, tongyeongOysterRiceSources } from "./daily-sources";
+import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, tongyeongOysterRiceSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "beijing-lamb-hotpot",
+    "title": "베이징식 양고기 훠궈",
+    "country": "china",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "배추 줄기가 달큰하게 익은 맑은 국물에 얇은 양고기를 몇 점씩 펼쳐 넣습니다. 따끈한 고기를 고소한 참깨장에 찍어 먹고, 마지막에는 당면으로 양고기 국물까지 맛봅니다.",
+    "culturalNote": "베이징에서는 가운데 굴뚝이 솟은 동냄비를 둘러앉아 얇게 썬 양고기를 익혀 먹습니다. 이 솬양러우(涮羊肉)는 집에서 일반 냄비로 끓이고 볶은 참깨를 갈아 찍어 먹도록 구성한 두 사람 분량의 레시피입니다.",
+    "localTable": {
+      "region": "중국 · 베이징",
+      "ingredient": "얇게 썬 양고기 · 겨울 저장 배추 · 참깨장",
+      "season": "베이징의 겨울 훠궈 · 국내 겨울배추는 12월부터 본격 출하",
+      "note": "베이징에서는 겨우내 저장할 배추를 입동 무렵에 거둡니다. 국내에서는 12월에 출하되는 겨울배추나 김장하고 남은 생배추의 노란 속잎과 아삭한 흰 줄기를 함께 쓰세요."
+    },
+    "cookingTime": 40,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "BEIJING / SHUAN YANG ROU",
+    "visualCaption": "구리 냄비의 붉은빛과 배춧속의 연노랑, 베이징 골목의 벽돌을 떠올린 격자",
+    "keywords": [
+      "솬양러우",
+      "涮羊肉",
+      "베이징",
+      "양고기 훠궈",
+      "겨울배추",
+      "참깨장"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "맑은 양고기 냄비와 당면",
+        "items": [
+          "얇게 썬 훠궈용 양고기(무양념) 1팩 → 300g, 냉동 제품은 전날 냉장 해동",
+          "배추 ¼포기 또는 알배추 1통 → 잎과 흰 줄기 합쳐 300g",
+          "생강 1톨 → 얇게 썬 3쪽(약 6g), 물 1.2L",
+          "불리지 않고 삶는 가는 고구마 당면 1봉 → 마른 면 120g(삶는 시간 6~8분인 제품 기준)"
+        ]
+      },
+      {
+        "title": "두 사람의 참깨장",
+        "items": [
+          "볶은 참깨 1봉 → 4큰술(약 32g), 따뜻한 물 3큰술(45mL)",
+          "양조간장 1병 → 1큰술(15mL), 식초 1병 → 1작은술(5mL)"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "흰 줄기와 여린 잎 나누기",
+        "description": "냄비에 물 1.2L와 생강을 넣고 끓입니다. 그사이 배추를 흐르는 물에 씻으세요. 두꺼운 흰 줄기는 폭 2cm로 어슷썰고 부드러운 잎은 한입 크기로 찢어 따로 둡니다."
+      },
+      {
+        "title": "참깨를 갈아 찍을 장 만들기",
+        "description": "볶은 참깨를 절구나 작은 분쇄기로 갈아 촉촉하게 뭉치도록 합니다. 따뜻한 물을 한 숟갈씩 넣으며 풀고 간장과 식초를 섞습니다. 고기에 가볍게 묻을 농도가 되면 작은 그릇 두 개에 나눠 담으세요."
+      },
+      {
+        "title": "맑은 국물에 배추부터 익히기",
+        "description": "끓는 생강물에 흰 줄기를 넣어 3분 익힌 뒤 잎을 넣고 1분 더 끓입니다. 줄기 가장자리가 살짝 투명해지고 속에 씹는 맛이 남으면 깨끗한 국자로 두 그릇에 조금씩 건져 둡니다."
+      },
+      {
+        "title": "양고기는 몇 점씩 펼쳐 데치기",
+        "description": "양고기를 4등분합니다. 한 분량씩 생고기 전용 집게로 한 장 한 장 펼쳐 넣으세요. 국물이 다시 끓게 하고 고기 중심이 75°C에 이른 뒤 1분 이상 익힙니다. 깨끗한 건지개로 고기를 건져 배추 위에 올리세요. 참깨장에 찍어 먹으며 다음 분량도 같은 방법으로 익힙니다."
+      },
+      {
+        "title": "양고기 맛이 밴 국물에 당면 익히기",
+        "description": "고기를 모두 건진 뒤 국물을 다시 팔팔 끓입니다. 당면이 잠기지 않으면 뜨거운 물을 조금 보충하세요. 마른 당면을 넣어 포장에 표시된 시간만큼 삶습니다. 한 가닥 맛보아 가운데까지 부드러워지면 남은 배추, 국물과 함께 두 그릇에 나눕니다."
+      }
+    ],
+    "substitutions": [
+      "얇게 썬 양고기를 구하기 어려우면 샤부샤부용 소고기를 같은 양 써도 좋습니다. 소고기에도 같은 가열 기준을 적용하세요.",
+      "볶은 참깨 대신 무가당 참깨 페이스트나 중국식 즈마장 2큰술을 써도 됩니다. 제품마다 되기가 달라 물은 한 숟갈씩 더하세요.",
+      "당면 대신 익힌 우동면 2인분을 마지막 국물에 풀어 제품 안내대로 데우면 됩니다."
+    ],
+    "tips": [
+      "40분은 해동된 고기와 불릴 필요가 없는 가는 당면을 쓸 때의 조리 시간입니다. 생고기는 쓸 만큼씩 꺼내고, 개인 젓가락과 생고기 집게를 구분하세요.",
+      "양고기를 한꺼번에 넣으면 고기가 엉기고 국물 온도가 떨어집니다. 마지막 당면을 넣기 전에 표면의 거품만 국자로 가볍게 걷으면 국물이 맑습니다."
+    ],
+    "publishedAt": "2026-12-06",
+    "relatedStorySlugs": [],
+    "sources": beijingLambHotpotSources,
+    "palette": {
+      "from": "#f3e5bc",
+      "mid": "#d8a178",
+      "to": "#aa6048",
+      "ink": "#50312e"
+    }
+  },
   {
     "slug": "tongyeong-oyster-radish-pot-rice",
     "title": "통영 굴무솥밥",

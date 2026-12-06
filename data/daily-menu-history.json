@@ -2329,6 +2329,47 @@
         "냄비 하나로 짓는 솥밥",
         "쌀 불림·뜸 포함"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "recipeSlug": "beijing-lamb-hotpot",
+      "title": "베이징식 양고기 훠궈",
+      "canonicalDish": "솬양러우",
+      "aliases": [
+        "涮羊肉",
+        "shuan yang rou",
+        "북경식 양고기 전골",
+        "베이징 양고기 샤부샤부",
+        "instant-boiled mutton"
+      ],
+      "keyIngredients": [
+        "얇게 썬 양고기",
+        "배추",
+        "고구마 당면",
+        "볶은 참깨",
+        "생강"
+      ],
+      "method": "생강을 넣은 맑은 물에 배추를 익히고 얇은 양고기를 조금씩 펼쳐 데친다. 고기와 배추는 참깨장에 찍어 먹고 남은 국물에 당면을 넣어 마무리한다.",
+      "selectionReason": "12월에 나오는 국내 배추는 두꺼운 줄기까지 달큰합니다. 맑은 국물에 데친 양고기와 배추를 한 점씩 고소한 참깨장에 찍어 먹는 베이징의 겨울 식탁을 골랐습니다.",
+      "videoIdea": "배추 줄기가 반투명해진 냄비를 위에서 담고, 익힌 양고기를 참깨장에 절반만 담갔다 꺼냅니다. 마지막에는 국물을 머금은 당면을 들어 올려 보세요.",
+      "duplicateReview": "교토 유도후는 다시마물에 두부를 데우고, 양저우 배추탕은 다진 돼지고기를 완자로 빚어 끓인다. 솬양러우는 얇은 양고기를 손님이 먹을 만큼씩 맑은 국물에 익혀 건지고 개인 참깨장을 곁들인다.",
+      "research": {
+        "checkedAt": "2026-12-06",
+        "seasonalNote": "베이징시 문화관광 자료는 2026년 11월에 배추·양고기를 동냄비에 익혀 참깨장에 찍는 겨울 식탁을 소개했다. 베이징시 농업농촌국은 저장용 배추를 입동 무렵 수확한다고 안내한다. 한국 농림축산식품부에 따르면 국내 겨울배추는 12월부터 본격적으로 출하된다.",
+        "sources": [
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261126_4958387.html",
+          "https://www.bjdch.gov.cn/ztzl/cyqn/jsmsjy/202407/t20240730_3762490.html",
+          "https://nyncj.beijing.gov.cn/nyj/zwgk/ztgk/nyjstgqk/436305661/index.html",
+          "https://www.mafra.go.kr/bbs/home/792/611397/download.do#page=1",
+          "https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_210_02.html",
+          "https://www.korea.kr/news/policyNewsView.do?newsId=148968056",
+          "https://www.foodsafetykorea.go.kr/ebook/20231026001/k/foodsafetykorea_ebook.pdf#page=8"
+        ]
+      },
+      "preparationLabels": [
+        "맑은 국물에 나누어 데치기",
+        "당면으로 마무리"
+      ]
     }
   ]
 }

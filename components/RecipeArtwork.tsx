@@ -12,6 +12,36 @@ export default function RecipeArtwork({ design, label, compact = false }: { desi
         <circle cx="300" cy="186" r="117" fill={to} fillOpacity=".18" />
 
 
+        {art === "arancine" && <g strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="300" cy="187" r="134" fill="#faf4e5" stroke="#6e969a" strokeWidth="4"/>
+          <circle cx="300" cy="187" r="123" stroke="#a2b8ac" strokeWidth="2"/>
+          {[[344,111,12],[357,129,28]].map(([x,y,tilt]) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`}>
+              <path d="M-44-6Q-31 49 10 38 42 29 45-6Z" fill="#ed9c35" stroke="#ce762e" strokeWidth="2.5"/>
+              <path d="M-36-5Q-24 38 8 31 34 23 38-5Zm9 20L-1-4l3 35M19 24-1-4" stroke="#fff0c7" strokeWidth="3"/>
+            </g>
+          ))}
+          <path d="M331 116q16-8 35 3m-23 12q18-8 33 1" stroke="#b87f93" strokeWidth="3"/>
+          <g transform="translate(250 170) rotate(-32)">
+            <path d="M-67 13C-73-13-48-43-17-48 19-57 56-39 67-15 77 9 54 37 20 47-16 59-54 43-67 13Z" fill="#d99a3d" stroke="#a66a32" strokeWidth="3"/>
+            <path d="M-57 13q13 33 51 31 47-1 63-25" stroke="#bd7c32" strokeWidth="5"/>
+            <path d="M-46-14q13-19 39-23" stroke="#edc16d" strokeWidth="6"/>
+            {[[-47,6],[-34,-9],[-23,19],[-12,-22],[3,-9],[16,24],[28,-24],[42,4],[0,35]].map(([x,y]) => (
+              <path key={x} transform={`translate(${x} ${y})`} d="m-3 2 5-3m4 8 2-2" stroke="#b87935" strokeWidth="3"/>
+            ))}
+          </g>
+          <g transform="translate(329 220) rotate(-16)">
+            <path d="M-78 0q-2-43 54-54 55-13 94 18 28 23 7 54-37 46-104 36Q-71 51-78 0Z" fill="#bd7c35" stroke="#a46832" strokeWidth="3"/>
+            <ellipse cx="-1" cy="-4" rx="76" ry="49" fill="#f8edce" stroke="#e7b65d" strokeWidth="6"/>
+            <path d="M-42 1q-7-15 13-22 12-6 23-2 13-11 30-6 23 3 25 18-1 14-19 19-15 10-29 6-27 8-43-13Z" fill="#e9c786" stroke="#d8b77d" strokeWidth="2"/>
+            <path d="m-30-13 16-6 9 9-17 8Zm20 18 15-5 7 9-15 6Zm26-19 15-3 7 8-15 5Z" fill="#d6998d" stroke="#be8378" strokeWidth="1.5"/>
+            <path d="m-16 3 14-8 9 3 3 9-16 5Zm24-22 9-5 11 4 1 5-16 3Z" fill="#fff7df"/>
+            {[[-56,-15,-39],[-37,-32,-18],[-11,-37,-9],[33,-32,17],[56,-9,-35],[48,13,-26],[21,27,-13],[-10,32,7],[-37,23,12],[-58,7,35]].map(([x,y,tilt]) => (
+              <ellipse key={x} cx={x} cy={y} rx="5" ry="2" transform={`rotate(${tilt} ${x} ${y})`} fill="#fffaf0" stroke="#e4d8b5" strokeWidth="1"/>
+            ))}
+          </g>
+          <path d="m248 263 5-2m5 11 3-3m-18 2 2 1m38 9 5-1m8 5 3-3" stroke="#c78c43" strokeWidth="3"/>
+        </g>}
         {art === "copper-hotpot" && <g strokeLinecap="round" strokeLinejoin="round">
           <path d="m251 234-13 36q48 25 96 0l-14-36Z" fill="#995643" stroke={ink} strokeWidth="3"/>
           <ellipse cx="286" cy="271" rx="49" ry="10" fill={to} stroke="#7d473a" strokeWidth="3"/>

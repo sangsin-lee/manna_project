@@ -1,6 +1,6 @@
 import type { Recipe, SourceLink } from "./content";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
-import { beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
+import { palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
 import { usChickenSources } from "./us-chicken-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "palermo-ham-cheese-arancine": narrative(
+    ["오렌지를 닮은 팔레르모의 거리 음식", "팔레르모에서는 속을 넣어 튀긴 둥근 밥이 오렌지를 닮아 아란치나라고 부릅니다. 예전에는 상인들이 노점을 끌고 시내를 돌며 팔았습니다. 햄과 치즈, 되직한 베샤멜을 넣는 ‘알 부로’는 고기 라구를 넣은 것보다 조금 길쭉하게 빚습니다."],
+    ["12월 13일, 손으로 빚는 축일 음식", "팔레르모에는 성녀 루치아를 기리는 12월 13일에 빵과 파스타 대신 아란치네를 먹는 풍습이 있습니다. 2026년에는 팔레르모 몬델로의 한 요리 교실이 축일 아침에 밥을 손바닥에 펴고 소를 넣어 직접 빚는 수업을 예고했습니다."],
+    ["따끈한 치즈 한입, 서늘한 오렌지 한 조각", "집에서는 빵가루에 기름을 살짝 묻혀 오븐에 굽습니다. 막 구운 아란치네를 가르면 바삭한 껍질 안쪽에서 모차렐라가 늘어나고 작은 햄 조각이 보입니다. 얇게 썬 적양파와 오렌지를 곁들이면 달고 새콤한 과즙이 진한 베샤멜과 어울립니다."],
+    palermoArancineSources,
+  ),
   "beijing-lamb-hotpot": narrative(
     ["접시 무늬가 비칠 만큼 얇은 양고기", "베이징의 둥라이순은 1903년 둥안시장 북문에서 죽을 팔던 가게로 출발했습니다. 훗날 이 집 요리사는 푸른 무늬가 새겨진 접시에 양고기를 깔면 그 무늬가 비칠 만큼 얇게 썰었습니다. 둥라이순의 솬양러우 조리 기술은 2008년 중국의 국가급 무형문화유산에 올랐습니다."],
     ["구리 냄비 곁에 놓인 겨울 배추", "베이징에서는 가족이 구리 냄비를 둘러싸고 양고기와 배추를 익혀 참깨장에 찍어 먹습니다. 이 지역에서 겨우내 저장할 배추는 입동 무렵에 거둡니다. 한국에서는 12월부터 겨울배추 출하가 본격화돼 집에서도 단단한 흰 줄기까지 넉넉히 써 볼 만합니다."],

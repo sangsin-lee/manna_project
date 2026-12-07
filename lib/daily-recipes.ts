@@ -1,10 +1,96 @@
 import type { Recipe } from "./content";
-import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, tongyeongOysterRiceSources } from "./daily-sources";
+import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "palermo-ham-cheese-arancine",
+    "title": "팔레르모식 햄치즈 아란치네와 오렌지 샐러드",
+    "country": "italy",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "노릇한 빵가루 껍질을 가르면 쌀밥 속에서 고소한 베샤멜과 녹은 치즈가 나옵니다. 햄이 콕콕 박힌 아란치네를 따뜻할 때 먹고, 얇게 썬 오렌지와 양파를 한입씩 곁들입니다.",
+    "culturalNote": "팔레르모에서 ‘알 부로’라고 부르는 아란치네에는 익힌 햄과 부드러운 치즈, 되직한 베샤멜이 들어갑니다. 현지에서는 기름에 튀깁니다. 여기서는 국내 멥쌀로 조금 작게 빚어 오븐에 굽고, 시칠리아 오렌지 샐러드를 곁들여 두 사람의 저녁으로 차립니다.",
+    "localTable": {
+      "region": "이탈리아 · 시칠리아 팔레르모와 리베라",
+      "ingredient": "팔레르모의 쌀고로케 · 리베라의 나벨리나 오렌지",
+      "season": "팔레르모 산타 루치아 축일은 12월 13일 · 리베라 나벨리나 수확기는 11월~2월",
+      "note": "시칠리아 리베라의 원산지보호 오렌지 가운데 나벨리나는 겨울에 수확하는 품종입니다. 한국에서 파는 수입 오렌지는 산지에 따라 유통 시기가 다릅니다. 국내 수입업체는 11월에 미국산 오렌지 수입 신고가 시작됐다고 안내합니다. 장볼 때는 과즙이 풍부한 오렌지를 고르세요."
+    },
+    "cookingTime": 95,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "PALERMO / ARANCINE",
+    "visualCaption": "쌀알의 크림빛과 빵가루의 금빛, 팔레르모 항구에서 떠올린 물결",
+    "keywords": [
+      "아란치네",
+      "아란치니",
+      "팔레르모",
+      "라이스 크로켓",
+      "산타 루치아",
+      "오렌지 샐러드"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "작은 아란치네 8개",
+        "items": [
+          "멥쌀 1봉 → 마른 쌀 200g, 밥 지을 물 270mL, 소금 1통 → 두 꼬집",
+          "익힌 슬라이스 햄 1팩 → 45g, 저수분 모차렐라 1봉 → 40g",
+          "무염버터 1개 → 8g, 우유 1팩 → 60mL",
+          "밀가루 1봉 → 베샤멜용 8g과 겉옷용 30g, 겉옷에 섞을 물 45mL",
+          "마른 빵가루 1봉 → 55g, 올리브유 1병 → 빵가루에 1큰술(15mL)"
+        ]
+      },
+      {
+        "title": "오렌지 샐러드",
+        "items": [
+          "오렌지 작은 것 2개 → 껍질 벗긴 과육 약 220g, 적양파 1개 → 약 20g",
+          "위의 올리브유 2작은술(10mL), 소금 한 꼬집, 후추 1통 → 한 꼬집"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "밥을 짓고 얇게 펴서 식히기",
+        "description": "멥쌀을 씻어 물기를 빼고 냄비에 물 270mL, 소금 두 꼬집과 함께 넣습니다. 끓으면 뚜껑을 덮어 약불에서 15분 익히고 불을 꺼 10분 뜸을 들이세요. 깨끗한 얕은 쟁반에 밥을 얇게 펴서 김을 빼고 바로 냉장해 빠르게 식힙니다."
+      },
+      {
+        "title": "햄을 넣은 되직한 베샤멜 만들기",
+        "description": "밥이 익는 동안 햄은 잘게 썰고 치즈는 8등분합니다. 작은 냄비에 버터를 녹이고 밀가루 8g을 넣어 약불에서 1분 저으세요. 우유를 조금씩 섞고 주걱 자국이 남을 만큼 되직해지면 햄을 섞습니다. 얕은 그릇에 펴서 냉장해 식힙니다."
+      },
+      {
+        "title": "햄과 치즈를 밥으로 감싸기",
+        "description": "오븐을 210°C로 예열하고 팬에 종이호일을 깝니다. 식힌 밥과 햄 소스를 각각 8등분하세요. 손에 물을 살짝 묻혀 밥 한 덩이를 오목하게 펴고, 가운데에 햄 소스와 치즈 한 조각을 올립니다. 틈이 없게 꼭 여민 뒤 살짝 길쭉하게 빚으세요."
+      },
+      {
+        "title": "기름을 묻힌 빵가루로 겉을 감싸 굽기",
+        "description": "밀가루 30g과 물 45mL를 풀고, 별도 접시에서 빵가루와 올리브유 1큰술을 손끝으로 비빕니다. 주먹밥을 밀가루물에 얇게 적신 뒤 빵가루에 굴리세요. 팬에 간격을 두고 올려 22~28분 굽고 중간에 한 번 뒤집습니다. 가장 큰 것의 중심이 74°C 이상인지 확인하세요."
+      },
+      {
+        "title": "오렌지에 간하고 따뜻할 때 차리기",
+        "description": "굽는 동안 오렌지는 흰 속껍질까지 벗겨 둥글고 얇게 썰고, 적양파는 가늘게 채 썹니다. 먹기 직전 올리브유 2작은술과 소금·후추를 뿌립니다. 한 사람 앞에 아란치네 네 개를 담고 샐러드는 바삭한 껍질에 즙이 닿지 않게 따로 놓으세요."
+      }
+    ],
+    "substitutions": [
+      "미리 지은 밥을 쓰려면 지은 뒤 빠르게 식혀 냉장한 흰밥 약 430g을 쓰세요. 밥을 새로 짓는 시간을 줄일 수 있습니다.",
+      "모차렐라 대신 잘 녹는 고다 치즈를 같은 양 넣어도 좋습니다. 흰 양파를 쓰면 찬물에 잠시 담갔다가 물기를 빼고 올리세요."
+    ],
+    "tips": [
+      "밥은 지은 뒤 가급적 1시간 안에 식혀 냉장하고 24시간 안에 쓰세요. 이 레시피에서 굽는 과정이 밥을 다시 데우는 단계이므로 먹을 만큼만 구워 바로 드세요.",
+      "빚을 때 소스가 새면 그 자리를 밥 몇 알로 눌러 메우세요. 치즈가 다 녹았어도 겉이 연하면 마지막에 오븐 윗단으로 잠시 옮겨 색을 냅니다."
+    ],
+    "publishedAt": "2026-12-07",
+    "relatedStorySlugs": [],
+    "sources": palermoArancineSources,
+    "palette": {
+      "from": "#f8ebcf",
+      "mid": "#e4b45f",
+      "to": "#c77735",
+      "ink": "#28444c"
+    }
+  },
   {
     "slug": "beijing-lamb-hotpot",
     "title": "베이징식 양고기 훠궈",

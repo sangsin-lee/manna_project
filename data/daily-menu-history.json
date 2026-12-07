@@ -2370,6 +2370,48 @@
         "맑은 국물에 나누어 데치기",
         "당면으로 마무리"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "recipeSlug": "palermo-ham-cheese-arancine",
+      "title": "팔레르모식 햄치즈 아란치네와 오렌지 샐러드",
+      "canonicalDish": "아란치네 알 부로",
+      "aliases": [
+        "아란치니",
+        "아란치나",
+        "아란치네",
+        "시칠리아 쌀고로케",
+        "arancina al burro",
+        "arancine al burro",
+        "arancini di riso"
+      ],
+      "keyIngredients": [
+        "멥쌀",
+        "익힌 햄",
+        "모차렐라",
+        "우유",
+        "빵가루",
+        "오렌지"
+      ],
+      "method": "식힌 밥 안에 햄과 되직한 베샤멜, 치즈를 넣어 타원형으로 빚는다. 기름에 버무린 빵가루를 입혀 오븐에 굽고 얇게 썬 오렌지와 양파를 곁들인다.",
+      "selectionReason": "팔레르모에서는 12월 13일 산타 루치아 축일에 아란치네를 먹습니다. 바삭한 밥 속에 햄과 치즈를 채우고, 시칠리아에서 겨울에 수확하는 오렌지로 산뜻한 샐러드를 곁들였습니다.",
+      "videoIdea": "빵가루를 입힌 밥을 손바닥에서 굴리는 손과 노릇하게 구운 표면을 이어 담습니다. 하나를 반으로 갈라 흰 밥과 분홍빛 햄, 녹은 치즈의 단면을 보여 주세요.",
+      "duplicateReview": "이탈리아 남부 소개에 아란치니라는 이름이 있으나 기존 레시피나 추천 기록은 없다. 베로나 리소토는 국물을 더해 저으며 익혀 떠먹고, 키리탄포는 으깬 밥을 막대 모양으로 구워 전골에 넣는다. 아란치네는 익힌 밥 안에 소를 봉하고 빵가루 옷을 입혀 바삭하게 익힌다.",
+      "research": {
+        "checkedAt": "2026-12-07",
+        "seasonalNote": "팔레르모 대교구는 산타 루치아 축일인 12월 13일에 아란치네를 먹는 풍습을 소개한다. 현지 요리 모임도 2026년 축일에 맞춰 아란치네 수업을 모집했다. 리베라 원산지보호 오렌지 생산 규격에서 나벨리나 수확 기간은 11월 1일부터 2월 말까지다. 한국에서 구입하는 일반 오렌지는 원산지 표시를 확인해 사용한다.",
+        "sources": [
+          "https://www.visitsicily.info/ricetta/arancine/",
+          "https://turismo.chiesadipalermo.it/tour-enogastronomico-street-e-fast-food-cucina-e-vini-tipici-palermitani/",
+          "https://www.masaf.gov.it/flex/files/e/0/1/D.52948b4d059678acd4ea/Disciplinare_Arancia_di_Ribera.pdf#page=4",
+          "https://palermoforexpats.com/event/arancina-day-palermo-cooking-class/",
+          "https://www.food.gov.uk/sites/default/files/media/document/sfbb-chinese-05-cooking-04-rice_0.pdf#page=1"
+        ]
+      },
+      "preparationLabels": [
+        "오븐에 굽는 쌀고로케",
+        "밥 짓고 식히는 시간 포함"
+      ]
     }
   ]
 }

@@ -1603,6 +1603,7 @@ export const countries: Country[] = [
       "rome-vatican-food-route",
     ],
     recipeSlugs: [
+      "palermo-ham-cheese-arancine",
       "piemontese-inspired-bagna-cauda",
       "teglio-inspired-buckwheat-pizzoccheri",
       "naples-inspired-spinach-pasta-frittata",
@@ -1614,7 +1615,7 @@ export const countries: Country[] = [
       "roman-cacio-e-pepe",
       "roman-carbonara",
     ],
-    updatedAt: "2026-10-26",
+    updatedAt: "2026-12-07",
     palette: {
       from: "#e8dec8",
       mid: "#dce1ce",

@@ -1,6 +1,17 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const palermoArancineSources: SourceLink[] = [
+  { label: "시칠리아주 관광청 — 햄과 베샤멜, 치즈가 든 아란치네 알 부로", url: "https://www.visitsicily.info/ricetta/arancine/" },
+  { label: "팔레르모 대교구 — 거리의 아란치네 노점과 산타 루치아 축일의 식사", url: "https://turismo.chiesadipalermo.it/tour-enogastronomico-street-e-fast-food-cucina-e-vini-tipici-palermitani/" },
+  { label: "팔레르모 포 엑스패츠 — 2026년 12월 13일 아란치네 요리 교실 참가 안내", url: "https://palermoforexpats.com/event/arancina-day-palermo-cooking-class/" },
+  { label: "이탈리아 농식품부 — 리베라 오렌지의 원산지 보호 생산 규격과 품종별 수확기 (PDF 4쪽)", url: "https://www.masaf.gov.it/flex/files/e/0/1/D.52948b4d059678acd4ea/Disciplinare_Arancia_di_Ribera.pdf#page=4" },
+  { label: "시칠리아주 관광청 — 오렌지와 적양파, 올리브유로 만드는 샐러드", url: "https://www.visitsicily.info/ricetta/ricette-ttatta-di-arance-rosse-di-sicilia/" },
+  { label: "국내 수입업체 태봉 — 호주산과 미국산 오렌지의 입하 달력", url: "https://www.taebongfresh.com/news/getting-ready-for-winter-peruvian-apple-mango-and-us-citrus" },
+  { label: "영국 식품기준청 — 익힌 밥을 식히는 시간과 냉장 보관·재가열 기준", url: "https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker#rice" },
+  { label: "미국 FoodSafety.gov — 남은 음식을 다시 데울 때의 중심 온도", url: "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" },
+];
+
 export const beijingLambHotpotSources: SourceLink[] = [
   { label: "베이징시 둥청구 — 둥라이순의 양고기 손질법과 국가급 무형문화유산 등재", url: "https://www.bjdch.gov.cn/ztzl/cyqn/jsmsjy/202407/t20240730_3762490.html" },
   { label: "베이징시 문화관광 안내 — 2026년 11월에 소개한 겨울 양고기 훠궈와 참깨장", url: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261126_4958387.html" },

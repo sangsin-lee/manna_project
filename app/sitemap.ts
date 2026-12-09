@@ -5,6 +5,12 @@ import { siteConfig } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
+      url: `${siteConfig.url}/table`,
+      lastModified: new Date("2026-12-09T00:00:00+09:00"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${siteConfig.url}/stay-soban`,
       changeFrequency: "weekly",
       priority: 0.9,

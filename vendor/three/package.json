@@ -1,0 +1,21 @@
+{
+  "name": "three",
+  "version": "0.170.0",
+  "private": true,
+  "description": "Pinned upstream Three.js r170 ESM runtime, vendored for offline builds",
+  "type": "module",
+  "main": "./build/three.module.js",
+  "module": "./build/three.module.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "import": "./build/three.module.js", "default": "./build/three.module.js" },
+    "./addons/*": "./examples/jsm/*"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrdoob/three.js",
+    "ref": "r170"
+  }
+}
+

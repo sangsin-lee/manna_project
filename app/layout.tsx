@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SiteFrame from "@/components/SiteFrame";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 import "./editorial.css";
@@ -69,9 +70,7 @@ export default function RootLayout({
         >
           본문으로 건너뛰기
         </a>
-        <Header />
-        <div id="main-content">{children}</div>
-        <Footer />
+        <SiteFrame header={<Header />} footer={<Footer />}>{children}</SiteFrame>
       </body>
     </html>
   );

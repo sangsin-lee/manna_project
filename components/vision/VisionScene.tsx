@@ -16,18 +16,18 @@ type VisionSceneProps = {
 };
 
 const PALETTE = {
-  cream: 0xfff4df,
-  stone: 0xd9cdb3,
-  earth: 0x9eaa85,
-  grass: 0xc1cd9e,
-  green: 0x3c6957,
-  leaf: 0x769b72,
-  leafLight: 0x9bb47c,
-  wood: 0x947354,
-  orange: 0xe48b55,
-  clay: 0xbb624c,
-  window: 0x3e6668,
-  water: 0x8bc8c1,
+  cream: 0xf6f0e4,
+  stone: 0xd4cbbb,
+  earth: 0x879f91,
+  grass: 0xb5c8b5,
+  green: 0x24575b,
+  leaf: 0x648a77,
+  leafLight: 0x97b29a,
+  wood: 0x8c725b,
+  orange: 0xcb805a,
+  clay: 0xa95b45,
+  window: 0x355c68,
+  water: 0x88bdc3,
   gold: 0xe4b95e,
 };
 

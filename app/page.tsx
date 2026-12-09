@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import { Noto_Sans_KR } from "next/font/google";
 import VisionExperience from "@/components/vision/VisionExperience";
 import { siteConfig } from "@/lib/site";
+
+const mannaSans = Noto_Sans_KR({
+  variable: "--font-manna-sans",
+  display: "swap",
+  preload: false,
+  fallback: ["Apple SD Gothic Neo", "Malgun Gothic", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   title: { absolute: "만나 프로젝트 — 한 끼의 이야기로, 하나의 세계를" },
@@ -10,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <VisionExperience youtubeUrl={siteConfig.youtubeUrl} contactEmail={siteConfig.contactEmail || "manna.sangsin@gmail.com"} />;
+  return <div className={mannaSans.variable}><VisionExperience youtubeUrl={siteConfig.youtubeUrl} contactEmail={siteConfig.contactEmail || "manna.sangsin@gmail.com"} /></div>;
 }

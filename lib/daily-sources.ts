@@ -1,6 +1,17 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const toyamaBuriDaikonSources: SourceLink[] = [
+  { label: "일본 농림수산성 — 도야마의 부리다이콘 조리법과 연말에 방어를 나누는 풍습", url: "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/37_4_toyama.html" },
+  { label: "일본 농림수산성 — 에도 시대의 방어 운송로와 도야마의 식문화", url: "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/toyama.html" },
+  { label: "도야마현 공식 관광 안내 — 겨울 방어의 제철과 지역 요리", url: "https://www.info-toyama.com/stories/buri" },
+  { label: "도야마현 공식 관광 안내 — 2026~2027년 히미 방어 축제", url: "https://www.info-toyama.com/events/90122" },
+  { label: "해양수산부 — 국내에서 방어가 맛있는 12월과 1월", url: "https://www.mof.go.kr/iframe/doc/ko/selectDoc.do?bbsSeq=10&docSeq=54157&menuSeq=971" },
+  { label: "농림축산식품부 — 국내 겨울무의 수확 시기와 주산지 (PDF 4쪽)", url: "https://www.mafra.go.kr/bbs/mafra/68/244519/download.do#page=4" },
+  { label: "식품안전나라 — 생선의 중심 온도 85°C에서 1분 이상 익히기 (PDF 8쪽)", url: "https://www.foodsafetykorea.go.kr/ebook/20231026001/k/foodsafetykorea_ebook.pdf#page=8" },
+  { label: "식품의약품안전처 — 어패류 중심 온도와 가열 시간, 조리 도구 구분", url: "https://www.korea.kr/news/policyNewsView.do?newsId=148968056" },
+];
+
 export const palermoArancineSources: SourceLink[] = [
   { label: "시칠리아주 관광청 — 햄과 베샤멜, 치즈가 든 아란치네 알 부로", url: "https://www.visitsicily.info/ricetta/arancine/" },
   { label: "팔레르모 대교구 — 거리의 아란치네 노점과 산타 루치아 축일의 식사", url: "https://turismo.chiesadipalermo.it/tour-enogastronomico-street-e-fast-food-cucina-e-vini-tipici-palermitani/" },

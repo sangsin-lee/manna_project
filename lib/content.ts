@@ -441,8 +441,8 @@ export const countries: Country[] = [
       },
     ],
     storySlugs: ["japanese-izakaya-culture"],
-    recipeSlugs: ["kyoto-inspired-yudofu", "nagoya-inspired-miso-katsu", "hiroshima-inspired-layered-okonomiyaki", "okinawa-inspired-carrot-shirishiri", "nagano-inspired-pumpkin-oyaki", "akita-inspired-kiritanpo-chicken-hotpot", "yamagata-inspired-taro-beef-imoni", "ishikari-inspired-salmon-chanchanyaki", "chicken-mushroom-takikomi-gohan", "japanese-beef-bean-sprout-stir-fry"],
-    updatedAt: "2026-11-05",
+    recipeSlugs: ["toyama-buri-daikon", "kyoto-inspired-yudofu", "nagoya-inspired-miso-katsu", "hiroshima-inspired-layered-okonomiyaki", "okinawa-inspired-carrot-shirishiri", "nagano-inspired-pumpkin-oyaki", "akita-inspired-kiritanpo-chicken-hotpot", "yamagata-inspired-taro-beef-imoni", "ishikari-inspired-salmon-chanchanyaki", "chicken-mushroom-takikomi-gohan", "japanese-beef-bean-sprout-stir-fry"],
+    updatedAt: "2026-12-11",
     palette: {
       from: "#f2ded9",
       mid: "#ead0ca",

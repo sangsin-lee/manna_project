@@ -2412,6 +2412,51 @@
         "오븐에 굽는 쌀고로케",
         "밥 짓고 식히는 시간 포함"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "recipeSlug": "toyama-buri-daikon",
+      "title": "도야마식 방어무조림",
+      "canonicalDish": "부리다이콘",
+      "aliases": [
+        "부리 다이콘",
+        "방어 무조림",
+        "방어조림",
+        "ぶり大根",
+        "鰤大根",
+        "buri daikon",
+        "simmered yellowtail and daikon"
+      ],
+      "keyIngredients": [
+        "방어",
+        "겨울무",
+        "생강",
+        "양조간장",
+        "맛술",
+        "쌀밥"
+      ],
+      "method": "무는 따로 삶고 방어는 표면만 데쳐 찬물에 헹군다. 무와 방어를 생강 향이 나는 간장 국물에 넣고 속뚜껑을 덮어 조린 뒤 불을 끄고 잠시 두어 맛을 들인다.",
+      "selectionReason": "도야마만의 겨울 방어가 제철을 맞는 12월은 한국에서도 방어 맛이 좋은 때입니다. 달큰한 겨울무에 방어의 고소한 기름과 생강 간장이 배어 따뜻한 밥에 잘 어울립니다.",
+      "videoIdea": "종이 속뚜껑을 걷어 내고 윤기 나는 방어에 국물을 끼얹습니다. 호박빛으로 물든 무를 젓가락으로 가르면 속에서 조림 국물이 배어 나옵니다.",
+      "duplicateReview": "제주 갈치조림은 육수에서 무를 반쯤 익힌 뒤 갈치와 매운 양념을 얹는다. 부리다이콘은 방어를 살짝 데쳐 헹구고 따로 삶은 무와 함께 속뚜껑 아래에서 조린다. 홋카이도 찬찬야키는 연어와 채소를 팬에서 구워 된장 양념에 익힌다.",
+      "research": {
+        "checkedAt": "2026-12-11",
+        "seasonalNote": "도야마현 관광 안내는 겨울 방어의 제철을 12~2월로 소개하며 히미 방어 페어는 2026년 12월 1일~2027년 2월 28일 일정으로 안내한다. 한국 해양수산부는 12~1월을 방어 맛이 좋은 시기로 꼽고 농림축산식품부는 겨울무 수확기를 11월 하순~3월 하순으로 제시한다.",
+        "sources": [
+          "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/37_4_toyama.html",
+          "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/toyama.html",
+          "https://www.info-toyama.com/stories/buri",
+          "https://www.info-toyama.com/events/90122",
+          "https://www.foodsafetykorea.go.kr/ebook/20231026001/k/foodsafetykorea_ebook.pdf#page=8",
+          "https://www.mof.go.kr/iframe/doc/ko/selectDoc.do?bbsSeq=10&docSeq=54157&menuSeq=971",
+          "https://www.mafra.go.kr/bbs/mafra/68/244519/download.do#page=4",
+          "https://www.korea.kr/news/policyNewsView.do?newsId=148968056"
+        ]
+      },
+      "preparationLabels": [
+        "방어 데치기와 무 삶기",
+        "조린 뒤 맛 들이는 시간 포함"
+      ]
     }
   ]
 }

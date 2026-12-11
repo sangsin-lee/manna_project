@@ -1,6 +1,6 @@
 import type { Recipe, SourceLink } from "./content";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
-import { palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
+import { toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
 import { usChickenSources } from "./us-chicken-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "toyama-buri-daikon": narrative(
+    ["방어 한 마리에서 나온 겨울 조림", "도야마에서는 늦가을부터 초겨울 사이에 천둥과 거센 바람이 몰아치는 날씨를 ‘부리오코시’라고 합니다. 방어잡이가 한창일 무렵입니다. 방어 한 마리를 알뜰히 쓰던 이곳 부엌에서는 뼈에 붙은 살까지 두툼한 무와 함께 푹 조려 부리다이콘을 만듭니다."],
+    ["산을 넘고 두 집을 잇는 방어", "에도 시대에는 도야마의 방어를 내륙의 히다와 신슈까지 날랐습니다. 이 길을 ‘부리 가도’라 불렀습니다. 히미 등 일부 해안마을에는 결혼한 해 연말에 신부의 친정에서 시댁으로 방어 한 마리를 보내면 시댁에서 그중 반을 돌려보내는 풍습도 남아 있습니다."],
+    ["무 한 조각에 밴 방어의 감칠맛", "집에서는 뼈를 발라낸 두툼한 방어살을 씁니다. 먼저 삶아 둔 무에 방어의 기름과 생강 향이 밴 간장 국물이 스며듭니다. 젓가락으로 무를 갈라 따뜻한 흰밥에 얹고, 결을 따라 부드럽게 갈라지는 방어살을 곁들여 보세요."],
+    toyamaBuriDaikonSources,
+  ),
   "palermo-ham-cheese-arancine": narrative(
     ["오렌지를 닮은 팔레르모의 거리 음식", "팔레르모에서는 속을 넣어 튀긴 둥근 밥이 오렌지를 닮아 아란치나라고 부릅니다. 예전에는 상인들이 노점을 끌고 시내를 돌며 팔았습니다. 햄과 치즈, 되직한 베샤멜을 넣는 ‘알 부로’는 고기 라구를 넣은 것보다 조금 길쭉하게 빚습니다."],
     ["12월 13일, 손으로 빚는 축일 음식", "팔레르모에는 성녀 루치아를 기리는 12월 13일에 빵과 파스타 대신 아란치네를 먹는 풍습이 있습니다. 2026년에는 팔레르모 몬델로의 한 요리 교실이 축일 아침에 밥을 손바닥에 펴고 소를 넣어 직접 빚는 수업을 예고했습니다."],

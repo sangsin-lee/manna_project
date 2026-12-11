@@ -1,10 +1,95 @@
 import type { Recipe } from "./content";
-import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources } from "./daily-sources";
+import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources, toyamaBuriDaikonSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "toyama-buri-daikon",
+    "title": "도야마식 방어무조림",
+    "country": "japan",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "방어를 조린 냄비에서 먼저 손이 가는 건 도톰한 무입니다. 젓가락으로 가르면 달큰한 간장 국물이 배어 나옵니다. 무에 결대로 떼어 낸 방어 살과 생강채를 얹어 따뜻한 밥에 곁들여 보세요.",
+    "culturalNote": "도야마현의 겨울 가정식 부리다이콘은 방어를 손질하고 남은 뼈와 머리에 붙은 살까지 무와 함께 조려 먹는 음식입니다. 집에서는 가시를 발라낸 두툼한 방어 살을 쓰고 무를 따로 삶아 조리는 시간을 줄였습니다.",
+    "localTable": {
+      "region": "일본 · 도야마현 히미",
+      "ingredient": "도야마만의 겨울 방어 · 한국에서 구하는 겨울무",
+      "season": "도야마 겨울 방어는 12~2월 · 한국에서 방어 맛이 좋은 때는 12~1월",
+      "note": "히미의 숙소와 식당에서는 2026년 12월 1일부터 2027년 2월 28일까지 방어 요리를 선보이는 축제를 엽니다. 한국에서 장볼 때는 원산지를 확인하고 두께가 고른 방어 토막을 고르세요. 제주 겨울무 수확기는 11월 하순부터 3월 하순까지입니다."
+    },
+    "cookingTime": 45,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "TOYAMA / BURI DAIKON",
+    "visualCaption": "겨울무의 상아색과 간장 조림의 호박빛, 도야마만 너머 다테야마 연봉을 떠올린 등고선",
+    "keywords": [
+      "부리다이콘",
+      "ぶり大根",
+      "방어",
+      "겨울무",
+      "생선조림",
+      "히미",
+      "도야마"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "방어와 무, 따뜻한 밥",
+        "items": [
+          "무염 방어 살 1팩 → 가시를 뺀 살 300g(두께 2~3cm)",
+          "무 1토막 → 껍질을 벗긴 뒤 350g, 삶을 물 약 800mL",
+          "생강 1톨 → 12g, 흰밥 2공기 → 총 400g 또는 즉석밥 2개"
+        ]
+      },
+      {
+        "title": "간장 조림 국물",
+        "items": [
+          "물 250mL, 양조간장 1병 → 2큰술(30mL)",
+          "미림 1병 → 2큰술(30mL), 설탕 1봉 → 2작은술(8g)"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "반달 모양으로 썬 무부터 삶기",
+        "description": "무를 1.5cm 두께로 반달썰기하고 모서리를 살짝 깎습니다. 냄비에 무와 물 800mL를 넣어 끓이세요. 끓기 시작하면 중불에서 10~12분, 젓가락이 가운데까지 들어갈 정도로 삶아 따로 건집니다."
+      },
+      {
+        "title": "생강채를 준비하고 방어 데치기",
+        "description": "무가 익는 동안 생강은 반은 편으로, 반은 가늘게 채 썹니다. 생선용 도마에서 방어를 6토막으로 자릅니다. 무를 건진 물을 다시 끓여 방어를 10초 정도 데치세요. 겉이 하얗게 되면 찬물에 잠깐 담가 핏덩이를 떼고 물기를 닦습니다. 데친 물은 버립니다."
+      },
+      {
+        "title": "생강을 넣은 간장 국물 끓이기",
+        "description": "지름 20cm 안팎의 냄비에 새 물 250mL와 간장, 미림, 설탕, 생강 편을 넣고 끓입니다. 삶은 무와 데친 방어를 나란히 놓고 국물이 다시 끓어오르면 표면의 거품을 걷습니다."
+      },
+      {
+        "title": "종이 속뚜껑을 덮어 조리기",
+        "description": "가운데에 작은 구멍을 낸 조리용 종이호일을 냄비 안쪽 크기로 잘라 재료 위에 얹습니다. 중약불에서 12~15분 조리세요. 국물이 바닥에 조금만 남으면 물을 두어 숟갈 보탭니다. 가장 두꺼운 방어 살의 중심이 85°C 이상인 상태로 1분 이상 익힙니다."
+      },
+      {
+        "title": "잠시 두어 맛을 들이고 밥과 내기",
+        "description": "불을 끄고 5분 둡니다. 그사이 밥을 준비하고 즉석밥은 포장 안내대로 데우세요. 속뚜껑을 걷고 무와 방어를 넓은 숟가락으로 건져 접시에 담습니다. 국물을 한두 숟갈씩 끼얹고 생강채를 얹어 밥과 함께 냅니다."
+      }
+    ],
+    "substitutions": [
+      "방어 토막을 구하기 어려우면 같은 두께의 무염 고등어 살 300g으로 응용하세요. 냉동 생선은 전날 냉장실에서 해동하고 같은 중심 온도 기준으로 익힙니다.",
+      "미림이 없으면 물 2큰술에 설탕 1작은술을 더해 쓰세요. 겨울무 대신 저장한 가을무도 좋습니다."
+    ],
+    "tips": [
+      "45분은 지은 밥을 곁들이는 기준입니다. 생강채는 생선을 손질하기 전에 썰어 깨끗한 그릇에 덜고, 데친 방어를 담았던 그릇과 집게는 씻은 뒤 사용하세요.",
+      "속뚜껑은 국물이 끓어오를 때 재료 윗면에도 닿도록 도와줍니다. 생선 살은 뒤집지 말고 국물이 골고루 닿도록 냄비를 가볍게 흔드세요."
+    ],
+    "publishedAt": "2026-12-11",
+    "relatedStorySlugs": [],
+    "sources": toyamaBuriDaikonSources,
+    "palette": {
+      "from": "#f3e7cc",
+      "mid": "#ce8d54",
+      "to": "#5b7891",
+      "ink": "#283c51"
+    }
+  },
   {
     "slug": "palermo-ham-cheese-arancine",
     "title": "팔레르모식 햄치즈 아란치네와 오렌지 샐러드",

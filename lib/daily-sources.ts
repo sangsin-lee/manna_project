@@ -1,6 +1,17 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const genevaEscaladeSoupSources: SourceLink[] = [
+  { label: "제네바 관광청 — 에스칼라드의 역사와 2026년 12월 11~13일 축제", url: "https://www.geneve.com/fr/que-faire/histoire-culture/fete-de-lescalade" },
+  { label: "콩파니 드 1602 — 2026년 축제 장터의 메르 루아욤 수프와 빵·치즈", url: "https://www.1602.ch/wp-content/uploads/2026/11/PROG_1602_26_EN.pdf" },
+  { label: "식문화박물관 알리멘타리움 — 메르 루아욤의 솥에 얽힌 전설과 축제 풍습", url: "https://www.alimentarium.org/fr/savoir/escalade" },
+  { label: "제네바 채소 생산 협동조합 레 자르댕 드 코카뉴·르 쿠리에 — 리크와 양배추를 넣는 현대의 축제 수프", url: "https://cocagne.ch/PDF/la_vraie_soupe_081207.pdf" },
+  { label: "제네바 테루아 — 지역 농산물의 월별 제철 달력", url: "https://www.geneveterroir.ch/sites/default/files/grt-13-3317_guide_legumes_105x292_140113_v3.pdf" },
+  { label: "제주 동부농업기술센터 — 제주 당근의 12월 상순~이듬해 3월 수확", url: "https://agri.jeju.go.kr/dongbu/communication/hardship.htm?act=view&seq=50041" },
+  { label: "미국 FoodSafety.gov — 흐르는 물로 채소 씻기와 남은 음식의 신속한 냉장", url: "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety" },
+  { label: "미국 FoodSafety.gov — 남은 음식을 재가열할 때의 중심 온도", url: "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" },
+];
+
 export const toyamaBuriDaikonSources: SourceLink[] = [
   { label: "일본 농림수산성 — 도야마의 부리다이콘 조리법과 연말에 방어를 나누는 풍습", url: "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/37_4_toyama.html" },
   { label: "일본 농림수산성 — 에도 시대의 방어 운송로와 도야마의 식문화", url: "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/toyama.html" },

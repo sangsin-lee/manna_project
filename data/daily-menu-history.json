@@ -2457,6 +2457,51 @@
         "방어 데치기와 무 삶기",
         "조린 뒤 맛 들이는 시간 포함"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "recipeSlug": "geneva-escalade-vegetable-soup",
+      "title": "제네바 에스칼라드 채소 수프와 치즈 토스트",
+      "canonicalDish": "제네바 에스칼라드 수프",
+      "aliases": [
+        "에스칼라드 채소 수프",
+        "메르 루아욤의 수프",
+        "soupe de l’Escalade",
+        "soupe de la Mère Royaume",
+        "Geneva Escalade vegetable soup"
+      ],
+      "keyIngredients": [
+        "양배추",
+        "당근",
+        "감자",
+        "양파",
+        "대파",
+        "빵",
+        "치즈"
+      ],
+      "method": "양파와 대파를 버터에 부드럽게 익히고 감자·당근·양배추를 넣어 뭉근히 끓인다. 감자 몇 조각만 으깨 국물을 살짝 걸쭉하게 만들고, 팬에 구운 치즈 토스트는 따로 낸다.",
+      "selectionReason": "12월 11~13일 열리는 제네바 에스칼라드 축제에서는 따뜻한 채소 수프를 나눕니다. 한국에서도 햇당근이 나오는 시기라, 당근과 양배추의 단맛을 살린 수프에 바삭한 치즈 토스트를 곁들였습니다.",
+      "videoIdea": "국자를 냄비 벽에 대고 포슬한 감자 몇 조각을 눌러 국물에 풉니다. 당근과 양배추를 건져 담은 뒤, 옆 접시의 치즈 토스트를 반으로 갈라 바삭한 소리를 담으세요.",
+      "duplicateReview": "그라우뷘덴 수프는 보리·베이컨을 끓여 크림으로 마무리하고, 리볼리타는 콩과 빵으로 농도를 낸다. 프렌치 어니언 수프는 갈색으로 볶은 양파와 국물에 치즈빵을 얹는다. 에스칼라드 수프는 양배추와 뿌리채소가 주재료로, 감자 몇 조각만 으깨고 토스트를 따로 낸다.",
+      "research": {
+        "checkedAt": "2026-12-12",
+        "seasonalNote": "제네바 관광청과 축제 주최 측의 2026년 일정에는 12월 13일 페네 장터의 채소 수프가 실려 있다. 제네바 지역 제철표에 당근과 양배추는 12월에도 나오며, 제주 동부농업기술센터는 국내 제주 당근 수확기를 12월 상순부터 이듬해 3월로 설명한다.",
+        "sources": [
+          "https://www.geneve.com/fr/que-faire/histoire-culture/fete-de-lescalade",
+          "https://www.1602.ch/wp-content/uploads/2026/11/PROG_1602_26_EN.pdf",
+          "https://www.alimentarium.org/fr/savoir/escalade",
+          "https://cocagne.ch/PDF/la_vraie_soupe_081207.pdf",
+          "https://www.geneveterroir.ch/sites/default/files/grt-13-3317_guide_legumes_105x292_140113_v3.pdf",
+          "https://agri.jeju.go.kr/dongbu/communication/hardship.htm?act=view&seq=50041",
+          "https://www.fda.gov/consumers/consumer-updates/7-tips-cleaning-fruits-vegetables",
+          "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+        ]
+      },
+      "preparationLabels": [
+        "겨울 채소를 한 냄비에",
+        "팬에 굽는 치즈 토스트"
+      ]
     }
   ]
 }

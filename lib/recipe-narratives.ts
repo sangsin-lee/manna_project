@@ -1,6 +1,6 @@
 import type { Recipe, SourceLink } from "./content";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
-import { toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
+import { genevaEscaladeSoupSources, toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
 import { usChickenSources } from "./us-chicken-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
@@ -54,6 +54,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "geneva-escalade-vegetable-soup": narrative(
+    ["메르 루아욤의 수프 솥", "1602년 12월 11일에서 12일로 넘어가던 밤, 사보이군이 사다리를 타고 제네바 성벽에 오르자 시민들이 공격을 막아냈습니다. 그날 메르 루아욤이라는 여성이 성벽을 오르던 병사에게 채소 수프 솥을 던졌다는 전설이 전해집니다. 오늘날 제네바에서는 에스칼라드 축제 때 채소 수프를 나누고, 마지팬으로 빚은 작은 채소가 든 초콜릿 솥도 함께 깹니다."],
+    ["옛 무기고 앞에서 먹는 겨울 점심", "2026년 12월 12일 토요일, 제네바 구시가지 옛 무기고 앞 장터의 메뉴에는 메르 루아욤의 수프와 빵, 치즈가 나란히 적혀 있습니다. 제네바의 채소 생산자들이 지역 신문과 함께 소개한 수프에는 잘게 썬 리크와 당근, 양배추, 감자가 들어갑니다. 국내에서도 제주 햇당근이 나오기 시작하는 때라 한 냄비의 단맛을 내기에 좋습니다."],
+    ["국자 아래서 풀어지는 감자", "집에서는 버터에 대파를 익히고 양배추와 당근을 넣어 끓입니다. 감자 몇 조각만 국자로 눌러 풀면 맑던 국물에 농도가 생기고, 숟가락에는 당근과 양배추가 모양을 살린 채 올라옵니다. 바삭하게 구운 치즈 토스트는 옆 접시에 두고 먹을 만큼씩 뜯어 따뜻한 수프에 찍어 보세요."],
+    genevaEscaladeSoupSources,
+  ),
   "toyama-buri-daikon": narrative(
     ["방어 한 마리에서 나온 겨울 조림", "도야마에서는 늦가을부터 초겨울 사이에 천둥과 거센 바람이 몰아치는 날씨를 ‘부리오코시’라고 합니다. 방어잡이가 한창일 무렵입니다. 방어 한 마리를 알뜰히 쓰던 이곳 부엌에서는 뼈에 붙은 살까지 두툼한 무와 함께 푹 조려 부리다이콘을 만듭니다."],
     ["산을 넘고 두 집을 잇는 방어", "에도 시대에는 도야마의 방어를 내륙의 히다와 신슈까지 날랐습니다. 이 길을 ‘부리 가도’라 불렀습니다. 히미 등 일부 해안마을에는 결혼한 해 연말에 신부의 친정에서 시댁으로 방어 한 마리를 보내면 시댁에서 그중 반을 돌려보내는 풍습도 남아 있습니다."],

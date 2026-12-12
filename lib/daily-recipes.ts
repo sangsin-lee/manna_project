@@ -1,10 +1,93 @@
 import type { Recipe } from "./content";
+import { genevaEscaladeSoupSources } from "./daily-sources";
 import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources, toyamaBuriDaikonSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "geneva-escalade-vegetable-soup",
+    "title": "제네바 에스칼라드 채소 수프와 치즈 토스트",
+    "country": "switzerland",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "숟가락으로 감자 몇 조각을 으깨면 양배추와 당근이 우러난 국물에 부드러운 농도가 생깁니다. 한쪽 면에 노릇하게 치즈를 녹인 빵은 따로 내서, 한 입씩 수프에 찍어 먹습니다.",
+    "culturalNote": "제네바에서는 1602년 12월 사보이군의 야습을 물리친 일을 에스칼라드 축제로 기념합니다. 오늘의 한 끼는 축제에서 먹는 채소 수프와 빵·치즈를 집에서 한 냄비와 프라이팬으로 준비하는 방식입니다.",
+    "localTable": {
+      "region": "스위스 · 제네바 구시가지",
+      "ingredient": "양배추 · 당근 · 감자 · 리크(집에서는 대파)",
+      "season": "제네바의 12월 축제와 겨울 채소 · 제주 햇당근이 나오기 시작하는 12월",
+      "note": "제네바 지역 제철표에는 12월의 당근과 흰양배추가 모두 올라 있습니다. 한국에서 장을 본다면 12월 상순부터 이듬해 3월까지 수확하는 제주 당근을 써 보세요. 이 달력은 제주 작형 기준이며, 다른 산지나 저장 당근의 유통 시기는 다릅니다."
+    },
+    "cookingTime": 40,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "GENÈVE / SOUPE DE L’ESCALADE",
+    "visualCaption": "감자의 상아빛과 당근의 주황빛, 제네바 구시가의 돌벽을 떠올리며 그린 격자",
+    "keywords": [
+      "제네바",
+      "에스칼라드",
+      "채소 수프",
+      "양배추",
+      "겨울 당근",
+      "치즈 토스트"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "겨울 채소 수프",
+        "items": [
+          "감자 중간 크기 2개 → 껍질 벗겨 220g, 당근 1개 → 100g",
+          "양배추 ¼통 → 140g, 양파 1개 → 80g",
+          "대파 1대 → 흰 부분과 연두색 부분 45g",
+          "무염버터 1개 → 15g(수프 10g, 토스트 5g)",
+          "물 650mL, 소금 1통 → 약 ½작은술(2~3g), 후추 1통 → 두 꼬집"
+        ]
+      },
+      {
+        "title": "치즈 토스트",
+        "items": [
+          "바게트 1개 → 도톰하고 비스듬하게 썬 4조각(총 140g)",
+          "그뤼예르 치즈 1팩 → 갈거나 얇게 썰어 70g"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "채소 크기를 맞춰 썰기",
+        "description": "흐르는 물에 채소를 씻습니다. 대파는 길게 갈라 잎 사이 흙을 씻고 송송 써세요. 양파는 잘게 썰고, 감자는 1.5cm, 당근은 1cm 크기로 썹니다. 양배추는 두꺼운 심을 얇게 편 뒤 잎과 함께 손가락 한 마디 크기로 썹니다."
+      },
+      {
+        "title": "양파와 대파에서 단맛 내기",
+        "description": "두꺼운 냄비에 버터 10g을 녹이고 양파와 대파, 준비한 소금의 절반을 넣으세요. 중약불에서 4분 정도 저어 양파가 투명해지면 감자와 당근을 넣고 1분 더 볶습니다."
+      },
+      {
+        "title": "양배추를 넣고 감자가 포슬해질 때까지 끓이기",
+        "description": "양배추와 물 650mL를 넣고 끓입니다. 끓어오르면 뚜껑을 비스듬히 덮고 중약불에서 17~20분 익히세요. 감자를 포크로 눌러 쉽게 갈라지면 5~6조각을 국자로 냄비 벽에 눌러 으깨고 국물에 풉니다. 후추를 넣고 남은 소금으로 간을 맞추세요."
+      },
+      {
+        "title": "치즈 토스트를 구워 곁들이기",
+        "description": "수프가 끓는 동안 팬에 남은 버터 5g을 녹이고 빵 한쪽 면을 중약불에서 2분 굽습니다. 뒤집어 바삭해진 면에 치즈를 올리고 약불에서 뚜껑을 덮어 2~3분 녹이세요. 수프를 두 그릇에 나누고 토스트는 한 사람에 두 조각씩 옆 접시에 담습니다."
+      }
+    ],
+    "substitutions": [
+      "그뤼예르 대신 같은 양의 고다나 에멘탈을 써도 좋습니다. 바게트가 없으면 두꺼운 식빵 두 장을 반으로 잘라 쓰세요.",
+      "리크가 있으면 대파 대신 흰 부분 70g을 쓰세요. 양배추가 적으면 부족한 만큼 배추의 두꺼운 줄기를 잘게 썰어 넣어도 좋습니다."
+    ],
+    "tips": [
+      "감자를 조금만 으깨면 국물은 숟가락에 가볍게 묻고 당근과 양배추는 씹히는 맛이 남습니다.",
+      "남은 수프는 얕은 용기에 나눠 조리 후 2시간 안에 냉장하세요. 다시 먹을 때는 저어 가며 전체를 74°C 이상으로 데우고 빵은 따로 구워 냅니다."
+    ],
+    "publishedAt": "2026-12-12",
+    "relatedStorySlugs": [],
+    "sources": genevaEscaladeSoupSources,
+    "palette": {
+      "from": "#f7e9c9",
+      "mid": "#dda25b",
+      "to": "#a25140",
+      "ink": "#493343"
+    }
+  },
   {
     "slug": "toyama-buri-daikon",
     "title": "도야마식 방어무조림",

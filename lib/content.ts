@@ -1482,8 +1482,8 @@ export const countries: Country[] = [
       },
     ],
     storySlugs: ["jungfrau-alpine-cuisine", "swiss-fondue-shared-table"],
-    recipeSlugs: ["valais-inspired-potato-raclette", "vaud-inspired-leek-potato-sausage", "lucerne-inspired-alpine-macaroni", "graubunden-inspired-barley-soup", "swiss-rosti", "swiss-cheese-fondue"],
-    updatedAt: "2026-10-28",
+    recipeSlugs: ["geneva-escalade-vegetable-soup", "valais-inspired-potato-raclette", "vaud-inspired-leek-potato-sausage", "lucerne-inspired-alpine-macaroni", "graubunden-inspired-barley-soup", "swiss-rosti", "swiss-cheese-fondue"],
+    updatedAt: "2026-12-12",
     palette: {
       from: "#e8ede9",
       mid: "#d2dfd8",

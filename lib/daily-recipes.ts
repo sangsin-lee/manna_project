@@ -1,11 +1,95 @@
 import type { Recipe } from "./content";
-import { genevaEscaladeSoupSources } from "./daily-sources";
+import { genevaEscaladeSoupSources, hanoiShrimpFritterSources } from "./daily-sources";
 import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources, toyamaBuriDaikonSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "hanoi-west-lake-shrimp-fritters",
+    "title": "하노이 서호식 새우 고구마튀김 반똠",
+    "country": "vietnam",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "고구마를 성냥개비처럼 썰어 얇게 펴고, 그 위에 새우 두 마리를 얹어 튀깁니다. 금빛 가장자리는 바삭하고 가운데 새우는 탱글합니다. 뜨거운 반똠을 상추로 감싸 라임 향 나는 느억쩜에 살짝 찍어 보세요.",
+    "culturalNote": "반똠 호떠이(bánh tôm Hồ Tây)는 하노이 서호에서 잡은 작은 민물새우로 만들어 팔던 호숫가 간식입니다. 집에서는 껍질을 벗긴 냉동 생새우와 국내산 고구마로 여덟 장을 튀겨 두 사람의 저녁으로 차립니다.",
+    "localTable": {
+      "region": "베트남 · 하노이 서호(호떠이)와 타인니엔 거리",
+      "ingredient": "서호의 작은 민물새우와 채 썬 고구마 · 국내 장보기는 냉동 생새우와 저장 고구마",
+      "season": "하노이에서 즐기는 초가을 저녁 간식 · 한국의 12월에는 가을에 수확한 고구마",
+      "note": "베트남 국가관광청은 바람이 선선해지는 초가을 서호의 먹거리로 반똠을 소개합니다. 이때는 호숫가에서 즐기는 계절을 가리킵니다. 국내 보통기 고구마는 주로 9월 하순~10월 상순에 수확해 저장하므로, 겨울에는 단단하고 상처가 적은 것을 고르세요."
+    },
+    "cookingTime": 45,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "HÀ NỘI / BÁNH TÔM HỒ TÂY",
+    "visualCaption": "고구마채의 금빛과 익은 새우의 산호색, 하노이 서호의 잔물결에서 따온 선",
+    "keywords": [
+      "하노이",
+      "서호",
+      "반똠",
+      "바인똠",
+      "새우",
+      "고구마채",
+      "베트남 길거리 음식"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "새우 고구마튀김 8장",
+        "items": [
+          "작은 냉동 생새우살 1봉 → 해동해 물기를 뺀 것 16마리(160~180g)",
+          "고구마 중간 크기 2개 → 손질한 무게 260g",
+          "멥쌀가루 1봉 → 40g, 중력분 1봉 → 40g",
+          "소금 1통 → ¼작은술, 찬물 90~110mL",
+          "중성 식용유 1병 → 지름 20cm 냄비에 약 1cm 깊이(250~300mL)"
+        ]
+      },
+      {
+        "title": "상추쌈과 새콤달콤한 느억쩜",
+        "items": [
+          "상추 1봉 → 큰 잎 8장, 고수 작은 1팩 → 잎 8줄기(선택)",
+          "라임 1개 → 즙 1큰술(15mL), 피시소스 1병 → 1큰술(15mL)",
+          "설탕 1봉 → 2작은술(8g), 미지근한 물 2큰술(30mL), 마늘 1쪽 → 다진 것 ½작은술"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "새우의 물기를 닦고 소스 만들기",
+        "description": "냉동 생새우는 전날 냉장실에서 해동합니다. 물기를 키친타월로 눌러 닦고 조리 직전까지 냉장하세요. 손과 도구를 씻고, 다른 그릇에 미지근한 물과 설탕을 섞어 녹인 뒤 피시소스·라임즙·마늘을 넣습니다. 씻은 상추와 고수는 물기를 털어 따로 둡니다."
+      },
+      {
+        "title": "생고구마를 가늘게 썰어 반죽 입히기",
+        "description": "씻은 고구마를 두께 2mm, 길이 5cm 정도로 채 썹니다. 쌀가루·중력분·소금에 찬물 90mL를 섞으세요. 반죽에 고구마채를 넣어 뒤적이고, 마른 가루가 남으면 남은 물을 조금씩 더합니다. 채마다 얇은 옷이 입혀지고 서로 붙을 정도면 됩니다."
+      },
+      {
+        "title": "한 장에 새우 두 마리씩 올려 튀기기",
+        "description": "깊고 두꺼운 냄비에 기름을 붓고 170~175°C로 데웁니다. 넓은 조리용 숟가락에 반죽 입힌 고구마채 ⅛을 얇은 타원형으로 펴세요. 새우 두 마리의 아랫면에 반죽을 묻혀 가운데 눌러 붙이고 기름 가까이에서 살며시 밀어 넣습니다. 겹치지 않게 두 장씩 튀기세요."
+      },
+      {
+        "title": "금빛 가장자리를 살려 상추와 내기",
+        "description": "아랫면이 굳고 가장자리가 금빛이 되면(약 2~3분) 뒤집어 2분 정도 더 튀깁니다. 가장 굵은 새우의 속살까지 진주빛으로 불투명하고 단단하게 익었는지 확인한 뒤 건지세요. 덜 익었으면 더 익힙니다. 망에 한 겹씩 놓고 기름 온도가 회복되면 다음 두 장을 튀기세요. 한 사람에 네 장씩 상추와 느억쩜을 곁들입니다."
+      }
+    ],
+    "substitutions": [
+      "라임 1큰술 대신 레몬즙을 같은 양 쓰세요. 고수는 생략해도 상추와 라임 소스만으로 산뜻하게 먹을 수 있습니다.",
+      "멥쌀가루가 없으면 멥쌀가루와 중력분 대신 시판 튀김가루 80g을 쓰고 소금을 생략하세요. 찬물은 조금씩 넣어 고구마채가 붙을 정도로 맞춥니다."
+    ],
+    "tips": [
+      "새우살은 익혀 냉동한 칵테일새우보다 포장에 ‘생새우’로 표시된 것을 고르세요. 생새우를 담았던 접시와 집게는 씻고, 다 익은 튀김은 깨끗한 망에 올립니다.",
+      "가운데를 두껍게 쌓으면 가장자리만 먼저 진해집니다. 새우가 붙을 만큼만 고구마채를 겹치고 테두리는 듬성듬성 펴세요. 상추는 먹기 직전에 싸야 바삭합니다."
+    ],
+    "publishedAt": "2026-12-13",
+    "relatedStorySlugs": [],
+    "sources": hanoiShrimpFritterSources,
+    "palette": {
+      "from": "#fff0cd",
+      "mid": "#e5b35b",
+      "to": "#c86c54",
+      "ink": "#204653"
+    }
+  },
   {
     "slug": "geneva-escalade-vegetable-soup",
     "title": "제네바 에스칼라드 채소 수프와 치즈 토스트",

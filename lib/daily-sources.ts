@@ -1,6 +1,15 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const hanoiShrimpFritterSources: SourceLink[] = [
+  { label: "하노이시 관광 안내 — 서호와 옛 꼬응으 길의 새우튀김 노점", url: "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905" },
+  { label: "베트남통신사 — 1930년대 서호의 노점과 반똠", url: "https://vietnam.vnanet.vn/english/tin-tuc/shrimp-cake-a-special-dish-in-hanoi-199477.html" },
+  { label: "베트남 국가관광청 — 하노이 거리에서 먹는 반똠과 곁들임", url: "https://vietnam.travel/things-to-do/ha-noi-food-guide-best-street-food-dishes-sample/" },
+  { label: "베트남 국가관광청 — 초가을 저녁의 서호 새우튀김", url: "https://vietnam.travel/node/1894" },
+  { label: "농촌진흥청 — 국내 고구마의 수확과 저장", url: "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1139" },
+  { label: "미국 식품의약국 — 냉동 수산물 해동과 새우 익힘 확인", url: "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely" },
+];
+
 export const genevaEscaladeSoupSources: SourceLink[] = [
   { label: "제네바 관광청 — 에스칼라드의 역사와 2026년 12월 11~13일 축제", url: "https://www.geneve.com/fr/que-faire/histoire-culture/fete-de-lescalade" },
   { label: "콩파니 드 1602 — 2026년 축제 장터의 메르 루아욤 수프와 빵·치즈", url: "https://www.1602.ch/wp-content/uploads/2026/11/PROG_1602_26_EN.pdf" },

@@ -882,8 +882,8 @@ export const countries: Country[] = [
       },
     ],
     storySlugs: ["vietnamese-breakfast-culture"],
-    recipeSlugs: ["mekong-inspired-canh-chua", "hanoi-inspired-turmeric-mackerel-noodles", "vietnamese-banh-mi"],
-    updatedAt: "2026-10-09",
+    recipeSlugs: ["hanoi-west-lake-shrimp-fritters", "mekong-inspired-canh-chua", "hanoi-inspired-turmeric-mackerel-noodles", "vietnamese-banh-mi"],
+    updatedAt: "2026-12-13",
     palette: {
       from: "#deead0",
       mid: "#cbdcb8",

@@ -2502,6 +2502,50 @@
         "겨울 채소를 한 냄비에",
         "팬에 굽는 치즈 토스트"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "recipeSlug": "hanoi-west-lake-shrimp-fritters",
+      "title": "하노이 서호식 새우 고구마튀김 반똠",
+      "canonicalDish": "반똠 호떠이",
+      "aliases": [
+        "바인똠 호떠이",
+        "반 톰 호 타이",
+        "bánh tôm Hồ Tây",
+        "banh tom Ho Tay",
+        "West Lake shrimp cakes",
+        "하노이 서호 새우튀김"
+      ],
+      "keyIngredients": [
+        "새우",
+        "고구마",
+        "멥쌀가루",
+        "밀가루",
+        "상추",
+        "피시소스",
+        "라임"
+      ],
+      "method": "가늘게 채 썬 생고구마에 묽은 반죽을 얇게 묻히고 가운데에 새우 두 마리를 얹어 작은 원반 모양으로 튀긴다. 상추에 싸서 새콤달콤한 느억쩜에 찍어 먹는다.",
+      "selectionReason": "하노이 서호의 호숫가 간식 반똠은 고구마를 가늘게 썰어 가장자리까지 바삭하게 튀깁니다. 한국에서 겨울에 구할 수 있는 저장 고구마와 냉동 새우로 두 사람의 저녁을 차릴 수 있습니다.",
+      "videoIdea": "새우 두 마리를 고구마채 한가운데에 얹고 뒤집어 금빛으로 익은 밑면을 보여 줍니다. 반으로 꺾어 채가 부러지는 소리를 담고, 상추에 싸서 느억쩜에 찍습니다.",
+      "duplicateReview": "익산 고구마 치즈전은 찐 고구마를 으깨 치즈를 넣어 굽는다. 안성 배 새우 냉채는 익힌 새우를 차갑게 무치고, 하노이 짜까는 강황 생선을 구워 쌀국수에 얹는다. 반똠은 가는 생고구마채와 새우를 반죽으로 연결해 한 장씩 튀긴다.",
+      "research": {
+        "checkedAt": "2026-12-13",
+        "seasonalNote": "베트남 국가관광청은 서호 새우튀김을 하노이의 초가을 저녁 음식으로 소개한다. 하노이시가 소개한 2026년 식문화 기사와 서호 음식 산책 코스에서도 만날 수 있다. 한국의 보통기 고구마는 주로 9월 하순~10월 상순에 수확하며 12월에는 저장분을 활용한다.",
+        "sources": [
+          "https://vietnam.travel/node/1894",
+          "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "https://vietnam.vnanet.vn/english/tin-tuc/shrimp-cake-a-special-dish-in-hanoi-199477.html",
+          "https://hanoigo.hanoi.gov.vn/en/tours/truc-bach-tay-ho-vi-chieu-ven-ho-pho-cuon-banh-tom-tra-sen-bun-oc-va-hoang-hon-ho-tay-nua-ngay",
+          "https://antoanthucpham.hanoi.gov.vn/banh-tom-ho-tay-tu-ganh-hang-rong-co-ngu-den-thuc-qua-thuong-pham-cua-nguoi-ha-thanh-23926042317095805.htm",
+          "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1139",
+          "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely"
+        ]
+      },
+      "preparationLabels": [
+        "고구마를 가늘게 채 썰기",
+        "냉동 새우 해동 시간 별도"
+      ]
     }
   ]
 }

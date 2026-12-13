@@ -1,4 +1,5 @@
 import type { Recipe, SourceLink } from "./content";
+import { hanoiShrimpFritterSources } from "./daily-sources";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
 import { genevaEscaladeSoupSources, toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
@@ -54,6 +55,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "hanoi-west-lake-shrimp-fritters": narrative(
+    ["서호에서 건져 올린 한 입", "1930년대 하노이에서는 노점상들이 서호에서 잡은 새우로 튀김을 만들어 팔았습니다. 노점이 서던 옛 꼬응으 길은 지금의 타인니엔 거리입니다. 새우를 통째로 고구마 반죽 위에 얹어 튀긴 이 간식의 이름에는 호수 이름인 '호떠이'가 남아 있습니다."],
+    ["호숫가에서 뜨거울 때 먹는 간식", "하노이에서는 서호 둘레를 걷다 갓 튀긴 반똠을 시켜 향채, 새콤달콤한 생선 소스와 함께 먹습니다. 베트남 관광청이 소개하는 풍경은 선선해지는 초가을 저녁입니다. 한국의 12월 식탁에서는 가을에 수확해 저장해 둔 고구마를 얇게 채 썰어 그 바삭한 가장자리를 만듭니다."],
+    ["고구마채의 가장자리부터", "고구마채가 듬성듬성 삐져나온 가장자리는 얇고 바삭합니다. 집에서는 껍질을 벗긴 냉동 새우를 해동해 두 마리씩 얹습니다. 가운데를 베어 물면 부드러운 고구마의 단맛 뒤로 탱글한 새우가 씹힙니다. 상추에 한 조각을 얹고 라임 향이 나는 느억쩜을 조금씩 찍어 드세요."],
+    hanoiShrimpFritterSources,
+  ),
   "geneva-escalade-vegetable-soup": narrative(
     ["메르 루아욤의 수프 솥", "1602년 12월 11일에서 12일로 넘어가던 밤, 사보이군이 사다리를 타고 제네바 성벽에 오르자 시민들이 공격을 막아냈습니다. 그날 메르 루아욤이라는 여성이 성벽을 오르던 병사에게 채소 수프 솥을 던졌다는 전설이 전해집니다. 오늘날 제네바에서는 에스칼라드 축제 때 채소 수프를 나누고, 마지팬으로 빚은 작은 채소가 든 초콜릿 솥도 함께 깹니다."],
     ["옛 무기고 앞에서 먹는 겨울 점심", "2026년 12월 12일 토요일, 제네바 구시가지 옛 무기고 앞 장터의 메뉴에는 메르 루아욤의 수프와 빵, 치즈가 나란히 적혀 있습니다. 제네바의 채소 생산자들이 지역 신문과 함께 소개한 수프에는 잘게 썬 리크와 당근, 양배추, 감자가 들어갑니다. 국내에서도 제주 햇당근이 나오기 시작하는 때라 한 냄비의 단맛을 내기에 좋습니다."],

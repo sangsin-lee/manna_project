@@ -2546,6 +2546,52 @@
         "고구마를 가늘게 채 썰기",
         "냉동 새우 해동 시간 별도"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "recipeSlug": "burgundy-beef-bourguignon",
+      "title": "겨울 당근을 넣은 뵈프 부르기뇽",
+      "canonicalDish": "뵈프 부르기뇽",
+      "aliases": [
+        "뵈프 부르귀뇽",
+        "비프 부르기뇽",
+        "부르고뉴식 소고기 스튜",
+        "소고기 레드와인 스튜",
+        "bœuf bourguignon",
+        "boeuf bourguignon",
+        "beef bourguignon",
+        "beef Burgundy"
+      ],
+      "keyIngredients": [
+        "소고기 앞다리살",
+        "레드와인",
+        "당근",
+        "양파",
+        "양송이버섯",
+        "베이컨",
+        "바게트"
+      ],
+      "method": "소고기 덩어리 겉면을 진한 갈색으로 구운 뒤 레드와인으로 냄비 바닥의 눌어붙은 맛을 풀고 약한 불로 오래 익힌다. 조리 후반에 도톰한 당근을 넣고 따로 구운 양송이와 베이컨을 곁들인다.",
+      "selectionReason": "제주 햇당근이 나오는 12월, 두껍게 썬 당근을 소고기와 함께 뭉근히 익히면 레드와인의 산미에 은근한 단맛이 더해집니다. 따끈한 바게트로 소스까지 남김없이 즐기세요.",
+      "videoIdea": "레드와인을 부어 냄비 바닥의 갈색 자국을 푸는 순간부터 담습니다. 완성한 소고기를 포크로 가르고, 진한 자줏빛 소스를 주황빛 당근 위로 끼얹으세요.",
+      "duplicateReview": "야마가타 이모니는 토란과 곤약을 끓이다 얇은 소고기를 넣고, 오베르뉴 스튜는 렌틸콩과 소시지를 익힌다. 스테이크는 고기를 구워 내는 요리다. 뵈프 부르기뇽은 먼저 구운 소고기 덩어리를 레드와인에 오래 익혀 결이 부드럽게 풀리게 한다.",
+      "research": {
+        "checkedAt": "2026-12-15",
+        "seasonalNote": "프랑스 농업부는 저장용 당근이 10~3월에 유통된다고 안내한다. 제주 동부농업기술센터가 소개한 제주 당근 수확기는 12월 상순~이듬해 3월이다. 2026년 입소스 조사에서 프랑스를 해외에 가장 잘 알리는 요리를 묻는 항목에 뵈프 부르기뇽이 가장 많이 언급됐다.",
+        "sources": [
+          "https://www.burgundy-tourism.com/discover-burgundy/gastronomy-and-regional-products/local-products-of-burgundy/",
+          "https://www.france.fr/fr/article/recette-boeuf-bourguignon/",
+          "https://agriculture.gouv.fr/carotte-chaque-categorie-sa-saisonnalite",
+          "https://agri.jeju.go.kr/dongbu/communication/hardship.htm?act=view&seq=50041",
+          "https://www.ipsos.com/fr-fr/gastronomie-quels-sont-les-plats-preferes-des-francais-en-2026",
+          "https://www.gov.uk/food-hygiene-businesses/cooking",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+        ]
+      },
+      "preparationLabels": [
+        "냄비 하나로 조리",
+        "약불에 푹 익히는 시간 포함"
+      ]
     }
   ]
 }

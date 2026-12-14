@@ -1,6 +1,19 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const burgundyBeefSources: SourceLink[] = [
+  { label: "부르고뉴 관광청 — 부르고뉴의 대표 음식과 뵈프 부르기뇽", url: "https://www.burgundy-tourism.com/discover-burgundy/gastronomy-and-regional-products/local-products-of-burgundy/" },
+  { label: "부르고뉴프랑슈콩테 관광청 — 샤롤레 소고기로 끓이는 뵈프 부르기뇽", url: "https://www.bourgognefranchecomte.com/uploads/2021/01/dp-se-regaler-fr.pdf#page=19" },
+  { label: "부르고뉴 관광청 — 레드와인과 당근, 작은 양파와 버섯을 쓰는 조리법", url: "https://www.bourgogne-tourisme.com/uploads/2021/10/mag_dbb_2_gb.pdf#page=22" },
+  { label: "프랑스 축산업계 연합 INTERBEV — 부르고뉴의 목축과 농가 잔칫상", url: "https://www.la-viande.fr/sites/default/files/article/telechargements/fichiers/atlas_bourgogne_franche_comte_0.pdf#page=75" },
+  { label: "입소스 — 2026년 프랑스인이 꼽은 프랑스를 대표하는 요리", url: "https://www.ipsos.com/fr-fr/gastronomie-quels-sont-les-plats-preferes-des-francais-en-2026" },
+  { label: "프랑스 농업부 — 연중 유통되는 당근과 저장용 당근의 판매 시기", url: "https://agriculture.gouv.fr/carotte-chaque-categorie-sa-saisonnalite" },
+  { label: "제주 동부농업기술센터 — 제주 당근의 수확 시기", url: "https://agri.jeju.go.kr/dongbu/communication/hardship.htm?act=view&seq=50041" },
+  { label: "영국 식품기준청 — 음식 중심부의 가열 온도와 유지 시간", url: "https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food" },
+  { label: "미국 FoodSafety.gov — 조리한 음식의 소분과 냉장 보관", url: "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety" },
+  { label: "미국 FoodSafety.gov — 남은 음식을 데울 때의 중심 온도", url: "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" },
+];
+
 export const hanoiShrimpFritterSources: SourceLink[] = [
   { label: "하노이시 관광 안내 — 서호와 옛 꼬응으 길의 새우튀김 노점", url: "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905" },
   { label: "베트남통신사 — 1930년대 서호의 노점과 반똠", url: "https://vietnam.vnanet.vn/english/tin-tuc/shrimp-cake-a-special-dish-in-hanoi-199477.html" },

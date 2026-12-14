@@ -1,11 +1,98 @@
 import type { Recipe } from "./content";
-import { genevaEscaladeSoupSources, hanoiShrimpFritterSources } from "./daily-sources";
+import { burgundyBeefSources, genevaEscaladeSoupSources, hanoiShrimpFritterSources } from "./daily-sources";
 import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources, toyamaBuriDaikonSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "burgundy-beef-bourguignon",
+    "title": "겨울 당근을 넣은 뵈프 부르기뇽",
+    "country": "france",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "포크로 살짝 누르면 결을 따라 갈라지는 소고기와 도톰한 겨울 당근을 한 숟갈에 담아 보세요. 레드와인 소스에 배어든 당근의 단맛과 따로 구워 낸 양송이의 고소한 향이 어우러집니다.",
+    "culturalNote": "프랑스 부르고뉴의 뵈프 부르기뇽은 소고기를 지역의 레드와인에 오래 익히는 요리입니다. 집에서는 소고기 앞다리살과 마트에서 구하기 쉬운 양파를 쓰고, 냄비 하나에 버섯과 고기를 차례로 구워 소스에 풍미를 모았습니다.",
+    "localTable": {
+      "region": "프랑스 · 부르고뉴",
+      "ingredient": "부르고뉴의 샤롤레 소고기와 레드와인 · 한국에서 장볼 때는 제주 겨울 당근",
+      "season": "프랑스 저장용 당근 유통은 10~3월 · 제주 당근 수확은 12월 상순~이듬해 3월",
+      "note": "프랑스에서는 당근을 연중 구할 수 있고, 가을부터 이듬해 봄까지는 저장용 당근이 매대에 오릅니다. 한국에서는 제주 햇당근이 나오기 시작할 때입니다. 굵기가 고른 당근을 골라 도톰하게 썰면 오래 익혀도 한입 크기로 모양이 남습니다."
+    },
+    "cookingTime": 165,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "BOURGOGNE / BŒUF BOURGUIGNON",
+    "visualCaption": "당근의 살구빛과 와인의 자줏빛, 부르고뉴 포도밭의 굽이진 비탈을 떠올린 등고선",
+    "keywords": [
+      "뵈프 부르기뇽",
+      "비프 부르기뇽",
+      "부르고뉴",
+      "소고기 스튜",
+      "레드와인",
+      "겨울 당근",
+      "양송이"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "소고기와 겨울 채소",
+        "items": [
+          "소고기 찜용 앞다리살 1팩 → 400g, 베이컨 1팩 → 40g",
+          "당근 큰 것 1개 → 180g, 양파 1개 → 150g",
+          "양송이버섯 1팩 → 120g, 마늘 1통 → 2쪽"
+        ]
+      },
+      {
+        "title": "와인 소스와 곁들임",
+        "items": [
+          "드라이 레드와인 1병 → 250mL, 물 250mL와 조리는 동안 보충할 물 약 100mL",
+          "밀가루 1봉 → 1큰술(약 9g), 월계수 잎 1봉 → 1장",
+          "식용유 1병 → 1큰술(15mL), 소금 1통 → ½작은술(약 2.5g), 후추 1통 → 두 꼬집",
+          "바게트 1개 → 4조각(약 140g)"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "채소는 큼직하게, 고기는 한입보다 크게",
+        "description": "당근은 씻어 2cm 두께로 썰고 양파는 큼직하게 깍둑썰기 하세요. 양송이는 반으로 가르고 마늘은 으깹니다. 별도 도마에서 베이컨은 1cm 폭으로, 소고기는 3~4cm 크기로 썹니다. 소고기 표면의 물기를 닦고 소금 절반과 후추를 뿌리세요."
+      },
+      {
+        "title": "베이컨과 버섯을 굽고 소고기에 색 내기",
+        "description": "두꺼운 냄비에 베이컨을 넣고 중불에서 바삭하게 익혀 건집니다. 남은 기름에 양송이의 자른 면을 아래로 놓고 3분 정도 노릇하게 구우세요. 베이컨과 양송이는 얕은 용기에 담아 바로 냉장합니다. 냄비에 식용유를 두르고 소고기를 두 번에 나눠 중강불에서 한 번에 4분씩 갈색이 나게 구워 다른 그릇에 옮깁니다."
+      },
+      {
+        "title": "냄비 바닥의 갈색 자국을 소스에 풀기",
+        "description": "같은 냄비에 양파와 마늘을 넣어 중불에서 3분 볶습니다. 소고기와 그릇에 밴 육즙을 돌려 넣고 밀가루를 고루 뿌려 1분 저으세요. 잠시 불을 끄고 계량한 와인을 부어 나무주걱으로 바닥을 긁어 줍니다. 물 250mL와 월계수 잎을 넣고 다시 불을 켜 끓입니다."
+      },
+      {
+        "title": "고기가 부드러워질 무렵 당근 넣기",
+        "description": "끓어오르면 약불로 줄여 뚜껑을 덮고 작은 기포가 올라오게 80분 익힙니다. 가끔 바닥을 저어 주고 국물이 너무 줄면 물을 조금씩 보충하세요. 당근을 넣어 30~40분 더 익힙니다. 가장 큰 고기 중심이 70°C 이상에서 2분 이상 유지되는지 확인하고, 포크로 결이 쉽게 풀릴 때까지 익히세요."
+      },
+      {
+        "title": "양송이와 베이컨을 돌려 넣고 농도 맞추기",
+        "description": "월계수 잎을 건지고 냉장한 양송이와 베이컨을 넣습니다. 뚜껑을 열고 약 5분 끓여 다시 넣은 재료까지 74°C 이상으로 데우세요. 소스가 숟가락 뒷면을 얇게 덮으면 불을 끄고 남은 소금으로 간을 맞춥니다. 깊은 접시에 나누고 바게트를 두 조각씩 곁들입니다."
+      }
+    ],
+    "substitutions": [
+      "앞다리살 대신 소고기 사태를 같은 양 써도 좋습니다. 고기가 아직 질기면 물을 조금 보충하고 당근을 넣기 전에 15분씩 더 익히세요.",
+      "부르고뉴산 피노 누아 대신 단맛이 적은 다른 레드와인을 써도 좋습니다. 바게트는 담백한 식빵을 구워 대신할 수 있습니다."
+    ],
+    "tips": [
+      "소고기를 굽는 동안 냄비 바닥에 갈색으로 눌어붙은 부분이 소스 맛을 냅니다. 검게 타기 시작하면 불을 낮추세요.",
+      "남은 스튜는 얕은 용기에 나눠 조리 후 2시간 안에 냉장합니다. 다시 먹을 때는 부드럽게 저어 가며 고기와 소스가 모두 74°C 이상이 되도록 데우세요."
+    ],
+    "publishedAt": "2026-12-15",
+    "relatedStorySlugs": [],
+    "sources": burgundyBeefSources,
+    "palette": {
+      "from": "#f8e6ce",
+      "mid": "#dd9767",
+      "to": "#974055",
+      "ink": "#492136"
+    }
+  },
   {
     "slug": "hanoi-west-lake-shrimp-fritters",
     "title": "하노이 서호식 새우 고구마튀김 반똠",

@@ -12,6 +12,47 @@ export default function RecipeArtwork({ design, label, compact = false }: { desi
         <circle cx="300" cy="186" r="117" fill={to} fillOpacity=".18" />
 
 
+        {art === "bourguignon" && <g strokeLinecap="round" strokeLinejoin="round">
+          <path d="M163 159q-36-6-32 13t41 16m221-29q37-6 33 13t-43 16" stroke={ink} strokeWidth="10"/>
+          <path d="M155 164l6 59c5 35 62 54 117 54s112-19 117-54l6-59Z" fill={to} stroke={ink} strokeWidth="4"/>
+          <path d="M171 222q7 23 50 32m14 3 18 2" stroke="#cc7067" strokeWidth="6"/>
+          <ellipse cx="278" cy="163" rx="123" ry="75" fill="#efcc9d" stroke={ink} strokeWidth="5"/>
+          <ellipse cx="278" cy="166" rx="114" ry="65" fill="#74322f" stroke="#aa6243" strokeWidth="3"/>
+          <path d="M180 165q10-23 35-31m102 84q31-5 47-24m-135 14 18 5" stroke="#cb7350" strokeWidth="3"/>
+          {[[225,150,-13],[277,124,8],[335,154,17],[285,177,-18],[240,192,12]].map(([x,y,tilt]) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`}>
+              <path d="M-21-9l21-8 21 7 2 19-17 11-24-5Z" fill="#8e452e" stroke="#512225" strokeWidth="2.5"/>
+              <path d="m-21-9 21-8 21 7-17 10Z" fill="#c57950"/>
+              <path d="m4 0 17-10 2 19-17 11Z" fill="#64312b"/>
+              <path d="m-10-8 11-4m-14 14 9 3m-7 2 8 3" stroke="#e29a6a" strokeWidth="2.5"/>
+            </g>
+          ))}
+          {[[197,180,-28],[261,149,23],[299,210,4],[362,171,35]].map(([x,y,tilt]) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`}>
+              <path d="M-13-3v7c0 11 26 11 26 0v-7" fill="#c4542d" stroke="#923829" strokeWidth="2"/>
+              <ellipse cy="-3" rx="13" ry="8" fill="#ed873b"/>
+              <ellipse cy="-3" rx="6" ry="3.5" fill="#f5ab56"/>
+            </g>
+          ))}
+          {[[231,119,32],[311,143,-22],[341,191,28]].map(([x,y,tilt]) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`} stroke="#95563e" strokeWidth="2">
+              <path d="M-7-2h14l2 12q-10 6-18 0Z" fill="#f8e6ce"/>
+              <path d="M-17 0c0-21 34-21 34 0q-15 8-34 0Z" fill="#e3b57d"/>
+              <path d="M-10-5q3-5 10-5" stroke="#f8e6ce" strokeWidth="3"/>
+            </g>
+          ))}
+          <path d="M201 150q-9 10 2 17m113-51q8 16 23 13m-56 80q-16 3-26-5" stroke="#f2cc93" strokeWidth="5"/>
+          <path d="m212 197 12 7m52-56 12-8m26 49 11 5m-65-37-9 8" stroke="#d78268" strokeWidth="7"/>
+          <path d="m212 195 12 7m52-56 12-8m26 49 11 5m-65-37-9 8" stroke="#f3c096" strokeWidth="2"/>
+          <path d="M272 160q-11-22-37-19 7 22 37 19 14-22 32-17-7 18-32 17Z" fill="#a3ae63" stroke="#637440" strokeWidth="2"/>
+          {[[374,238,-38],[405,264,-20]].map(([x,y,tilt]) => (
+            <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`}>
+              <ellipse cy="5" rx="42" ry="23" fill="#ab582f" stroke="#804228" strokeWidth="2"/>
+              <ellipse cy="-3" rx="42" ry="22" fill="#f6d49b" stroke="#c17a3b" strokeWidth="4"/>
+              <path d="m-28-5 4-2m6 12 3-2M-7-13l5 2M1 5l7 1m5-14 4-1m9 10 4-3" stroke="#dda76e" strokeWidth="4"/>
+            </g>
+          ))}
+        </g>}
         {art === "west-lake-fritters" && <g strokeLinecap="round" strokeLinejoin="round">
           {[[219,151,-48],[260,125,-11],[359,173,45]].map(([x,y,tilt]) => (
             <g key={x} transform={`translate(${x} ${y}) rotate(${tilt})`}>

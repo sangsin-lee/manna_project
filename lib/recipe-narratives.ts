@@ -1,5 +1,5 @@
 import type { Recipe, SourceLink } from "./content";
-import { hanoiShrimpFritterSources } from "./daily-sources";
+import { burgundyBeefSources, hanoiShrimpFritterSources } from "./daily-sources";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
 import { genevaEscaladeSoupSources, toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
@@ -55,6 +55,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "burgundy-beef-bourguignon": narrative(
+    ["목초지와 포도밭이 만나는 냄비", "프랑스 부르고뉴에는 샤롤레 소를 키우는 목초지와 와인을 빚는 포도밭이 있습니다. 두 곳의 먹거리를 한 냄비에 담은 요리가 뵈프 부르기뇽입니다. 큼직하게 썬 소고기의 겉을 갈색으로 구운 뒤 레드와인을 부어 고기 결이 풀릴 때까지 천천히 익힙니다."],
+    ["농가의 잔칫상에서 가족의 식탁으로", "예전 부르고뉴 농가에서는 잔칫날 이 스튜를 끓였다고 합니다. 오늘날에는 가족이 함께 먹는 일상 식탁에도 오릅니다. 2026년 입소스 조사에서 프랑스 사람들이 해외에서 프랑스를 가장 잘 대표하는 요리로 꼽은 음식도 뵈프 부르기뇽이었습니다."],
+    ["바게트로 훑어 먹는 마지막 한 숟갈", "집에서는 소고기 앞다리살을 푹 익히고 겨울 당근은 나중에 넣어 모양을 살립니다. 와인의 산미에 당근과 양파의 단맛이 어우러지고, 따로 구운 양송이와 베이컨이 씹힙니다. 포크로 고기를 갈라 소스를 얹고 접시 바닥에 남은 소스는 바게트로 훑어 드세요."],
+    burgundyBeefSources,
+  ),
   "hanoi-west-lake-shrimp-fritters": narrative(
     ["서호에서 건져 올린 한 입", "1930년대 하노이에서는 노점상들이 서호에서 잡은 새우로 튀김을 만들어 팔았습니다. 노점이 서던 옛 꼬응으 길은 지금의 타인니엔 거리입니다. 새우를 통째로 고구마 반죽 위에 얹어 튀긴 이 간식의 이름에는 호수 이름인 '호떠이'가 남아 있습니다."],
     ["호숫가에서 뜨거울 때 먹는 간식", "하노이에서는 서호 둘레를 걷다 갓 튀긴 반똠을 시켜 향채, 새콤달콤한 생선 소스와 함께 먹습니다. 베트남 관광청이 소개하는 풍경은 선선해지는 초가을 저녁입니다. 한국의 12월 식탁에서는 가을에 수확해 저장해 둔 고구마를 얇게 채 썰어 그 바삭한 가장자리를 만듭니다."],

@@ -18,13 +18,14 @@
 }
 .scene > * { position: absolute; pointer-events: none; }
 .street {
-  inset: -3%;
-  transform: translate(calc(-2% * var(--look-x)), calc(-2% * var(--look-y))) scale(calc(1 + .72 * var(--depth)));
-  transform-origin: 50% 59%;
+  /* Lay out at the closest view. The camera moves from 102.6% to 114%
+     of the frame, leaving a margin for the pointer at both ends. */
+  inset: -7%;
+  transform: translate(calc(-1.6% * var(--look-x)), calc(-1.6% * var(--look-y))) scale(calc(.9 + .1 * var(--depth)));
 }
 .street img {
   object-fit: cover;
-  object-position: var(--point) 56%;
+  object-position: 50% 56%;
   animation: arrive .9s cubic-bezier(.16,.83,.28,1) both;
 }
 .shade {
@@ -118,7 +119,7 @@
   to { transform: none; opacity: 1; }
 }
 @keyframes arrive {
-  from { transform: scale(1.17); opacity: .15; }
+  from { transform: scale(1.06); opacity: .15; }
   to { transform: none; opacity: 1; }
 }
 @keyframes breathe { to { transform: translateY(-3%); } }

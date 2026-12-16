@@ -10,13 +10,17 @@ type SceneProps = {
   variant: "journey" | "season" | "archive" | "strip";
 };
 
-// Keep the far end of a street in frame when a wide painting fills a portrait screen.
-const vanishingPoints: Record<string, number> = {
-  japan: 59, italy: 54, korea: 54, france: 54, china: 57, "hong-kong": 53,
-  macau: 55, vietnam: 55, thailand: 53, indonesia: 52, india: 55, usa: 48,
-  switzerland: 46, sweden: 53, georgia: 61, greece: 45, turkiye: 53,
-  morocco: 48, egypt: 56, spain: 55, mexico: 53, peru: 56, brazil: 47,
-  lebanon: 57, australia: 46,
+// The archive switches to a tall half-width cover at its lg grid breakpoint.
+const portraitMedia: Partial<Record<SceneProps["variant"], string>> = {
+  journey: "(max-aspect-ratio: 3/4)",
+  archive: "(min-width: 64rem)",
+};
+
+// Reserve enough horizontal pixels to cover the full height of each card.
+const streetSizes = {
+  season: "(max-width: 600px) 100vw, 820px",
+  strip: "(max-width: 640px) 100vw, min(65vw, 840px)",
+  archive: "(max-width: 640px) 600px, 1024px",
 };
 
 // A hanging cable sits in front of the distant street and passes overhead on scroll.
@@ -43,6 +47,9 @@ export default function CountryScene({ slug, english, variant }: SceneProps) {
   const parts = [name.slice(0, split), name.slice(split).trim()];
   const longer = Math.max(...parts.map((part) => part.length));
   const loading = variant === "season" ? "lazy" : "eager";
+  const journey = variant === "journey";
+  const street = `/atlas/streets/hd/${slug}.webp`;
+  const dish = `${variant === "season" ? "season-" : ""}${slug}.webp`;
 
   function look(x: number, y: number) {
     const style = surface.current?.style;
@@ -54,7 +61,6 @@ export default function CountryScene({ slug, english, variant }: SceneProps) {
     <div ref={surface} className={styles.scene} data-scene={variant} aria-hidden="true"
       style={{
         "--letter-height": Math.min(20, 63 / longer) + "cqw",
-        "--point": (vanishingPoints[slug] ?? 50) + "%",
       } as CSSProperties}
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
@@ -62,9 +68,16 @@ export default function CountryScene({ slug, english, variant }: SceneProps) {
         look((event.clientX - bounds.left) / bounds.width - 0.5, (event.clientY - bounds.top) / bounds.height - 0.5);
       }}
       onPointerLeave={() => look(0, 0)}>
-      <div className={styles.street}>
-        <Image unoptimized fill src={`/atlas/streets/${slug}.webp`} alt="" loading={loading} />
-      </div>
+      <picture className={styles.street}>
+        {portraitMedia[variant] && (
+          <source media={portraitMedia[variant]} srcSet={`/atlas/streets/portrait/${slug}.webp`} />
+        )}
+        {!journey && (
+          <source sizes={streetSizes[variant]}
+            srcSet={`/atlas/streets/compact/${slug}.webp 1080w, ${street} 1672w`} />
+        )}
+        <Image unoptimized fill src={street} alt="" loading={loading} fetchPriority={journey ? "high" : "auto"} />
+      </picture>
       <div className={styles.shade} />
       {variant === "journey" && <><Festoon /><Festoon /></>}
       <div className={styles.title}>
@@ -77,8 +90,14 @@ export default function CountryScene({ slug, english, variant }: SceneProps) {
       </div>
       <div className={styles.dish}>
         <div className={styles.lift}>
-          <Image unoptimized width={416} height={416} loading={loading}
-            src={`/atlas/dishes/${variant === "season" ? "season-" : ""}${slug}.webp`} alt="" />
+          <picture>
+            {!journey && (
+              <source sizes={variant === "strip" ? "180px" : "260px"}
+                srcSet={`/atlas/dishes/compact/${dish} 416w, /atlas/dishes/hd/${dish} 800w`} />
+            )}
+            <Image unoptimized width={800} height={800} loading={loading}
+              src={`/atlas/dishes/hd/${dish}`} alt="" />
+          </picture>
         </div>
       </div>
     </div>

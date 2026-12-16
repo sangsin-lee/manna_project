@@ -1,10 +1,52 @@
 # 나라별 식탁의 음식 이미지
 
-`public/atlas/dishes/`에 저장한 29개 이미지는 내장 이미지 생성 도구로 만든 연출 이미지다. 나라별 식탁은 `lib/atlas.ts`의 `slug`에 맞춰 `<slug>.webp`를 사용한다. 계절 식탁은 `lib/vision-content.ts`의 나라별 메뉴를 보여 주므로 `season-<id>.webp`를 사용한다.
+## 고해상도 음식 이미지
+
+`public/atlas/dishes/hd/`와 `public/atlas/dishes/compact/`에는 나라별 음식 26개와 계절 식탁 3개의 WebP가 같은 이름으로 들어 있다. `lib/atlas.ts`의 `slug`에는 `<slug>.webp`, `lib/vision-content.ts`의 계절 식탁에는 `season-<id>.webp`를 쓴다. 사진처럼 연출한 이미지는 내장 이미지 생성 도구로 새로 제작했다. 배경 투명 옵션을 켜고 1024×1536 세로형 PNG 한 장에 접시 두 개를 배치해 각 접시의 세부 표현에 더 많은 픽셀을 썼다. 마지막 로코모코는 1536×1024 한 장에 한 접시로 제작했다.
+
+알파 채널에서 연결된 접시의 윤곽을 찾아 가장자리 여백을 6픽셀(로코모코는 10픽셀) 포함해 분리했다. Sharp로 원본 비율을 유지한 채 같은 원본에서 두 크기의 투명 WebP를 출력했다. `hd`는 800×800에 품질 92, `compact`는 416×416에 품질 88이다. 두 버전 모두 알파 품질은 100이며 색상 세부 묘사를 위해 `smartSubsample`을 켰다. 그림자는 CSS로 처리한다.
+
+### 두 접시용 지시문
+
+공통 문장 다음 두 줄에 `UPPER: `와 `LOWER: `로 각 접시 설명을 붙였다. 음식별 영문 설명은 아래 초기 버전 묶음에서 같은 파일명에 해당하는 문장을 사용했다. 똠얌꿍은 네 번째 묶음의 문장을 사용했다.
+
+```text
+Use case: product-mockup. One portrait 2:3 high resolution food sprite PNG on a true transparent alpha background, two entirely separate dishes vertically stacked, one above the other with plenty of fully transparent space in between. One centered at 25% height, one centered at 75% height. Each plate fills 81% of frame width, shot from 36 degrees above horizontal so both fit easily and fully inside the frame without overlap. Clear transparent padding all around, whole plate edges visible. No surface, no cast shadow, no typography, no utensils, no extra elements. Premium editorial culinary photography, photorealistic, deep focus, crisp natural high resolution texture and rich color throughout, appetizing warm light from upper left with soft directional fill and subtle amber rim light.
+UPPER: {upper}
+LOWER: {lower}
+```
+
+| 위쪽 파일명 | 아래쪽 파일명 |
+| --- | --- |
+| `sweden` | `japan` |
+| `korea` | `italy` |
+| `france` | `china` |
+| `hong-kong` | `macau` |
+| `vietnam` | `thailand` |
+| `season-korea` | `season-japan` |
+| `season-thailand` | `indonesia` |
+| `germany` | `switzerland` |
+| `spain` | `mexico` |
+| `turkiye` | `morocco` |
+| `peru` | `georgia` |
+| `india` | `greece` |
+| `egypt` | `brazil` |
+| `lebanon` | `australia` |
+
+### 로코모코용 지시문
+
+```text
+Use case: product-mockup. One high resolution food sprite PNG on a true transparent alpha background, one whole plate centered. The plate fills 85% of frame width, shot from 36 degrees above horizontal. Clear transparent padding all around, whole plate edges visible. No surface, no cast shadow, no typography, no utensils, no extra elements. Premium editorial culinary photography, photorealistic, deep focus, crisp natural high resolution texture and rich color throughout, appetizing warm light from upper left with soft directional fill and subtle amber rim light.
+Hawaiian loco moco served over white rice with one hamburger steak, rich brown gravy, topped with bright sunny-side up fried egg on ivory plate.
+```
+
+## 초기 버전 음식 이미지
+
+초기 이미지 29개는 `public/atlas/dishes/`에 보관한다.
 
 아래 각 묶음에서 한 장씩 투명 PNG를 생성했다. 접시마다 알파 채널에서 윤곽을 확인한 뒤 바깥쪽 3픽셀을 포함해 분리했다. Sharp로 비율을 유지하며 투명한 416×416 정사각형에 맞추고 WebP로 출력했다. 품질은 88, 알파 품질은 98이다. 그림자는 화면에서 별도로 적용할 수 있다.
 
-## 생성 지시문
+### 초기 버전 생성 지시문
 
 파일명은 각 묶음의 왼쪽 위부터 행 순서로 적었다. 첫 묶음의 똠얌꿍과 로코모코는 접시 사이 간격이 좁아 각각 네 번째와 세 번째 묶음의 결과를 채택했다.
 

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ContentVisual from "@/components/ContentVisual";
+import CountryScene from "@/components/CountryScene";
+import { tableEntries } from "@/lib/atlas";
 import JsonLd from "@/components/JsonLd";
 import RecipeCard from "@/components/RecipeCard";
 import StoryCard from "@/components/StoryCard";
@@ -96,6 +97,7 @@ export default async function CountryDetailPage({
     notFound();
   }
 
+  const table = tableEntries.find((item) => item.slug === country.slug);
   const relatedStories = getStoriesBySlugs(country.storySlugs);
   const relatedRecipes = getRecipesBySlugs(country.recipeSlugs);
   const currentIndex = countries.findIndex((item) => item.slug === country.slug);
@@ -220,13 +222,16 @@ export default async function CountryDetailPage({
           </nav>
 
           <div className="mt-9 grid overflow-hidden rounded-[2.25rem] border border-[#ddd2c5] bg-white shadow-[0_24px_75px_rgba(70,50,25,0.08)] lg:grid-cols-[0.92fr_1.08fr]">
-            <ContentVisual
-              eyebrow={country.eyebrow}
-              label={country.nameEn}
-              caption={country.representativeFoods.join(" · ")}
-              palette={country.palette}
-              size="hero"
-            />
+            <Link href={`/countries?country=${country.slug}`}
+              className="relative block min-h-80 overflow-hidden bg-stone-950 lg:min-h-[520px]">
+              <div className="absolute inset-0">
+                <CountryScene key={country.slug} slug={country.slug} english={country.nameEn} variant="archive" />
+              </div>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-7 pt-12 pb-7 text-center text-white">
+                <span className="block text-lg font-bold">{table?.dish}</span>
+                <span className="mt-1 block text-sm">{country.nameKo}의 식탁 둘러보기 →</span>
+              </span>
+            </Link>
 
             <div className="flex flex-col justify-center p-8 sm:p-11 lg:p-12">
               <div className="flex flex-wrap items-center gap-3">

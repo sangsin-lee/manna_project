@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import CountryScene from "@/components/CountryScene";
 import { businesses, founder, roadmap, seasons, type Business, type BusinessId } from "@/lib/vision-content";
 import Icon from "./VisionIcon";
 import "./vision.css";
@@ -41,6 +42,95 @@ function BusinessDialog({ business, onClose }: { business: Business | null; onCl
   </dialog>;
 }
 
+function SeasonSection() {
+  const [seasonIndex, setSeasonIndex] = useState(0);
+  const season = seasons[seasonIndex];
+
+  function moveTab(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = seasons.length;
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight": next = (index + 1) % count; break;
+      case "ArrowLeft": next = (index + count - 1) % count; break;
+      case "Home": next = 0; break;
+      case "End": next = count - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setSeasonIndex(next);
+    document.getElementById(`season-tab-${seasons[next].id}`)?.focus();
+  }
+
+  return (
+    <section className="v-season-section" id="season" aria-labelledby="season-heading">
+      <div className="v-section v-season-layout">
+        <div className="v-season-heading">
+          <div>
+            <p className="v-eyebrow">02 — A TASTE OF THE EXPERIENCE</p>
+            <h2 id="season-heading">계절이 바뀌면,<br />식탁 위의 나라도 바뀝니다.</h2>
+          </div>
+          <div className="v-season-tabs" role="tablist" aria-label="시즌 테마 선택">
+            {seasons.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                id={`season-tab-${item.id}`}
+                aria-selected={seasonIndex === index}
+                aria-controls="season-panel"
+                tabIndex={seasonIndex === index ? 0 : -1}
+                onClick={() => setSeasonIndex(index)}
+                onKeyDown={(event) => moveTab(event, index)}
+              >
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                {item.country}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div
+          className="v-season-display"
+          id="season-panel"
+          role="tabpanel"
+          aria-labelledby={`season-tab-${season.id}`}
+          style={{ "--season-color": season.color } as CSSProperties}
+        >
+          <Link className="v-season-scene" href={`/countries?country=${season.id}`} aria-label={`${season.country}의 식탁 둘러보기`}>
+            <CountryScene key={season.id} slug={season.id} english={season.englishCountry} variant="season" />
+            <span className="v-season-jump">
+              {season.country}의 식탁 둘러보기 <Icon name="arrow" size={18} />
+            </span>
+          </Link>
+          <div className="v-season-menu" key={season.id}>
+            <div>
+              <p className="v-eyebrow">SEASONAL MENU / 0{seasonIndex + 1}</p>
+              <h3>{season.theme}</h3>
+              <p className="v-season-subtitle" lang="en">{season.subtitle}</p>
+            </div>
+            <dl>
+              <div><dt><Icon name="table" size={16} />한 끼</dt><dd>{season.menu}</dd></div>
+              <div><dt><Icon name="atelier" size={16} />한 잔</dt><dd>{season.drink}</dd></div>
+              <div><dt><Icon name="market" size={16} />소품</dt><dd>{season.object}</dd></div>
+              <div><dt><Icon name="leaf" size={16} />향</dt><dd>{season.scent}</dd></div>
+            </dl>
+            <ul className="v-season-flavors" aria-label="맛의 분포 예시">
+              {season.flavors.map(({ label, value }) => (
+                <li key={label}>
+                  {label}<span className="sr-only"> 5점 만점에 {value}점</span>
+                  <span aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map((level) => <i key={level} className={level <= value ? "is-filled" : ""} />)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="v-season-note">메뉴와 맛의 분포는 창작 예시입니다. 향은 식사와 별도로 시향 카드로 즐겨요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function VisionExperience({ youtubeUrl, contactEmail }: { youtubeUrl: string; contactEmail: string }) {
   const [selected, setSelected] = useState<BusinessId>("table");
   const [dialogId, setDialogId] = useState<BusinessId | null>(null);
@@ -48,12 +138,10 @@ export default function VisionExperience({ youtubeUrl, contactEmail }: { youtube
   const [autoRotate, setAutoRotate] = useState(false);
   const [resetKey, setResetKey] = useState(0);
   const [zoom, setZoom] = useState(1);
-  const [seasonIndex, setSeasonIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const selectedBusiness = businesses.find((business) => business.id === selected)!;
-  const season = seasons[seasonIndex];
   useEffect(() => () => { if (copyTimeout.current) clearTimeout(copyTimeout.current); }, []);
 
   function explore() {
@@ -74,7 +162,7 @@ export default function VisionExperience({ youtubeUrl, contactEmail }: { youtube
     <header className="v-header">
       <a href="#home" aria-label="만나 프로젝트 홈"><Logo /></a>
       <nav className={menuOpen ? "v-nav v-nav-open" : "v-nav"} aria-label="만나 프로젝트 메뉴">
-        {[ ["#vision-map", "만나의 세계"], ["#business", "다섯 가지 꿈"], ["#journey", "꿈을 향한 여정"], ["#founder", "만드는 사람"] ].map(([href, title], i) => <a key={href} href={href} className={i === 0 ? "v-nav-active" : ""} onClick={() => setMenuOpen(false)}>{title}</a>)}
+        {[ ["#vision-map", "만나의 세계"], ["#business", "다섯 가지 꿈"], ["#season", "나라별 식탁"], ["#journey", "꿈을 향한 여정"], ["#founder", "만드는 사람"] ].map(([href, title], i) => <a key={href} href={href} className={i === 0 ? "v-nav-active" : ""} onClick={() => setMenuOpen(false)}>{title}</a>)}
       </nav>
       <a href="#together" className="v-header-cta">함께 꿈꾸기 <Icon name="diagonal" size={16} /></a>
       <button type="button" className="v-mobile-menu v-icon-button" aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? "close" : "menu"} /></button>
@@ -118,17 +206,7 @@ export default function VisionExperience({ youtubeUrl, contactEmail }: { youtube
         </div>
       </section>
 
-      <section className="v-season-section" id="season" aria-labelledby="season-heading">
-        <div className="v-section v-season-layout">
-          <div className="v-season-copy"><p className="v-eyebrow">02 — A TASTE OF THE EXPERIENCE</p><h2 id="season-heading">계절이 바뀌면,<br />식탁 위의 나라도 바뀝니다.</h2><p>늘 반가운 시그니처에, 낯선 설렘 한 스푼.<br />음식과 한 잔, 향과 작은 소품이<br />같은 문화의 이야기를 들려줍니다.</p><div className="v-season-tabs" aria-label="시즌 테마 선택">{seasons.map((item, index) => <button key={item.id} type="button" aria-pressed={seasonIndex === index} onClick={() => setSeasonIndex(index)}><span>{String(index + 1).padStart(2, "0")}</span>{item.country}</button>)}</div><p className="v-concept-note">시즌 경험을 미리 보는 창작 메뉴 예시입니다.</p><div className="v-season-links"><span><Icon name="table" size={17} />식당</span><span>+</span><span><Icon name="atelier" size={17} />카페 & 바</span><span>+</span><span><Icon name="market" size={17} />상점</span></div></div>
-          <div className={`v-season-display v-season-${season.id}`}>
-            <div className="v-season-watermark" aria-hidden="true">{season.englishCountry}</div>
-            <div className="v-story-card" key={season.id}><div className="v-story-top"><Logo /><span>SEASONAL<br />COLLECTION 0{seasonIndex + 1}</span></div><div className="v-story-title"><span>{season.country}에서 영감을 받은 한 끼</span><h3>{season.theme}</h3><p>{season.subtitle}</p></div><div className="v-menu-art" aria-hidden="true"><div className="v-plate"><div className="v-food-rice" /><div className="v-food-main" /><div className="v-food-leaf v-food-leaf-one" /><div className="v-food-leaf v-food-leaf-two" /><div className="v-food-citrus" /><span /><i /></div><div className="v-cutlery" /></div><div className="v-menu-name"><strong>{season.menu}</strong><span>함께하는 한 잔 · {season.drink}</span></div><div className="v-flavors">{season.flavors.map((flavor) => <div key={flavor.label}><span>{flavor.label}</span><div>{[1, 2, 3, 4, 5].map((level) => <i key={level} className={level <= flavor.value ? "is-filled" : ""} />)}</div></div>)}</div><div className="v-story-bottom"><Icon name="leaf" size={18} /><p>{season.scent}<span>음식과 별도로 선택하는 시향 카드</span></p><span className="v-card-stamp">m.</span></div></div>
-            <div className="v-scent-card"><Icon name="leaf" size={25} /><span>A SCENT<br />TO REMEMBER</span><p>{season.scent}</p><small>MANNA SENSES</small></div>
-            <p className="v-display-note">맛의 분포는 경험을 설명하기 위한 예시입니다.</p>
-          </div>
-        </div>
-      </section>
+      <SeasonSection />
 
       <section className="v-section v-journey-section" id="journey" aria-labelledby="journey-heading"><div className="v-section-heading"><div><p className="v-eyebrow">03 — SMALL STEPS, BIG DREAMS</p><h2 id="journey-heading">큰 꿈은,<br />작은 한 걸음에서 시작되니까.</h2></div><p>모든 것을 한 번에 만들 수는 없지만,<br />오늘의 이야기가 내일의 공간이 되도록.<br />작게 시도하고, 배우고, 이어갑니다.</p></div><div className="v-roadmap">{roadmap.map((phase, index) => <article key={phase.label} className={phase.status === "now" ? "v-phase v-phase-now" : "v-phase"}><div className="v-phase-track"><span>{String(index + 1).padStart(2, "0")}</span>{phase.status === "now" && <small>WE ARE HERE</small>}</div><p className="v-phase-label">{phase.label.split(" · ")[1]}</p><h3>{phase.title}</h3><p>{phase.description}</p><span className="v-phase-milestone">{phase.milestone}</span></article>)}</div><div className="v-journey-note"><span className="v-live-dot" />일정이 정해진 확장 계획이 아닌, 한 단계씩 검증하며 나아갈 방향입니다.</div></section>
 

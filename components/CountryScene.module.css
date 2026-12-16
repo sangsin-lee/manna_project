@@ -1,0 +1,125 @@
+@font-face {
+  font-family: "Manna Anton";
+  font-display: swap;
+  src: url("/atlas/anton-latin.woff2") format("woff2");
+}
+
+.scene {
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #94391c, #2b1416 64%, #0f1018);
+  --depth: var(--approach, 0);
+  --look-x: 0;
+  --look-y: 0;
+}
+.scene > * { position: absolute; pointer-events: none; }
+.street {
+  inset: -3%;
+  transform: translate(calc(-2% * var(--look-x)), calc(-2% * var(--look-y))) scale(calc(1 + .72 * var(--depth)));
+  transform-origin: 50% 59%;
+}
+.street img {
+  object-fit: cover;
+  object-position: var(--point) 56%;
+  animation: arrive .9s cubic-bezier(.16,.83,.28,1) both;
+}
+.shade {
+  inset: 0;
+  background: linear-gradient(#0e0b13b8, #1208122e 27%, #220c0757 50%, #150d1044 62%, #0a090fd6),
+    radial-gradient(ellipse at center, #270f0b38 45%, #14090c7a);
+  opacity: calc(1 - var(--depth) * .83);
+}
+.wire {
+  width: 124%;
+  left: -12%;
+  bottom: 76%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transform: perspective(900px) translate3d(calc(5cqw * var(--look-x)), calc(3cqh * var(--look-y) - 30cqh * var(--depth)), calc(600px * var(--depth)));
+}
+.wire circle {
+  filter: drop-shadow(0 0 4px #ff8d22) drop-shadow(0 0 11px #ff7407);
+  animation: warm 3.4s ease-in-out alternate 2;
+}
+.wire g:nth-child(odd) circle { animation-delay: -1.7s; }
+/* As the nearer strand passes overhead the next one comes into view. */
+.wire + .wire {
+  opacity: clamp(0, var(--depth) * 2 - .42, .92);
+  transform: perspective(900px) translate3d(0, calc(22cqh - 18cqh * var(--depth)), calc(-930px + 860px * var(--depth)));
+}
+
+.title {
+  inset: 0 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translate(calc(1.4% * var(--look-x)), calc(1.4% * var(--look-y)));
+}
+.half {
+  --side: -1;
+  width: 32.4%;
+  height: min(var(--letter-height), 43cqh);
+  overflow: visible;
+  fill: #ffeabe;
+  font: 110px/1 "Manna Anton", Impact, sans-serif;
+  filter: drop-shadow(0 5px 18px #2704049e);
+  transform: perspective(800px) translate3d(calc(var(--side) * var(--depth) * 55cqw), 0, calc(var(--depth) * 470px));
+  opacity: clamp(0, 1.12 - var(--depth) * 2, 1);
+}
+.half:last-child { --side: 1; }
+.half text {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: settle .68s cubic-bezier(.18,.82,.23,1) both;
+}
+.dish {
+  width: min(30cqw, 59cqh);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) perspective(780px) translateZ(calc(560px * var(--depth))) rotateY(calc(9deg * var(--look-x))) rotateX(calc(-8deg * var(--look-y)));
+  opacity: clamp(0, 1.1 - 2.45 * var(--depth), 1);
+}
+.lift {
+  filter: drop-shadow(0 1.6cqw 1.8cqw #160300b5);
+  animation: serve .8s cubic-bezier(.16,.84,.23,1.1) both;
+}
+.dish img { width: 100%; height: auto; animation: breathe 2.9s ease-in-out .8s 2 alternate; }
+.scene[data-scene="journey"] .title, .scene[data-scene="journey"] .dish { margin-top: -3cqh; }
+.scene[data-scene="journey"] .street img { animation-delay: var(--arrival, 0s); }
+.scene[data-scene="journey"] .lift, .scene[data-scene="journey"] text { animation-delay: var(--arrival, 0s); }
+@container (aspect-ratio < 1/1) {
+  .title { inset: 0 7% 32%; justify-content: center; }
+  .half { width: calc(99% * var(--share)); height: min(calc(var(--letter-height) * 1.42), 19cqh); }
+  .dish { top: 60%; width: min(63cqw, 39cqh); }
+  .wire { bottom: 80%; width: 164%; left: -32%; }
+}
+@container (aspect-ratio > 2.3/1) {
+  .title { inset: 0 10%; }
+  .half { width: 35%; height: min(var(--letter-height), 63cqh); }
+  .dish { width: min(21cqw, 92cqh); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .street, .title, .dish, .wire { transition: transform .24s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene { --depth: 0; --look-x: 0 !important; --look-y: 0 !important; }
+  .scene * { animation: none; }
+}
+@keyframes settle {
+  from { transform: translateX(calc(var(--side) * 66%)) scale(.84); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes serve {
+  from { transform: translateY(20%) rotate(-12deg) scale(.36); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes arrive {
+  from { transform: scale(1.17); opacity: .15; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes breathe { to { transform: translateY(-3%); } }
+@keyframes warm { to { opacity: .62; } }

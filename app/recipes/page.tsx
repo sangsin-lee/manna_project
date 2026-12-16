@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentVisual from "@/components/ContentVisual";
+import CountryStrip from "@/components/CountryStrip";
 import EatClubBanner from "@/components/EatClubBanner";
 import RecipeCard from "@/components/RecipeCard";
 import {
@@ -55,11 +56,13 @@ function buildRecipesHref({
   category,
   continent,
   country,
+  anchor = "recipe-archive",
   page = 1,
 }: {
   category: "all" | RecipeCategory;
   continent: ContinentFilter;
   country: CountryFilter;
+  anchor?: "recipe-archive" | "country-filter";
   page?: number;
 }) {
   const query = new URLSearchParams();
@@ -69,9 +72,7 @@ function buildRecipesHref({
   if (page > 1) query.set("page", String(page));
   const queryString = query.toString();
 
-  return queryString
-    ? `/recipes?${queryString}#recipe-archive`
-    : "/recipes#recipe-archive";
+  return `/recipes${queryString ? `?${queryString}` : ""}#${anchor}`;
 }
 
 type RecipesPageProps = {
@@ -386,7 +387,7 @@ export default async function RecipesPage({
             </nav>
           </div>
 
-          <div className="mt-7">
+          <div id="country-filter" className="mt-7 scroll-mt-36">
             <p className="mb-4 text-xs font-black tracking-[0.18em] text-neutral-500">
               나라·지역
             </p>
@@ -399,6 +400,7 @@ export default async function RecipesPage({
                   category: activeCategory,
                   continent: activeContinent,
                   country: "all",
+                  anchor: "country-filter",
                 })}
                 aria-current={activeCountry === "all" ? "page" : undefined}
                 className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold no-underline transition ${
@@ -418,6 +420,7 @@ export default async function RecipesPage({
                       category: activeCategory,
                       continent: activeContinent,
                       country: country.slug,
+                      anchor: "country-filter",
                     })}
                     aria-current={active ? "page" : undefined}
                     className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold no-underline transition ${
@@ -432,6 +435,10 @@ export default async function RecipesPage({
               })}
             </nav>
           </div>
+
+          {activeCountry !== "all" && requestedCountryData && (
+            <CountryStrip key={activeCountry} country={requestedCountryData} />
+          )}
 
           {activeContinent === "europe" && (
             <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-[#e5d1c2] bg-[#fff8f2] px-5 py-5 sm:flex-row sm:items-center">

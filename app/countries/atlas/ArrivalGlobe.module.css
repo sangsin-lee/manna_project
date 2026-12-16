@@ -1,0 +1,17 @@
+.globe {
+  width: 88%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, #19455a 0%, #0a2139 41%, #080e20 75%),
+    #09162c;
+  box-shadow:
+    inset 7px 9px 18px #ff94263d,
+    inset 1px 1px 5px #ffab4e,
+    0 0 0 1px #ffbb79,
+    -2px -2px 6px #ff8e28,
+    -5px -4px 22px #f15822a8,
+    0 0 55px #ed4a2336;
+}

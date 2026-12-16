@@ -34,7 +34,6 @@ export type AtlasTable = TableEntry & {
   headline: string;
   summary: string;
   tags: string[];
-  cover: { eyebrow: string; caption: string; palette: Country["palette"] };
   archive?: {
     places: string[];
     regions: number;

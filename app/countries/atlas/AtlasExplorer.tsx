@@ -15,7 +15,7 @@ export default function AtlasExplorer({ tables, regions }: {
   const params = useSearchParams();
   const filter = filters.find((key) => key === params.get("group")) ?? "all";
   const [search, setSearch] = useState("");
-  const [lastPin, setLastPin] = useState<string>();
+  const [lastPin, setLastPin] = useState<{ slug: string; fromMap: boolean }>();
   const country = params.get("country");
   const active = tables.find((table) => table.slug === country);
   const requestedRegion = params.get("continent") ?? "";
@@ -24,7 +24,12 @@ export default function AtlasExplorer({ tables, regions }: {
   const shown = tables.filter((t) =>
     (!region || t.region === region) && (filter === "all" || t.group === filter) &&
     (!term || [t.name, t.english, t.dish, t.notes, t.place].join(" ").toLocaleLowerCase().includes(term)));
-  const focused = shown.find((t) => t.slug === (active?.slug ?? lastPin));
+  const index = shown.findIndex((t) => t.slug === active?.slug);
+  const neighbors = index < 0 || shown.length < 2 ? [] : [
+    shown[(index - 1 + shown.length) % shown.length],
+    shown[(index + 1) % shown.length],
+  ];
+  const focused = shown.find((t) => t.slug === (active?.slug ?? lastPin?.slug));
 
   useEffect(() => {
     // Older shared links used fragments for class notes and individual country cards.
@@ -44,8 +49,10 @@ export default function AtlasExplorer({ tables, regions }: {
     url.searchParams.set("country", slug);
     url.searchParams.delete("section");
     url.hash = "";
-    setLastPin(slug);
-    window.history.pushState({ atlasCard: true }, "", url);
+    setLastPin({ slug, fromMap: !active });
+    // Switching destinations stays in one history entry so Back always returns to the map.
+    if (active) window.history.replaceState({ atlasCard: Boolean(window.history.state?.atlasCard) }, "", url);
+    else window.history.pushState({ atlasCard: true }, "", url);
   }
 
   function closeCard() {
@@ -100,7 +107,7 @@ export default function AtlasExplorer({ tables, regions }: {
       <section className="atlas-cartography" aria-label="세계지도">
         <div className="atlas-map-bar"><h2>세계지도</h2><a href="#country-search">이름으로 찾기 ↓</a></div>
         <div className="atlas-sheet">
-          <AtlasMap key={JSON.stringify([filter, region, term])} tables={shown} selected={focused} fitRegion={Boolean(region || term)} onSelect={openCard} />
+          <AtlasMap key={JSON.stringify([filter, region, term])} tables={shown} selected={focused} exploring={Boolean(active)} fitRegion={Boolean(region || term)} onSelect={openCard} />
           <svg className="world-compass" viewBox="0 0 54 66" aria-hidden="true">
             <text x="27" y="10" textAnchor="middle" fontSize="10" fill="currentColor">N</text>
             <g stroke="currentColor" fill="none"><circle cx="27" cy="39" r="15"/><path d="m27 15 5 19 18 5-18 5-5 19-5-19-18-5 18-5z"/><path d="M27 15v24l5-5zm0 24-5 5 5 19z" fill="currentColor"/></g>
@@ -116,7 +123,7 @@ export default function AtlasExplorer({ tables, regions }: {
               onChange={(e) => setSearch(e.target.value)}/></label>
         </div>
         <ul className="atlas-directory-list">{shown.map((t) => <li key={t.slug}>
-          <button type="button" aria-haspopup="dialog" aria-label={`${t.name} 식탁 카드 열기`} onClick={() => openCard(t.slug)}>
+          <button type="button" aria-haspopup="dialog" aria-label={`${t.name} 식탁 열기`} onClick={() => openCard(t.slug)}>
             <i className={`atlas-key group-${t.group}`} aria-hidden="true"/><span><strong>{t.name}</strong>
               <small>{t.dish} <span>·</span> {t.notes}</small></span><span className="atlas-row-arrow" aria-hidden="true">↗</span>
           </button>
@@ -124,7 +131,8 @@ export default function AtlasExplorer({ tables, regions }: {
         {!shown.length && <p className="atlas-empty">조건에 맞는 식탁이 없어요. <button type="button" onClick={() => { setSearch(""); changeFilters("", "all"); }}>전체 식탁 보기</button></p>}
       </section>
     </div>
-    {active && <CountryDialog key={active.slug} table={active} region={regions[active.region]}
+    {active && <CountryDialog table={active} neighbors={neighbors} onTravel={openCard}
+      fromMap={Boolean(lastPin?.fromMap)} region={regions[active.region]}
       showClass={params.get("section") === "class"} onSection={changeSection} onClose={closeCard}/>}
   </div>;
 }

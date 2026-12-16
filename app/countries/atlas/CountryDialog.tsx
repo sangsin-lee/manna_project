@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
-import ContentVisual from "@/components/ContentVisual";
+import CountryScene from "@/components/CountryScene";
+import ArrivalGlobe from "./ArrivalGlobe";
 import { groupLabels, type AtlasTable } from "@/lib/atlas";
 import { products } from "@/lib/atlas-products";
 
@@ -59,17 +60,63 @@ function ClassNotes({ table }: { table: AtlasTable }) {
   </>;
 }
 
-export default function CountryDialog({ table, region, showClass, onSection, onClose }: {
+function Culture({ table, region, onClass }: { table: AtlasTable; region: string; onClass: () => void }) {
+  const { archive } = table;
+  const path = `/countries/${table.slug}`;
+  return (
+    <section className="table-culture" aria-label={`${table.name} 식문화 소개`}>
+      <div className="table-origin">
+        <div>
+          <div className="table-byline">
+            <span>{region}</span>
+            <span className={`atlas-tag group-${table.group}`}><i aria-hidden="true" />{groupLabels[table.group]}</span>
+          </div>
+          <h3 className="table-headline">{table.headline}</h3>
+          <p className="table-summary">{table.summary}</p>
+          <ul className="table-tags" aria-label="식문화 키워드">
+            {table.tags.map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
+        </div>
+        <figure>
+          <ArrivalGlobe point={table.point} code={table.code} />
+          <figcaption>{table.place}</figcaption>
+        </figure>
+      </div>
+      <dl className="table-fields">
+        <div><dt>{archive ? (table.group === "home" ? "기준 식탁" : "방문한 곳") : "모임 테마"}</dt><dd>{archive ? archive.places.join(" · ") : table.place}</dd></div>
+        <div><dt>클래스 요리</dt><dd>{table.dish}</dd></div>
+        <div><dt>어울리는 향</dt><dd>{table.notes}</dd></div>
+      </dl>
+      {archive && <nav className="table-counts" aria-label={`${table.name} 식문화 콘텐츠`}>
+        <a href={path + "#regional-notes"}>지역·공간 <b>{archive.regions}</b></a>
+        <a href={path + "#stories"}>문화 이야기 <b>{archive.stories}</b></a>
+        <a href={path + "#recipes"}>레시피 <b>{archive.recipes}</b></a>
+      </nav>}
+      <div className="table-actions">
+        {archive ? <><small>검토 {archive.updatedAt.replaceAll("-", ".")}</small><Link href={path}>상세 식탁 보기 →</Link></>
+          : <a href={table.source.url} target="_blank" rel="noreferrer">식문화 출처 ↗</a>}
+        <button type="button" onClick={onClass}>쿠킹 클래스와 향 →</button>
+      </div>
+    </section>
+  );
+}
+
+export default function CountryDialog({ table, region, showClass, fromMap, onSection, onClose, neighbors, onTravel }: {
   table: AtlasTable;
   region: string;
   showClass: boolean;
+  fromMap: boolean;
   onSection: (showClass: boolean) => void;
   onClose: () => void;
+  neighbors: AtlasTable[];
+  onTravel: (slug: string) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const scrollArea = useRef<HTMLDivElement>(null);
-  const { archive } = table;
-  const countryPath = `/countries/${table.slug}`;
+  const chapter = useRef<HTMLDivElement>(null);
+  const street = useRef<HTMLDivElement>(null);
+  const lastView = useRef<{ slug: string; showClass: boolean } | null>(null);
+
   useLayoutEffect(() => {
     const node = dialog.current;
     if (!node) return;
@@ -83,48 +130,85 @@ export default function CountryDialog({ table, region, showClass, onSection, onC
       if (opener instanceof HTMLElement && opener !== document.body && opener.isConnected) {
         opener.focus({ preventScroll: true });
       } else {
-        document.getElementById(`pin-${table.slug}`)?.focus({ preventScroll: true });
+        const fallback = document.querySelector<HTMLElement>(".world-pin[data-selected=true]") ??
+          document.getElementById("country-search");
+        fallback?.focus({ preventScroll: true });
       }
     };
-  }, [table.slug]);
+  }, []);
+
+  function visitChapter(smooth: boolean) {
+    const target = chapter.current;
+    if (!target) return;
+    const animate = smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollArea.current?.scrollTo({ top: target.offsetTop, behavior: animate ? "smooth" : "instant" });
+    target.focus({ preventScroll: true });
+  }
+
   useLayoutEffect(() => {
-    if (scrollArea.current) scrollArea.current.scrollTop = 0;
-  }, [showClass]);
+    const previous = lastView.current;
+    if (previous?.slug === table.slug && previous.showClass !== showClass) {
+      visitChapter(true);
+    } else if (showClass) {
+      visitChapter(false);
+    } else {
+      scrollArea.current?.scrollTo({ top: 0, behavior: "instant" });
+    }
+    lastView.current = { slug: table.slug, showClass };
+  }, [showClass, table.slug]);
+
+  function selectSection(next: boolean) {
+    if (showClass === next) visitChapter(true);
+    else onSection(next);
+  }
 
   return (
     <dialog className="table-dialog" ref={dialog} aria-labelledby="table-card-title"
-      onCancel={(event) => { event.preventDefault(); onClose(); }}
-      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div className="table-card">
-        <button type="button" className="table-close" onClick={onClose} autoFocus aria-label="카드 닫고 지도로 돌아가기">닫기 <span aria-hidden="true">×</span></button>
-        <div className="table-scroll" ref={scrollArea}>
-          <ContentVisual eyebrow={table.cover.eyebrow} label={table.english.toUpperCase()} caption={table.cover.caption} palette={table.cover.palette} size="atlas" />
-          <div className="table-card-body">
-            <div className="table-byline"><span>{region}</span><span className={`atlas-tag group-${table.group}`}><i aria-hidden="true" />{groupLabels[table.group]}</span></div>
-            <h2 id="table-card-title">{table.name}의 식탁</h2>
-            <div className="table-sections" role="group" aria-label="카드 내용">
-              <button type="button" aria-pressed={!showClass} onClick={() => onSection(false)}>식문화 소개</button>
-              <button type="button" aria-pressed={showClass} onClick={() => onSection(true)}>쿠킹 클래스와 향</button>
+      data-flight={fromMap} onCancel={(event) => { event.preventDefault(); onClose(); }}>
+      <div className="table-masthead">
+        <button className="table-brand" type="button" aria-label={`${table.name} 첫 장면 보기`}
+          onClick={() => scrollArea.current?.scrollTo({ top: 0 })}>
+          <span>만나의 식탁</span><b>{table.name}</b>
+        </button>
+        <div className="table-sections" role="group" aria-label="카드 내용">
+          <button type="button" aria-pressed={!showClass} onClick={() => selectSection(false)}>식문화 소개</button>
+          <button type="button" aria-pressed={showClass} onClick={() => selectSection(true)}>쿠킹 클래스와 향</button>
+        </div>
+        <button type="button" className="table-close" onClick={onClose} autoFocus aria-label="카드 닫고 지도로 돌아가기">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>
+        </button>
+      </div>
+      <div className="table-scroll" ref={scrollArea}
+        onScroll={({ currentTarget }) => {
+          const y = currentTarget.scrollTop;
+          const distance = (street.current?.offsetHeight ?? 0) - currentTarget.clientHeight;
+          const progress = distance > 0 ? Math.min(1, Math.max(0, y / distance)) : 0;
+          street.current?.style.setProperty("--approach", progress.toFixed(3));
+          currentTarget.parentElement?.toggleAttribute("data-reading", y > currentTarget.clientHeight * .65);
+        }}>
+        <div className="table-approach" ref={street}>
+          <div className="table-stage">
+            <CountryScene key={table.slug} slug={table.slug} english={table.english} variant="journey" />
+            <div className="table-caption">
+              <h2 id="table-card-title" aria-live="polite">{table.name}의 식탁</h2>
+              <p>{table.dish}</p>
             </div>
-            {showClass ? <ClassNotes table={table}/> : <>
-              <h3 className="table-headline">{table.headline}</h3>
-              <p className="table-summary">{table.summary}</p>
-              <dl className="table-fields">
-                <div><dt>{archive ? (table.group === "home" ? "기준 식탁" : "방문한 곳") : "모임 테마"}</dt><dd>{archive ? archive.places.join(" · ") : table.place}</dd></div>
-                <div><dt>클래스 요리</dt><dd>{table.dish}</dd></div>
-                <div><dt>어울리는 향</dt><dd>{table.notes}</dd></div>
-              </dl>
-              <ul className="table-tags" aria-label="식문화 키워드">{table.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-              {archive && <nav className="table-counts" aria-label={`${table.name} 식문화 콘텐츠`}>
-                <a href={countryPath + "#regional-notes"}>지역·공간 <b>{archive.regions}</b></a>
-                <a href={countryPath + "#stories"}>문화 이야기 <b>{archive.stories}</b></a>
-                <a href={countryPath + "#recipes"}>레시피 <b>{archive.recipes}</b></a>
-              </nav>}
-              <div className="table-actions">
-                {archive ? <><small>검토 {archive.updatedAt.replaceAll("-", ".")}</small><Link href={countryPath}>상세 식탁 보기 →</Link></>
-                  : <><a href={table.source.url} target="_blank" rel="noreferrer">식문화 출처 ↗</a><button type="button" onClick={() => onSection(true)}>모임 구성 보기 →</button></>}
-              </div>
-            </>}
+            <button type="button" className="table-enter" onClick={() => visitChapter(true)}>
+              {showClass ? "쿠킹 클래스" : "식탁 둘러보기"} <span aria-hidden="true">↓</span>
+            </button>
+            {neighbors.map((item, i) =>
+              <button type="button" key={i} className={`table-step ${i ? "forward" : "back"}`}
+                aria-label={`${i ? "다음" : "이전"} 식탁, ${item.name}`} onClick={() => onTravel(item.slug)}>
+                <span aria-hidden="true">{i ? "→" : "←"}</span><b>{item.name}</b>
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="table-card-body" ref={chapter} tabIndex={-1}>
+          <div key={`${table.slug}-${showClass}`} className="table-chapter">
+            {showClass ? <ClassNotes table={table} /> :
+              <Culture table={table} region={region} onClass={() => selectSection(true)} />}
+            <button type="button" className="table-map-return" onClick={onClose}>← 세계지도로 돌아가기</button>
           </div>
         </div>
       </div>

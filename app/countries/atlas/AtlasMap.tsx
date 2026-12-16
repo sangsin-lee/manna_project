@@ -39,8 +39,8 @@ function placePins(tables: AtlasTable[], box: { left: number; top: number; w: nu
 type Drag = { id: number; startX: number; startY: number; view: View; moved: boolean };
 type Preview = { table: AtlasTable; x: number; y: number };
 
-export default function AtlasMap({ tables, selected, fitRegion, onSelect }: {
-  tables: AtlasTable[]; selected?: AtlasTable; fitRegion: boolean; onSelect: (slug: string) => void;
+export default function AtlasMap({ tables, selected, exploring, fitRegion, onSelect }: {
+  tables: AtlasTable[]; selected?: AtlasTable; exploring: boolean; fitRegion: boolean; onSelect: (slug: string) => void;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
@@ -59,7 +59,12 @@ export default function AtlasMap({ tables, selected, fitRegion, onSelect }: {
     function frame(now: number) {
       start ??= now;
       const t = duration ? Math.min(1, (now-start)/duration) : 1, ease = 1-(1-t)**3;
-      const next = {left:from.left+(target.left-from.left)*ease, top:from.top+(target.top-from.top)*ease, zoom:from.zoom+(target.zoom-from.zoom)*ease};
+      // Interpolate the visible span so the point under the cursor stays fixed.
+      const next = {
+        left: from.left + (target.left - from.left) * ease,
+        top: from.top + (target.top - from.top) * ease,
+        zoom: 1 / ((1 - ease) / from.zoom + ease / target.zoom),
+      };
       liveView.current=next; setView(next);
       flight.current=t<1?requestAnimationFrame(frame):null;
     }
@@ -67,12 +72,12 @@ export default function AtlasMap({ tables, selected, fitRegion, onSelect }: {
   }
   useEffect(() => () => { if(flight.current !== null) cancelAnimationFrame(flight.current); }, []);
   useEffect(() => {
-    if (!selected) return;
-    const point=project(selected.point), z=3;
+    if (!exploring || !selected) return;
+    const point=project(selected.point), z=Math.max(3, liveView.current.zoom);
     flyTo(panTo(z,point.x-width/z/2,point.y-height/z/2));
     // Selection drives the flight; animation frames must not restart it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selected?.slug]);
+  }, [selected?.slug, exploring]);
   const [pixels, setPixels] = useState(760);
   const [dragging, setDragging] = useState(false);
   const [preview, setPreview] = useState<Preview | null>(null);

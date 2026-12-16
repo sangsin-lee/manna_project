@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentVisual from "@/components/ContentVisual";
+import CountryStrip from "@/components/CountryStrip";
 import StoryCard from "@/components/StoryCard";
 import {
   continentLabels,
@@ -53,10 +54,12 @@ function buildStoriesHref({
   category,
   continent,
   country,
+  anchor = "story-archive",
 }: {
   category: "all" | StoryCategory;
   continent: ContinentFilter;
   country: CountryFilter;
+  anchor?: "story-archive" | "country-filter";
 }) {
   const query = new URLSearchParams();
   if (category !== "all") query.set("category", category);
@@ -64,9 +67,7 @@ function buildStoriesHref({
   if (country !== "all") query.set("country", country);
   const queryString = query.toString();
 
-  return queryString
-    ? `/stories?${queryString}#story-archive`
-    : "/stories#story-archive";
+  return `/stories${queryString ? `?${queryString}` : ""}#${anchor}`;
 }
 
 type StoriesPageProps = {
@@ -350,7 +351,7 @@ export default async function StoriesPage({
             </nav>
           </div>
 
-          <div className="mt-7">
+          <div id="country-filter" className="mt-7 scroll-mt-36">
             <p className="mb-4 text-xs font-black tracking-[0.18em] text-neutral-500">
               나라·지역
             </p>
@@ -363,6 +364,7 @@ export default async function StoriesPage({
                   category: activeCategory,
                   continent: activeContinent,
                   country: "all",
+                  anchor: "country-filter",
                 })}
                 aria-current={activeCountry === "all" ? "page" : undefined}
                 className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold no-underline transition ${
@@ -382,6 +384,7 @@ export default async function StoriesPage({
                       category: activeCategory,
                       continent: activeContinent,
                       country: country.slug,
+                      anchor: "country-filter",
                     })}
                     aria-current={active ? "page" : undefined}
                     className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold no-underline transition ${
@@ -396,6 +399,10 @@ export default async function StoriesPage({
               })}
             </nav>
           </div>
+
+          {activeCountry !== "all" && requestedCountryData && (
+            <CountryStrip key={activeCountry} country={requestedCountryData} />
+          )}
 
           {activeContinent === "europe" && (
             <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-[#e5d1c2] bg-[#fff8f2] px-5 py-5 sm:flex-row sm:items-center">

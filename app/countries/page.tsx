@@ -4,6 +4,7 @@ import { countries, continentLabels } from "@/lib/content";
 import { tableEntries, type AtlasRegion, type AtlasTable } from "@/lib/atlas";
 import AtlasExplorer from "./atlas/AtlasExplorer";
 import "./atlas/atlas.css";
+import "./atlas/journey.css";
 
 export const metadata: Metadata = {
   title: "나라별 식탁 · 맛과 향의 세계지도",
@@ -44,7 +45,6 @@ const tables: AtlasTable[] = tableEntries.map<AtlasTable>((entry) => {
     return {
       ...entry, group: country.visit.status === "visited" ? "visited" : "home",
       region: country.continent, headline: country.headline, summary: country.summary, tags: country.foodCulture.slice(0, 3),
-      cover: { eyebrow: country.eyebrow, caption: country.representativeFoods.slice(0, 3).join(" · "), palette: country.palette },
       archive: { places: country.visit.places, regions: country.regionalNotes.length, stories: country.storySlugs.length, recipes: country.recipeSlugs.length, updatedAt: country.updatedAt },
     };
   }
@@ -52,11 +52,6 @@ const tables: AtlasTable[] = tableEntries.map<AtlasTable>((entry) => {
   if (!entry.recommend || !profile) throw new Error(`Missing country card for ${entry.slug}`);
   return {
     ...entry, ...profile, group: entry.recommend,
-    cover: {
-      eyebrow: entry.place, caption: entry.ingredients,
-      palette: entry.recommend === "popular" ? { from: "#f1e4c4", mid: "#e1d6b4", to: "#c5ceae", ink: "#35422c" }
-        : { from: "#f1e1d3", mid: "#ebcdbb", to: "#d8b7a3", ink: "#4f342b" },
-    },
   };
 }).sort((a, b) => a.name.localeCompare(b.name, "ko"));
 

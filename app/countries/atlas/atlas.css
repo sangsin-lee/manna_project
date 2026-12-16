@@ -92,53 +92,6 @@
 .atlas-empty { padding: 18px; font-size: 14px; }
 .atlas-empty button { color: var(--rust); font-weight: 700; text-decoration: underline; }
 
-.table-dialog { position: fixed; inset: 0; margin: auto; padding: 0; overflow: visible; width: min(548px, calc(100% - 36px)); border: 0; border-radius: 23px; background: transparent; color: var(--ink); max-height: none; }
-.table-dialog::backdrop { background: rgb(23 35 29 / 48%); }
-.table-card { position: relative; border: 1px solid #cfbda9; border-radius: inherit; background: #fffefa; box-shadow: 0 22px 90px #14231848; overflow: hidden; }
-.table-close { position: absolute; right: 13px; top: 13px; z-index: 3; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #c1c9bb; border-radius: 99px; padding: 3px 12px; background: #fffef8; color: var(--ink); font-size: 12px; font-weight: 700; }
-.table-close span { font-size: 20px; line-height: 1; }
-.table-scroll { overflow-y: auto; max-height: min(90dvh, 840px); overscroll-behavior: contain; scrollbar-width: thin; }
-.table-scroll > :first-child p:first-child { max-width: calc(100% - 75px); }
-.table-card-body { padding: 19px 28px 22px; }
-.table-byline { color: var(--muted); font-size: 12px; }
-.table-byline > span:first-child { border-right: 1px solid #cfd4c8; padding-right: 8px; }
-.atlas-tag { display: inline-flex; align-items: center; gap: 5px; }
-.table-card h2#table-card-title { font-size: 27px; font-weight: 760; letter-spacing: -.055em; line-height: 1.35; margin: 6px 0 12px; }
-.table-sections { display: flex; gap: 18px; border-bottom: 1px solid var(--line); }
-.table-sections button { border-bottom: 2px solid transparent; color: var(--muted); padding: 6px 1px 9px; font-size: 13px; font-weight: 650; }
-.table-sections button[aria-pressed="true"] { color: var(--rust); border-bottom-color: var(--rust); }
-.table-headline, .atlas-class-grid h3 { font-size: 18px; line-height: 1.5; font-weight: 720; letter-spacing: -.035em; }
-.table-headline { margin: 16px 0 6px; }
-.table-summary, .atlas-class-grid p, .atlas-scent-intro, .atlas-scent-grid p { color: var(--muted); font-size: 14px; line-height: 1.8; }
-.table-fields { margin: 15px 0 11px; border: 1px solid #e1d7c8; background: #faf7ef; padding: 10px 14px; border-radius: 10px; }
-.table-fields > div { display: grid; grid-template-columns: 78px 1fr; align-items: baseline; gap: 8px; padding: 3px 0; font-size: 13px; }
-.table-fields dt { color: #687260; font-size: 12px; }
-.table-fields dd { font-weight: 650; }
-.table-tags, .table-counts { display: flex; flex-wrap: wrap; gap: 6px; }
-.table-tags li { padding: 4px 9px; border-radius: 99px; background: #f0eee5; color: #4c5a4c; font-size: 11px; }
-.table-counts { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 14px; }
-.table-counts a { border: 1px solid #deded1; border-radius: 7px; padding: 8px 11px; font-size: 11px; color: var(--muted); }
-.table-counts b { display: block; color: var(--ink); font-size: 16px; }
-.table-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); margin-top: 13px; padding-top: 13px; }
-.table-actions small { color: var(--muted); font-size: 11px; }
-.table-actions a, .table-actions button, .atlas-class-grid a, .atlas-product a, .atlas-class-link { font-size: 13px; font-weight: 700; color: var(--rust); }
-.atlas-notes { padding-top: 16px; }
-.atlas-notes h2, .atlas-scents h2 { font-size: 20px; font-weight: 740; letter-spacing: -.045em; }
-.atlas-class-grid { display: grid; gap: 14px; margin: 11px 0 18px; }
-.atlas-class-grid h3 { font-size: 15px; margin-bottom: 4px; }
-.atlas-class-grid a { display: inline-block; margin-top: 5px; }
-.atlas-scents { padding: 15px; background: #eef1e7; border: 1px solid #d1d9c7; border-radius: 11px; }
-.atlas-scent-intro, .atlas-scent-grid p { font-size: 13px; }
-.atlas-scent-grid article { display: grid; grid-template-columns: 104px 1fr; column-gap: 12px; border-top: 1px solid #cfd7c7; margin-top: 12px; padding-top: 12px; }
-.atlas-scent-label { grid-row: span 2; display: flex; align-items: start; gap: 5px; }
-.atlas-scent-label svg { width: 27px; flex-shrink: 0; }
-.atlas-scent-label span, .atlas-product span { font-size: 10px; color: var(--muted); }
-.atlas-scent-label h3 { font-size: 15px; font-weight: 700; }
-.atlas-scent-grid strong { font-size: 14px; }
-.atlas-product { border-top: 1px solid #c4cfbc; margin-top: 16px; padding-top: 12px; }
-.atlas-product h3 { font-size: 15px; margin: 4px 0; }
-.atlas-product p { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-.atlas-class-link { display: inline-block; margin-top: 14px; }
 @media (max-width: 900px) {
   .world-wrap { width: calc(100% - 32px); }
   .atlas-spread { grid-template-columns: minmax(0, 1.8fr) minmax(195px, 1fr); gap: 10px; }
@@ -159,14 +112,10 @@
   .world-compass { left: 5px; bottom: 4px; width: 20px; height: 28px; }
   .atlas-directory { contain: none; }
   .atlas-directory-list { flex: 0 1 auto; max-height: 52dvh; }
-  .table-dialog { inset: auto 0 0; margin: 0 auto; width: 100%; max-width: 100%; border-radius: 22px 22px 0 0; }
-  .table-scroll { max-height: 88dvh; }
-  .table-card-body { padding: 16px 20px max(20px, env(safe-area-inset-bottom)); }
-  .table-close { min-height: 40px; }
 }
 
 @keyframes atlas-arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
-.atlas-cartography,.atlas-directory{animation:atlas-arrive .35s ease-out both}.table-dialog{animation:atlas-arrive .3s ease-out .15s both}@media(prefers-reduced-motion:reduce){.atlas-cartography,.atlas-directory,.table-dialog{animation:none}}
+.atlas-cartography,.atlas-directory{animation:atlas-arrive .35s ease-out both}@media(prefers-reduced-motion:reduce){.atlas-cartography,.atlas-directory{animation:none}}
 
 /* Give the map the first viewport; the footer remains in normal document flow. */
 .atlas{min-height:calc(100svh - 80px)}

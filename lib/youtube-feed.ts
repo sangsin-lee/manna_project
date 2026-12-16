@@ -30,7 +30,38 @@ function decodeTitle(title: string) {
   });
 }
 
-export async function getChannelUploads() {
+// A creator can link a new upload explicitly by adding its recipe URL to
+// the description. Never use arbitrary links from the feed as destinations.
+function descriptionRecipe(entry: string) {
+  const description = entry.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1] ?? "";
+  const prefix = siteConfig.url + "/recipes/";
+  const matches = new Set<string>();
+  for (const [url] of description.matchAll(/https?:\/\/[^\s<>"]+/g)) {
+    if (!url.startsWith(prefix)) continue;
+    const slug = url.slice(prefix.length).match(/^([a-z0-9-]+)\/?(?:[?#.,)&]|$)/)?.[1];
+    if (slug) matches.add(slug);
+  }
+  return matches.size === 1 ? [...matches][0] : undefined;
+}
+
+export function parseChannelUploads(feed: string) {
+  const uploads = [];
+  for (const [entry] of feed.matchAll(/<entry>[\s\S]*?<\/entry>/g)) {
+    const id = entry.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1];
+    const title = entry.match(/<title>([^<]+)<\/title>/)?.[1];
+    const published = entry.match(/<published>([^<]+)<\/published>/)?.[1];
+    if (!id || !title || !published || !Number.isFinite(Date.parse(published))) continue;
+    // YouTube identifies Shorts via the alternate URL, not the duration.
+    const shortId = entry.match(/<link\b[^>]*href="https:\/\/www\.youtube\.com\/shorts\/([\w-]{11})["?]/)?.[1];
+    uploads.push({
+      id, title: decodeTitle(title), published, isShort: shortId === id,
+      linkedRecipe: descriptionRecipe(entry),
+    });
+  }
+  return uploads;
+}
+
+export async function getChannelUploads(limit = 6) {
   if (!youtubeChannelId) return [];
   try {
     const response = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${youtubeChannelId}`, {
@@ -38,19 +69,7 @@ export async function getChannelUploads() {
       signal: AbortSignal.timeout(4000),
     });
     if (!response.ok) return [];
-    const feed = await response.text();
-    const uploads = [];
-    // Read only the three fixed Atom fields we display. Build links from validated IDs.
-    for (const [entry] of feed.matchAll(/<entry>[\s\S]*?<\/entry>/g)) {
-      const id = entry.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1];
-      const title = entry.match(/<title>([^<]+)<\/title>/)?.[1];
-      const published = entry.match(/<published>([^<]+)<\/published>/)?.[1];
-      if (id && title && published && Number.isFinite(Date.parse(published))) {
-        uploads.push({ id, title: decodeTitle(title), published });
-      }
-      if (uploads.length === 6) break;
-    }
-    return uploads;
+    return parseChannelUploads(await response.text()).slice(0, limit);
   } catch {
     return [];
   }

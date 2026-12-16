@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { recipes } from "@/lib/content";
-import { recipeFrames } from "@/lib/presentation";
+import { studioRecipe } from "@/lib/shorts-kit";
+import history from "@/data/daily-menu-history.json";
 import VideoStudio from "@/components/VideoStudio";
 import "./studio.css";
 
@@ -10,9 +11,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function VideoStudioPage({ searchParams }: { searchParams: Promise<{ recipe?: string }> }) {
-  const { recipe } = await searchParams;
-  const selected = recipes.find((item) => item.slug === recipe) ?? recipes[0];
+export default async function VideoStudioPage({ searchParams }: { searchParams: Promise<{ recipe?: string; tool?: string }> }) {
+  const { recipe, tool } = await searchParams;
+  const selected = recipes.find((item) => item.slug === (recipe ?? history.daily.at(-1)?.recipeSlug)) ?? recipes[0];
   const options = recipes.map(({ slug, title }) => ({ slug, title }));
-  return <VideoStudio key={selected.slug} recipes={options} initialRecipe={{ slug: selected.slug, title: selected.title, frames: recipeFrames(selected) }} />;
+  return <VideoStudio key={selected.slug} initialTool={tool} recipes={options} initialRecipe={studioRecipe(selected)} />;
 }

@@ -95,6 +95,7 @@ function Culture({ table, region, onClass }: { table: AtlasTable; region: string
       <div className="table-actions">
         {archive ? <><small>검토 {archive.updatedAt.replaceAll("-", ".")}</small><Link href={path}>상세 식탁 보기 →</Link></>
           : <a href={table.source.url} target="_blank" rel="noreferrer">식문화 출처 ↗</a>}
+        <Link href={`/videos/opening?country=${table.slug}`} prefetch={false}>오프닝 영상 내려받기 ↓</Link>
         <button type="button" onClick={onClass}>쿠킹 클래스와 향 →</button>
       </div>
     </section>

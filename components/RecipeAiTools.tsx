@@ -7,7 +7,7 @@ type Job = { requestId: string; format: VideoFormat; preparationToken?: string; 
 type Setup = { ready: boolean; missing: string[] };
 type Result = { script: string; videoUrl?: string; status: "queued" | "running" | "completed" | "failed" };
 type Props = {
-  recipes: { slug: string; title: string }[];
+  onWorkingChange: (working: boolean) => void;
   initialRecipe: string;
   password: string;
   onPassword: (password: string) => void;
@@ -20,8 +20,11 @@ const messages = {
   failed: "영상 생성에 실패했습니다.",
 };
 const storageKey = (slug: string) => `manna:ai-video:v1:${slug}`;
+// Recipe changes remount this panel. Keep in-flight jobs reachable in private browsing.
+const unsavedJobs = new Map<string, Job | null>();
 
 function readJob(slug: string): Job | null {
+  if (unsavedJobs.has(slug)) return unsavedJobs.get(slug) ?? null;
   try {
     const job = JSON.parse(localStorage.getItem(storageKey(slug)) ?? "null");
     if (typeof job?.requestId !== "string" || !["landscape", "portrait"].includes(job.format)) return null;
@@ -38,7 +41,8 @@ function saveJob(slug: string, job: Job | null) {
   try {
     if (job) localStorage.setItem(storageKey(slug), JSON.stringify(job));
     else localStorage.removeItem(storageKey(slug));
-  } catch { /* Private browsing can disable persistence. The current job is still available in memory. */ }
+    unsavedJobs.delete(slug);
+  } catch { unsavedJobs.set(slug, job); }
 }
 
 function errorText(cause: unknown) {
@@ -53,8 +57,8 @@ async function readResponse(response: Response) {
   return data;
 }
 
-export default memo(function RecipeAiTools({ recipes, initialRecipe, password, onPassword }: Props) {
-  const [slug, setSlug] = useState(initialRecipe);
+export default memo(function RecipeAiTools({ initialRecipe, password, onPassword, onWorkingChange }: Props) {
+  const slug = initialRecipe;
   const [format, setFormat] = useState<VideoFormat>("portrait");
   const [setup, setSetup] = useState<Setup | null>(null);
   const [setupError, setSetupError] = useState(false);
@@ -66,7 +70,6 @@ export default memo(function RecipeAiTools({ recipes, initialRecipe, password, o
   const [error, setError] = useState("");
   const [downloading, setDownloading] = useState(false);
   const createLock = useRef(false);
-  const memory = useRef(new Map<string, Job>());
   const jobId = job?.jobId;
 
   useEffect(() => {
@@ -124,28 +127,14 @@ export default memo(function RecipeAiTools({ recipes, initialRecipe, password, o
   }, [jobId, watchPassword]);
 
   function remember(nextJob: Job | null) {
-    if (nextJob) memory.current.set(slug, nextJob);
-    else memory.current.delete(slug);
     saveJob(slug, nextJob);
     setJob(nextJob);
-  }
-
-  function chooseRecipe(nextSlug: string) {
-    const saved = memory.current.get(nextSlug) ?? readJob(nextSlug);
-    setSlug(nextSlug);
-    setJob(saved);
-    if (saved) setFormat(saved.format);
-    setResult(null);
-    setWatchPassword(null);
-    setError("");
-    const url = new URL(window.location.href);
-    url.searchParams.set("recipe", nextSlug);
-    window.history.replaceState(window.history.state, "", url);
   }
 
   async function createVideo() {
     if (createLock.current || !password || !setup?.ready) return;
     createLock.current = true;
+    onWorkingChange(true);
     setSubmitting(true);
     setError("");
     try {
@@ -173,11 +162,13 @@ export default memo(function RecipeAiTools({ recipes, initialRecipe, password, o
     } finally {
       createLock.current = false;
       setSubmitting(false);
+      onWorkingChange(false);
     }
   }
 
   async function downloadVideo() {
     if (!result?.videoUrl) return;
+    onWorkingChange(true);
     setDownloading(true);
     setError("");
     try {
@@ -193,6 +184,7 @@ export default memo(function RecipeAiTools({ recipes, initialRecipe, password, o
       setError("자동 다운로드가 어려운 환경입니다. 영상 원본을 열고 플레이어 메뉴에서 저장해 주세요.");
     } finally {
       setDownloading(false);
+      onWorkingChange(false);
     }
   }
 
@@ -207,11 +199,6 @@ export default memo(function RecipeAiTools({ recipes, initialRecipe, password, o
       <h2 id="clip-heading">레시피로 AI 영상 만들기</h2>
       <p className="studio-help">레시피를 고르면 OpenAI가 한국어 대본을 쓰고 Higgsfield가 8초 음식 영상을 만듭니다. 생성 시 연결한 계정에 이용료가 발생할 수 있습니다.</p>
       <div className="studio-ai-fields">
-        <div><label htmlFor="clip-recipe">음식</label>
-          <select id="clip-recipe" disabled={submitting || downloading || !setup && !setupError} value={slug} onChange={(event) => chooseRecipe(event.target.value)}>
-            {recipes.map((recipe) => <option key={recipe.slug} value={recipe.slug}>{recipe.title}</option>)}
-          </select>
-        </div>
         <div><label htmlFor="clip-format">화면 비율</label>
           <select id="clip-format" value={format} disabled={!!job || submitting} onChange={(event) => setFormat(event.target.value as VideoFormat)}>
             <option value="portrait">세로 9:16 · 쇼츠</option><option value="landscape">가로 16:9</option>

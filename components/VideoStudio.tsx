@@ -2,14 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PresentationFrame } from "@/lib/presentation";
+import dynamic from "next/dynamic";
+import type { StudioRecipe } from "@/lib/shorts-kit";
+import ShortsWorkshop from "./ShortsWorkshop";
 import RecipeAiTools from "./RecipeAiTools";
-import { buildScenes, buildTimeline, captionsFor, dimensions, draftFromFrames, MAX_DURATION, scriptFor, srtFor, timelineDuration, VIDEO_QUALITIES, VOICE_LEAD, type DraftScene, type VideoFormat, type VideoResolution, type VoiceClip } from "@/lib/video-project";
+import { buildScenes, buildTimeline, captionsFor, dimensions, draftFromFrames, MAX_DURATION, scriptFor, shortDrafts, srtFor, timelineDuration, VIDEO_QUALITIES, VOICE_LEAD, type DraftScene, type VideoFormat, type VideoResolution, type VoiceClip } from "@/lib/video-project";
 import { drawVideoFrame } from "@/lib/video-canvas";
 import { defaultRecipeDesign, recipeDesignStyle } from "@/lib/recipe-design";
 
 type RecipeOption = { slug: string; title: string };
-type StudioRecipe = RecipeOption & { frames: PresentationFrame[] };
+const FootageEditor = dynamic(() => import("./FootageEditor"), {
+  ssr: false, loading: () => <p role="status">영상 편집기를 여는 중…</p>,
+});
+const tools = [
+  ["shorts", "쇼츠 대본"], ["footage", "촬영 영상 편집"],
+  ["slides", "슬라이드와 음성"], ["ai", "AI 영상 8초"],
+] as const;
+type Tool = typeof tools[number][0];
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
 function downloadText(text: string, filename: string) {
@@ -19,14 +28,29 @@ function downloadText(text: string, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function VideoStudio({ recipes, initialRecipe }: { recipes: RecipeOption[]; initialRecipe: StudioRecipe }) {
+export default function VideoStudio({ recipes, initialRecipe, initialTool }: {
+  recipes: RecipeOption[]; initialRecipe: StudioRecipe; initialTool?: string;
+}) {
+  const [tool, setTool] = useState<Tool>(tools.find(([key]) => key === initialTool)?.[0] ?? "shorts");
+  const [openedAi, setOpenedAi] = useState(tool === "ai");
+  const [openedFootage, setOpenedFootage] = useState(tool === "footage");
+  const [renderingFootage, setRenderingFootage] = useState(false);
+  const [aiWorking, setAiWorking] = useState(false);
+  useEffect(() => {
+    // Keep existing bookmarks to the dedicated AI control working.
+    function followLink() {
+      if (window.location.hash === "#ai-tools") { setOpenedAi(true); setTool("ai"); }
+    }
+    followLink();
+    window.addEventListener("hashchange", followLink);
+    return () => window.removeEventListener("hashchange", followLink);
+  }, []);
   const [loadedRecipe, setLoadedRecipe] = useState(initialRecipe);
-  const [recipeSlug, setRecipeSlug] = useState(initialRecipe.slug);
   const [storyOnly, setStoryOnly] = useState(true);
   const [loadError, setLoadError] = useState("");
-  const [drafts, setDrafts] = useState(() => draftFromFrames(initialRecipe.frames, true));
+  const [drafts, setDrafts] = useState(() => shortDrafts(initialRecipe, initialRecipe.shorts.tip.script));
   const [selected, setSelected] = useState(0);
-  const [format, setFormat] = useState<VideoFormat>("landscape");
+  const [format, setFormat] = useState<VideoFormat>("portrait");
   const [resolution, setResolution] = useState<VideoResolution>("4k");
   const [showCaptions, setShowCaptions] = useState(true);
   const [voices, setVoices] = useState<ReadonlyMap<string, VoiceClip>>(new Map());
@@ -43,6 +67,7 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<{ url: string; extension: string; withVoice: boolean; resolution: VideoResolution; showCaptions: boolean } | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const studio = useRef<HTMLElement>(null);
   const abort = useRef<AbortController | null>(null);
   const stopPlayback = useRef<(() => void) | null>(null);
   const scenes = useMemo(() => buildScenes(drafts), [drafts]);
@@ -54,48 +79,79 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
   const voiced = narrations.filter((text) => voices.has(text)).length;
   const allVoiced = narrations.length > 0 && voiced === narrations.length;
   const hasEstimated = timeline.some((scene) => scene.narration && (!scene.clip || scene.clip.estimated));
+  const locked = !!busy || renderingFootage || aiWorking;
   const draft = drafts[selected];
   const design = drafts[0]?.design ?? defaultRecipeDesign;
   const valid = drafts.length > 0 && drafts.every((item) => item.title.trim() && (item.text.trim() || item.kind === "cover" || item.kind === "sources")) && duration <= MAX_DURATION;
 
   useEffect(() => {
+    if (tool !== "slides") return;
     const controller = new AbortController();
     fetch("/api/video/narration", { cache: "no-store", signal: controller.signal }).then((response) => {
       if (!response.ok) throw new Error("Connection check failed");
       return response.json();
     }).then((data) => {
+      setConnectionError(false);
       setReady(data.ready === true);
       setProvider(data.provider === "OpenAI" ? "OpenAI" : data.provider === "ElevenLabs" ? "ElevenLabs" : "AI 음성 서비스");
       setConnectionIssue(data.issue === "studio-password" ? "studio-password" : "");
     }).catch(() => { if (!controller.signal.aborted) setConnectionError(true); });
     return () => controller.abort();
-  }, []);
+  }, [tool]);
   useEffect(() => {
-    if (canvas.current) drawVideoFrame(canvas.current, timeline, Math.min(time, Math.max(0, duration - 0.001)), { animate: playing, showCaptions });
-  }, [timeline, time, duration, format, playing, showCaptions]);
+    if (tool === "slides" && canvas.current) drawVideoFrame(canvas.current, timeline, Math.min(time, Math.max(0, duration - 0.001)), { animate: playing, showCaptions });
+  }, [tool, timeline, time, duration, format, playing, showCaptions]);
   useEffect(() => () => { stopPlayback.current?.(); abort.current?.abort(); }, []);
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
 
   function pause() { stopPlayback.current?.(); stopPlayback.current = null; setPlaying(false); }
   function invalidate() { pause(); setResult(null); setError(""); setStatus(""); setTime(0); }
   function changeOutput() { pause(); setResult(null); setError(""); setStatus(""); }
-  async function loadRecipe() {
+  function locationFor(slug: string, next: Tool) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("recipe", slug);
+    url.searchParams.set("tool", next);
+    url.hash = "";
+    window.history.replaceState(null, "", url);
+  }
+
+  function switchTool(next: Tool) {
+    if (next === tool) return;
+    pause();
+    studio.current?.querySelectorAll("video").forEach(player => player.pause());
+    if (next === "ai") setOpenedAi(true);
+    if (next === "footage") setOpenedFootage(true);
+    setTool(next);
+    locationFor(loadedRecipe.slug, next);
+  }
+
+  function applyShorts(next: DraftScene[], destination: "footage" | "slides") {
+    invalidate();
+    setSelected(0);
+    setFormat("portrait");
+    setDrafts(next);
+    switchTool(destination);
+    window.scrollTo({ top: 0 });
+  }
+
+  async function loadRecipe(slug: string) {
+    if (locked || slug === loadedRecipe.slug) return;
     const controller = new AbortController();
     abort.current = controller;
+    pause();
     setBusy("recipe");
     setLoadError("");
     try {
-      let recipe = loadedRecipe;
-      if (recipeSlug !== loadedRecipe.slug) {
-        const response = await fetch(`/api/video/recipes/${encodeURIComponent(recipeSlug)}`, { signal: controller.signal });
-        if (!response.ok) throw new Error("레시피 불러오기 실패");
-        recipe = await response.json() as StudioRecipe;
-      }
+      const response = await fetch(`/api/video/recipes/${encodeURIComponent(slug)}`, { signal: controller.signal });
+      if (!response.ok) throw new Error("레시피 불러오기 실패");
+      const recipe = await response.json() as StudioRecipe;
+      const next = shortDrafts(recipe, recipe.shorts.tip.script);
       invalidate();
       setLoadedRecipe(recipe);
-      setDrafts(draftFromFrames(recipe.frames, storyOnly));
+      setDrafts(next);
       setSelected(0);
       setVoices(new Map());
+      locationFor(slug, tool);
     } catch {
       if (!controller.signal.aborted) setLoadError("레시피를 불러오지 못했습니다. 현재 대본을 계속 편집하거나 다시 시도해 주세요.");
     } finally {
@@ -103,6 +159,7 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
       abort.current = null;
     }
   }
+
   function updateDraft(update: Partial<DraftScene>) {
     const next = drafts.map((item, i) => i === selected ? { ...item, ...update } : item);
     invalidate(); setDrafts(next);
@@ -195,26 +252,55 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
   }
 
   return (
-    <main className="video-studio" style={recipeDesignStyle(design)} data-pattern={design.pattern}>
-      <header className="studio-heading">
-        <Link href="/videos" className="studio-back">← 영상 이야기</Link>
-        <div className="studio-title-row"><div><p className="studio-eyebrow">MANNA TABLE / FILM STUDIO</p><h1>한 편의 식탁 이야기.</h1><p>글을 다듬고, 목소리를 입히고, 영상으로 간직하세요.</p></div><span className="studio-badge">슬라이드 영상 저장 · 최대 4K</span></div>
+    <main ref={studio} className="video-studio" style={recipeDesignStyle(design)} data-pattern={design.pattern}>
+      <header className="studio-heading creator-heading">
+        <nav aria-label="제작실 바로가기">
+          <Link href="/videos">← 영상 홈</Link>
+          <Link href={`/videos/opening?country=${loadedRecipe.country}`} target="_blank" rel="noopener">나라별 오프닝 ↗</Link>
+          <Link href={`/videos/calendar?recipe=${loadedRecipe.slug}`} target="_blank" rel="noopener">제작 달력 ↗</Link>
+          <Link href="/shorts" target="_blank" rel="noopener">쇼츠 모음 ↗</Link>
+        </nav>
+        <div className="creator-heading-row">
+          <div><p className="studio-eyebrow">MANNA TABLE / YOUTUBE</p><h1>유튜브 제작실</h1></div>
+          <div className="creator-picker">
+            <label htmlFor="studio-recipe">레시피 선택</label>
+            <select id="studio-recipe" value={loadedRecipe.slug} disabled={locked} onChange={event => void loadRecipe(event.target.value)}>
+              {recipes.map(recipe => <option key={recipe.slug} value={recipe.slug}>{recipe.title}</option>)}
+            </select>
+            <div className="studio-help" role="status">{busy === "recipe" ? "레시피를 불러오는 중…" : "레시피를 바꾸면 작업 중인 대본과 영상이 초기화됩니다."}</div>
+          </div>
+        </div>
+        {loadError && <p className="studio-error" role="alert">{loadError}</p>}
+        <div className="creator-tools" role="group" aria-label="제작 도구">
+          {tools.map(([key, name]) => <button type="button" key={key} aria-pressed={tool === key}
+            disabled={locked} onClick={() => switchTool(key)}>{name}</button>)}
+        </div>
       </header>
-      <RecipeAiTools recipes={recipes} initialRecipe={initialRecipe.slug} password={password} onPassword={setPassword} />
+      <fieldset hidden={tool !== "shorts"} disabled={locked} className="creator-field">
+        <ShortsWorkshop key={loadedRecipe.slug} recipe={loadedRecipe} onApply={applyShorts} onDownload={downloadText} />
+      </fieldset>
+      {openedFootage && <div hidden={tool !== "footage"}>
+        <FootageEditor key={loadedRecipe.slug} recipeTitle={loadedRecipe.title} scenes={timeline}
+          active={tool === "footage"} onRenderingChange={setRenderingFootage} />
+      </div>}
+      {openedAi && <fieldset hidden={tool !== "ai"} disabled={busy === "recipe"} className="creator-field">
+        <RecipeAiTools key={loadedRecipe.slug} initialRecipe={loadedRecipe.slug} password={password} onPassword={setPassword} onWorkingChange={setAiWorking} />
+      </fieldset>}
+      <div hidden={tool !== "slides"}>
       <div className="studio-layout">
         <section className="studio-editor" aria-label="영상 대본 편집">
           <fieldset disabled={busy !== null}>
             <div className="studio-section-heading"><span>01</span><h2>이야기 준비하기</h2></div>
-            <label htmlFor="studio-recipe">레시피 선택</label>
-            <select id="studio-recipe" value={recipeSlug} onChange={(event) => setRecipeSlug(event.target.value)}>{recipes.map((recipe) => <option key={recipe.slug} value={recipe.slug}>{recipe.title}</option>)}</select>
+            <p className="studio-help">쇼츠 대본으로 시작합니다. 아래에서 더 긴 구성으로 바꿀 수 있습니다.</p>
             <label htmlFor="studio-preset">영상 구성</label>
             <select id="studio-preset" value={storyOnly ? "story" : "recipe"} onChange={(event) => setStoryOnly(event.target.value === "story")}><option value="story">식문화 이야기 · 유래, 문화, 맛</option><option value="recipe">전체 레시피 · 이야기부터 조리법까지</option></select>
-            <button className="studio-outline studio-wide" onClick={loadRecipe}>{busy === "recipe" ? "레시피 불러오는 중…" : "선택한 구성으로 대본 불러오기"}</button>
+            <button className="studio-outline studio-wide" onClick={() => {
+              invalidate(); setSelected(0); setDrafts(draftFromFrames(loadedRecipe.frames, storyOnly));
+            }}>선택한 구성으로 대본 불러오기</button>
             <p className="studio-help">불러오면 현재 대본을 교체합니다. 수정한 글은 먼저 아래에서 저장해 주세요.</p>
-            {loadError && <p className="studio-error" role="alert">{loadError}</p>}
             <div className="studio-divider" />
             <div className="studio-section-heading"><span>02</span><h2>장면과 대본 다듬기</h2><small>{drafts.length}장</small></div>
-            <div className="studio-scene-list" aria-label="편집할 장면 선택">{drafts.map((item, i) => <button key={item.id} className={selected === i ? "is-selected" : ""} aria-pressed={selected === i} onClick={() => selectScene(i)}><span>{String(i + 1).padStart(2, "0")}</span><span>{item.title}</span>{item.kind === "sources" && <small>출처</small>}</button>)}</div>
+            <div className="studio-scene-list" aria-label="편집할 장면 선택">{drafts.map((item, i) => <button key={item.id} className={selected === i ? "is-selected" : ""} aria-pressed={selected === i} onClick={() => selectScene(i)}><span>{String(i + 1).padStart(2, "0")}</span><span>{item.id.startsWith("short-") ? item.text : item.title}</span>{item.kind === "sources" && <small>출처</small>}</button>)}</div>
             {draft && <div className="studio-scene-editor">
               <label htmlFor="scene-title">장면 제목</label><input id="scene-title" maxLength={90} value={draft.title} onChange={(event) => updateDraft({ title: event.target.value })} />
               {draft.kind === "sources" ? <p className="studio-help">참고 자료는 마지막 화면에 표시됩니다. 원문 링크는 대본 파일에 함께 저장됩니다.</p> : <><label htmlFor="scene-text">화면에 보일 글 · 내레이션 대본</label><textarea id="scene-text" rows={7} maxLength={3000} value={draft.text} onChange={(event) => updateDraft({ text: event.target.value })} /><p className="studio-help">긴 글은 읽기 편한 여러 화면으로 자동 분할합니다. 표지는 제목도 함께 읽습니다.</p></>}
@@ -250,6 +336,7 @@ export default function VideoStudio({ recipes, initialRecipe }: { recipes: Recip
           </section>
           <p className="studio-footnote">대본과 생성한 음성은 현재 탭에서 작업합니다. 창을 닫기 전에 대본·영상·자막 파일을 저장해 주세요.</p>
         </div>
+      </div>
       </div>
     </main>
   );

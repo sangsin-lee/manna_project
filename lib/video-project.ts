@@ -1,3 +1,4 @@
+import type { StudioRecipe } from "./shorts-kit";
 import type { PresentationFrame } from "./presentation";
 import type { SourceLink } from "./content";
 import { splitScreenText } from "./screen-text";
@@ -38,6 +39,14 @@ export const VIDEO_QUALITIES = {
 export type VideoResolution = keyof typeof VIDEO_QUALITIES;
 export const VOICE_LEAD = 0.5;
 export const MAX_DURATION = 600;
+
+export function shortDrafts(recipe: StudioRecipe, script: string): DraftScene[] {
+  const lines = script.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+  return lines.map((text, i) => ({
+    id: "short-" + i, kind: "culture", title: recipe.title,
+    section: `쇼츠 · ${i + 1} / ${lines.length}`, text, design: recipe.frames[0]?.design,
+  }));
+}
 
 export function draftFromFrames(frames: PresentationFrame[], storyOnly: boolean): DraftScene[] {
   return frames.filter((frame) => !storyOnly || ["cover", "culture", "sources"].includes(frame.kind)).map((frame, i) => ({

@@ -1,0 +1,46 @@
+.dialog {
+  width: min(800px, 94vw);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #14231e;
+  color: #fff7e8;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop { background: #080e0ad9; }
+.dialog button { cursor: pointer; }
+.dialog :focus-visible { outline: 2px solid #ffda8c; outline-offset: -2px; }
+.top, .caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.top button, .caption a { padding-block: 10px; }
+.caption { flex-wrap: wrap; font-weight: 600; line-height: 1.5; }
+.caption a { color: #f9d595; font-size: 13px; }
+.portrait, .wide { display: block; border: none; margin-inline: auto; background: black; }
+.portrait { width: min(100%, 34dvh); aspect-ratio: 9/16; }
+.wide { width: min(100%, 104dvh); aspect-ratio: 16/9; }
+.choices { display: grid; gap: 6px; padding: 0 16px 16px; }
+.choices button {
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: #25372f;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.choices button[aria-pressed="true"] { background: #f3e9d4; color: #183529; }
+.choices b { margin-right: 6px; }
+@media (max-width: 560px) {
+  .caption { gap: 0; padding-bottom: 4px; }
+  .portrait { width: min(100%, 29dvh); }
+}

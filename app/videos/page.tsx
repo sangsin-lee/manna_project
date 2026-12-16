@@ -44,42 +44,39 @@ export default async function VideosPage() {
   const uploadsPlaylist = youtubeChannelId && `UU${youtubeChannelId.slice(2)}`;
   return (
     <main className="min-h-screen bg-[#fffdf9] text-neutral-950">
-      <section className="border-b border-stone-200 bg-[#f4efe7]">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
-          <p className="text-xs font-black tracking-[0.28em] text-[#b9480c]">
-            VIDEO ARCHIVE
-          </p>
-          <h1 className="mt-5 max-w-3xl break-keep text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            영상으로 만나는
-            <br />
-            세계의 식탁
-          </h1>
-          <p className="mt-7 max-w-2xl break-keep text-base leading-8 text-neutral-600 sm:text-lg">
-            만드는 손과 먹는 장면, 현장의 소리까지 글로 담기 어려운
-            식문화의 모습을 영상으로 기록합니다.
-          </p>
-
-          <form action="/videos/studio#ai-tools" method="get" className="mt-8 max-w-2xl">
-            <label htmlFor="film-recipe" className="block text-sm font-bold">영상으로 만들 레시피</label>
-            <select id="film-recipe" name="recipe" defaultValue={history.daily.at(-1)?.recipeSlug} className="mt-2 w-full rounded-xl border border-stone-300 bg-white p-3">
-              {recipes.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
-            </select>
-            <button type="submit" className="mt-3 rounded-full bg-[#294c34] px-5 py-3 text-sm font-bold text-white">이 레시피로 AI 영상 만들기</button>
-          </form>
-          {siteConfig.youtubeUrl ? (
-            <a
-              href={siteConfig.youtubeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-9 inline-flex rounded-full bg-neutral-950 px-6 py-3.5 text-sm font-black !text-white transition hover:bg-[#943706]"
-            >
-              유튜브 채널 열기 ↗
-            </a>
-          ) : (
-            <p className="mt-8 inline-flex rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-bold text-neutral-600">
-              식탁 이야기를 영상으로 준비하고 있어요
-            </p>
-          )}
+      <section className="border-b border-stone-200 bg-[#f5f2e9]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[1.17fr_1fr] lg:gap-16 lg:py-16">
+          <div className="min-w-0 self-center">
+            <p className="text-xs font-bold tracking-[0.23em] text-[#994721]">MANNA TABLE / YOUTUBE</p>
+            <h1 className="mt-5 break-keep text-4xl font-bold leading-tight tracking-tight text-[#213e33] sm:text-5xl">영상으로 만나는<br/>세계의 식탁</h1>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm font-bold">
+              <Link href="/shorts" className="rounded-full bg-[#294c34] px-5 py-3 !text-white">쇼츠와 레시피 보기 →</Link>
+              <a href={siteConfig.youtubeUrl} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#bdc9b0] bg-white px-5 py-3">유튜브 채널 열기 ↗</a>
+            </div>
+            <form action="/videos/studio" method="get" className="mt-8 border-t border-[#d7d7ca] pt-5">
+              <label htmlFor="film-recipe" className="text-sm font-bold">영상으로 만들 레시피</label>
+              <select id="film-recipe" name="recipe" defaultValue={history.daily.at(-1)?.recipeSlug} className="mt-2 w-full rounded-lg border border-stone-300 bg-white p-3">
+                {recipes.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
+              </select>
+              <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
+                <button name="tool" value="shorts" className="cursor-pointer rounded-lg bg-[#994721] px-4 py-3 text-white">쇼츠 대본 만들기</button>
+                <button name="tool" value="footage" className="cursor-pointer rounded-lg border border-[#bdc9b0] bg-white px-4 py-3">촬영 영상 편집</button>
+                <button name="tool" value="ai" className="cursor-pointer px-3 py-3">AI 영상 만들기</button>
+              </div>
+            </form>
+          </div>
+          <div className="flex min-w-0 flex-col gap-3">
+            <Link href="/videos/opening" className="group relative flex min-h-[235px] flex-1 items-end overflow-hidden rounded-2xl bg-stone-900">
+              <Image unoptimized fill src="/atlas/streets/compact/sweden.webp" alt="" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+              <div className="relative p-6 text-white"><p className="mb-1 text-xs font-bold text-orange-100">세로 9:16 · 가로 16:9</p>
+                <h2 className="text-2xl font-bold tracking-tight">나라별 오프닝 내려받기 →</h2></div>
+            </Link>
+            <div className="grid grid-cols-2 gap-3">
+              <Link href="/videos/studio" className="rounded-xl bg-[#213e33] p-5 !text-white"><strong>유튜브 제작실 →</strong><span className="mt-2 block text-xs leading-relaxed text-[#edeee6]">대본 · 자막 · 내레이션</span></Link>
+              <Link href="/videos/calendar" className="rounded-xl border border-[#d3d4c3] bg-[#fffef9] p-5"><strong>제작 달력 →</strong><span className="mt-2 block text-xs leading-relaxed text-stone-600">기획부터 게시까지</span></Link>
+            </div>
+          </div>
         </div>
       </section>
 

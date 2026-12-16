@@ -4,6 +4,8 @@ import { getCountry, getStoriesBySlugs } from "@/lib/content";
 import { recipeFrames } from "@/lib/presentation";
 import { getRecipeNarrative, getRecipeSources } from "@/lib/recipe-narratives";
 import PresentationPlayer from "./PresentationPlayer";
+import RecipeVideos from "./RecipeVideos";
+import { pinnedVideos } from "@/lib/youtube-recipes";
 import RecipeCard from "./RecipeCard";
 import RecipeArtwork from "./RecipeArtwork";
 import { getRecipeDesign, recipeDesignStyle } from "@/lib/recipe-design";
@@ -14,6 +16,7 @@ export default function RecipeArticle({ recipe, relatedRecipes }: { recipe: Reci
   const narrative = getRecipeNarrative(recipe);
   const sources = getRecipeSources(recipe);
   const design = getRecipeDesign(recipe);
+  const videos = pinnedVideos.filter((video) => video.recipeSlug === recipe.slug);
   return (
     <div className="recipe-editorial" style={recipeDesignStyle(design)} data-pattern={design.pattern}>
       <article>
@@ -27,7 +30,12 @@ export default function RecipeArticle({ recipe, relatedRecipes }: { recipe: Reci
                 <h1>{recipe.title}</h1>
                 <p className="recipe-cover-summary">{recipe.summary}</p>
                 <div className="recipe-place-tags"><span>{design.place}</span><span>{recipe.localTable?.season ?? "지역의 맛을 우리 집으로"}</span></div>
-                <div className="recipe-cover-actions"><PresentationPlayer key={recipe.slug} frames={recipeFrames(recipe)} title={recipe.title} /><Link className="manna-button manna-button-outline" href={`/videos/studio?recipe=${recipe.slug}`}>영상 만들기 <span>↗</span></Link><a className="manna-button manna-button-outline" href="#ingredients">재료부터 보기 <span>↗</span></a></div>
+                <div className="recipe-cover-actions">
+                  <PresentationPlayer key={recipe.slug} frames={recipeFrames(recipe)} title={recipe.title} />
+                  <Link className="manna-button manna-button-outline" href={`/videos/studio?recipe=${recipe.slug}`}>영상 만들기 <span>↗</span></Link>
+                  <RecipeVideos key={`video-${recipe.slug}`} slug={recipe.slug} initial={videos} />
+                  <a className="manna-button manna-button-outline" href="#ingredients">재료부터 보기 <span>↗</span></a>
+                </div>
                 <p className="recipe-screen-hint">유래 → 시대와 문화 → 맛과 식감 → 조리법, 한 장씩 크게 만나보세요.</p>
               </div>
               <aside className="recipe-note" aria-label="레시피 한눈에 보기">

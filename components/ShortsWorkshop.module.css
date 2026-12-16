@@ -1,0 +1,22 @@
+.workshop { display: grid; gap: 20px; grid-template-columns: 1.08fr 1fr; }
+.paper { padding: clamp(18px,2.2vw,34px); border-radius: 16px; background: #fffefa; border: 1px solid var(--dish-line); min-width: 0; }
+.title, .field > div, .time, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.title, .time { justify-content: space-between; }
+.title h2 { font-size: 22px; font-weight: 750; letter-spacing: -.045em; }
+.title a, .time button, .field button { color: var(--dish-accent); font-size: 13px; font-weight: 650; padding: 6px 0; }
+.angles { display: flex; background: var(--dish-soft); padding: 4px; border-radius: 10px; }
+.angles button { font-size: 13px; font-weight: 650; padding: 7px 13px; border-radius: 7px; }
+.angles button[aria-pressed="true"] { background: var(--dish-dark); color: white; }
+.paper p, .field span { color: var(--dish-muted); font-size: 13px; line-height: 1.65; word-break: keep-all; }
+.paper p { margin: 12px 0 0; }
+.field { margin-top: 14px; }
+.field button { margin-left: auto; }
+.field > div label { margin: 0; font-size: 14px; }
+.paper .field textarea { background: #fff; padding: 12px 15px; font: inherit; font-size: 14px; line-height: 1.65; }
+.paper .field:is([data-part="title"], [data-part="hashtags"]) textarea { min-height: 4.75rem; }
+.paper .field[data-part="description"] textarea { min-height: 12rem; }
+.paper:first-child .field textarea { font-size: 17px; line-height: 1.85; padding: 18px; background: var(--dish-paper); }
+.time { margin-top: 10px; font-size: 13px; }
+.actions { margin-top: 20px; }
+.actions button { flex: 1 1 auto; font-size: 14px; }
+@media(max-width: 860px) { .workshop { grid-template-columns: 1fr; } .paper:first-child .field textarea { font-size: 16px; padding: 12px; } }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 
 export default function GlobalError({
@@ -34,12 +35,12 @@ export default function GlobalError({
           >
             다시 시도
           </button>
-          <a
+          <Link
             href="/"
             className="rounded-full border border-stone-300 bg-white px-6 py-3.5 text-sm font-black !text-neutral-950"
           >
             메인으로
-          </a>
+          </Link>
         </div>
       </div>
     </main>

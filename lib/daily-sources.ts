@@ -1,6 +1,16 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const cioppinoSources: SourceLink[] = [
+  { label: "샌프란시스코 관광청 — 치오피노의 이주 역사와 항구의 식탁", url: "https://www.sftravel.com/article/your-guide-to-cioppino-san-franciscos-beloved-bowl-bay" },
+  { label: "피셔맨스 워프 상인회 — 어부들이 재료를 나누던 이야기", url: "https://www.fishermanswharf.org/listing/cioppinos/112/" },
+  { label: "캘리포니아주 어류야생동물국 — 2026년 던지니스 크랩 상업 조업 시작 연기", url: "https://wildlife.ca.gov/News/Archive/recreational-dungeness-crab-fishing-begins-in-most-areas-nov-7-with-trap-restrictions-commercial-season-delayed" },
+  { label: "해양수산부 — 12월의 수산물 대게류와 대구", url: "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=63988&menuSeq=971" },
+  { label: "미국 외식업협회 — 2026년 외식 전망과 세계 각지의 가정식", url: "https://restaurant.org/research-and-media/media/press-releases/national-restaurant-association-unveils-2026-culinary-forecast-smash-burgers-global-comfort" },
+  { label: "미국 FDA — 수산물 해동과 교차 오염 예방, 새우 익힘과 보관", url: "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely" },
+  { label: "미국 FoodSafety.gov — 대구와 갑각류의 익힘 기준, 남은 음식 재가열", url: "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" },
+];
+
 export const burgundyBeefSources: SourceLink[] = [
   { label: "부르고뉴 관광청 — 부르고뉴의 대표 음식과 뵈프 부르기뇽", url: "https://www.burgundy-tourism.com/discover-burgundy/gastronomy-and-regional-products/local-products-of-burgundy/" },
   { label: "부르고뉴프랑슈콩테 관광청 — 샤롤레 소고기로 끓이는 뵈프 부르기뇽", url: "https://www.bourgognefranchecomte.com/uploads/2021/01/dp-se-regaler-fr.pdf#page=19" },

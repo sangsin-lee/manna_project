@@ -1,11 +1,101 @@
 import type { Recipe } from "./content";
-import { burgundyBeefSources, genevaEscaladeSoupSources, hanoiShrimpFritterSources } from "./daily-sources";
+import { burgundyBeefSources, cioppinoSources, genevaEscaladeSoupSources, hanoiShrimpFritterSources } from "./daily-sources";
 import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources, toyamaBuriDaikonSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "san-francisco-winter-cod-cioppino",
+    "title": "샌프란시스코식 겨울 대구 치오피노",
+    "country": "usa",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "토마토를 먼저 졸여 단맛을 끌어낸 뒤 게살과 두툼한 대구, 새우를 차례로 넣습니다. 국물에 살짝 담근 사워도우 한쪽에 하얀 대구살과 잘게 풀어진 게살을 올려 드세요.",
+    "culturalNote": "샌프란시스코 부둣가에서 어부들이 그날 잡은 해산물을 모아 끓이던 스튜에서 아이디어를 얻었습니다. 현지에서 즐겨 쓰는 던지니스 크랩 대신 익힌 붉은대게살을 쓰고, 겨울 대구와 손질 새우를 더한 가정용 치오피노입니다.",
+    "localTable": {
+      "region": "미국 · 샌프란시스코",
+      "ingredient": "피셔맨스 워프의 던지니스 크랩 · 한국 식탁의 대구와 붉은대게살",
+      "season": "샌프란시스코의 겨울 게 요리와 한국의 12월 대구",
+      "note": "샌프란시스코에서는 보통 늦가을부터 겨울까지 게를 넣은 치오피노를 즐깁니다. 다만 2026년에는 고래 보호를 위해 이 해역의 상업 조업 시작이 빨라야 2027년 1월 1일로 미뤄졌습니다. 한국에서는 해양수산부가 12월 수산물로 소개한 대구와 대게류를 골랐어요. 냉동 대구살과 게살 통조림은 생물 철이 지나도 활용할 수 있습니다."
+    },
+    "cookingTime": 35,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "SAN FRANCISCO / CIOPPINO",
+    "visualCaption": "토마토의 붉은빛과 대구살의 상아빛, 샌프란시스코만 부두에 이는 물결을 그린 표지",
+    "keywords": [
+      "치오피노",
+      "대구살",
+      "해산물스튜",
+      "샌프란시스코",
+      "토마토",
+      "붉은대게",
+      "새우",
+      "cioppino"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "해산물과 빵",
+        "items": [
+          "뼈와 껍질을 제거한 대구살 1팩 → 두께 약 2cm인 살 260g",
+          "냉동 생새우살 1봉 → 해동해 물기를 뺀 중간 크기 새우 120g",
+          "바로 먹을 수 있는 붉은대게살 통조림 1캔 → 국물을 뺀 게살 80g",
+          "사워도우 빵 1개 → 도톰한 4조각(약 180g)"
+        ]
+      },
+      {
+        "title": "토마토 국물과 양념",
+        "items": [
+          "껍질 벗긴 홀토마토 400g 1캔 → 국물까지 전량, 물 200mL",
+          "양파 1개 → 100g, 마늘 1통 → 4쪽, 생파슬리 1팩 → 5g",
+          "올리브유 1병 → 1½큰술(약 22mL), 건고추 1봉 → 작은 것 1개",
+          "소금 1통 → 최대 ¼작은술(약 1g), 후추 1통 → 두 꼬집"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "빵을 굽고 채소 손질하기",
+        "description": "양파는 잘게 썰고 마늘은 얇게 저미세요. 씻은 파슬리는 다지고 건고추는 반으로 부숩니다. 넓은 냄비에 올리브유 ½큰술을 두르고 빵을 중불에서 앞뒤로 1분씩 구워 접시에 덜어 두세요."
+      },
+      {
+        "title": "토마토가 걸쭉해질 때까지 볶기",
+        "description": "같은 냄비에 남은 기름 1큰술을 두르고 중불에 양파를 4분 볶습니다. 마늘과 건고추를 넣고 30초 뒤 홀토마토를 국물째 부으세요. 주걱으로 으깨며 6~8분 졸입니다. 바닥을 긁었을 때 길이 잠깐 보이면 충분합니다."
+      },
+      {
+        "title": "게살로 국물 맛 내기",
+        "description": "물 200mL를 붓고 바닥을 훑어 토마토를 풀어 주세요. 물기를 뺀 게살에서 껍데기 조각을 골라내고 냄비에 넣어 중불로 3분 끓입니다. 그동안 생선용 도마에서 대구의 잔가시를 확인하고 4cm 폭으로 썰어 물기를 닦으세요."
+      },
+      {
+        "title": "대구와 새우를 시간차로 익히기",
+        "description": "국물이 보글거리면 대구를 한 겹으로 놓고 중약불에서 뚜껑을 덮어 3분 익힙니다. 사이사이에 해동한 새우를 넣고 뚜껑을 덮어 3~4분 더 익히세요. 가장 두꺼운 대구 중심이 63°C 이상이고 새우 속까지 진주빛으로 불투명하고 단단해졌는지 확인합니다. 덜 익었다면 1분씩 더 익히세요.",
+        "tip": "대구를 뒤집는 대신 냄비 가장자리에서 국물을 떠서 위에 끼얹으면 살이 덜 부서집니다."
+      },
+      {
+        "title": "빵 가장자리에 국물 적시기",
+        "description": "국물을 맛보고 소금을 조금씩 넣어 간을 맞춘 뒤 후추와 파슬리를 뿌립니다. 깊은 그릇 두 개에 넓은 국자로 대구와 새우부터 나누고 국물을 부으세요. 구운 빵은 먹기 직전에 한쪽 끝만 살짝 적십니다."
+      }
+    ],
+    "substitutions": [
+      "두꺼운 대구살 대신 같은 두께의 명태 순살 260g을 써도 됩니다. 가장 두꺼운 곳의 중심온도를 확인하세요.",
+      "게살이 없으면 생새우살을 총 200g으로 늘려 대구를 넣은 뒤에 모두 넣으세요. 사워도우는 바게트로, 생파슬리는 건파슬리 1작은술로 바꿀 수 있습니다."
+    ],
+    "tips": [
+      "냉동 수산물은 포장의 해동 안내에 따라 전날 냉장실로 옮기세요. 35분은 해동을 마친 재료 기준입니다. 생해산물에 닿은 손과 칼, 도마는 잘 씻고 빵과 익힌 음식은 깨끗한 도구로 다루세요.",
+      "남은 스튜는 얕은 용기에 나눠 2시간 안에 냉장하고 다시 먹을 때는 속까지 74°C 이상으로 데우세요."
+    ],
+    "publishedAt": "2026-12-16",
+    "relatedStorySlugs": [],
+    "sources": cioppinoSources,
+    "palette": {
+      "from": "#ffedcf",
+      "mid": "#ee9560",
+      "to": "#bb4936",
+      "ink": "#273a4a"
+    }
+  },
   {
     "slug": "burgundy-beef-bourguignon",
     "title": "겨울 당근을 넣은 뵈프 부르기뇽",

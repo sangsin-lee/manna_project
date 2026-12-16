@@ -2592,6 +2592,51 @@
         "냄비 하나로 조리",
         "약불에 푹 익히는 시간 포함"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "recipeSlug": "san-francisco-winter-cod-cioppino",
+      "title": "샌프란시스코식 겨울 대구 치오피노",
+      "canonicalDish": "치오피노",
+      "aliases": [
+        "초피노",
+        "치오피노 해산물 스튜",
+        "샌프란시스코 해산물 스튜",
+        "샌프란시스코식 토마토 해물 스튜",
+        "cioppino",
+        "San Francisco cioppino",
+        "Fisherman's Wharf seafood stew"
+      ],
+      "keyIngredients": [
+        "대구살",
+        "생새우살",
+        "붉은대게살",
+        "토마토 통조림",
+        "양파",
+        "마늘",
+        "사워도우 빵"
+      ],
+      "method": "마늘과 양파에 으깬 토마토를 넣고 먼저 졸인다. 물과 익힌 게살을 넣어 국물을 내고 두툼한 대구에 이어 새우를 시차를 두고 익혀 구운 빵과 낸다.",
+      "selectionReason": "겨울 대구의 흰 살이 붉은 토마토 국물 속에서 큼직하게 갈라집니다. 게살과 새우의 단맛이 밴 국물에 바삭하게 구운 빵을 찍어 먹으면 한 그릇으로 든든해요.",
+      "videoIdea": "빨간 국물에 국자를 넣고 대구 한 덩이와 새우를 같이 건져 올리세요. 숟가락으로 대구를 살짝 갈라 흰 결을 보여 준 다음, 빵 끝이 국물을 빨아들이는 모습을 가까이서 담습니다.",
+      "duplicateReview": "메콩풍 깐쭈아는 무와 파인애플로 낸 국물에 대구를 익히고 라임을 넣는다. 바지락 차우더는 조개 국물과 감자, 우유가 중심이고 에투페는 밀가루와 버터로 루를 만든다. 치오피노는 으깬 토마토를 졸인 뒤 게살과 생선, 새우를 한 냄비에서 순서대로 익혀 빵과 먹는다.",
+      "research": {
+        "checkedAt": "2026-12-16",
+        "seasonalNote": "샌프란시스코의 늦가을·겨울 별미인 던지니스 크랩은 2026년 해당 해역의 상업 조업 시작이 2027년 1월 1일 이후로 연기됐다. 한국 해양수산부가 12월 수산물로 소개한 대구와 대게류를 활용한다. 미국 외식업협회의 2026년 전망에서 지역 재료와 세계 가정식을 접목하는 흐름을 참고했다.",
+        "sources": [
+          "https://www.sftravel.com/article/your-guide-to-cioppino-san-franciscos-beloved-bowl-bay",
+          "https://www.fishermanswharf.org/listing/cioppinos/112/",
+          "https://wildlife.ca.gov/News/Archive/recreational-dungeness-crab-fishing-begins-in-most-areas-nov-7-with-trap-restrictions-commercial-season-delayed",
+          "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&docSeq=63988&menuSeq=971",
+          "https://restaurant.org/research-and-media/media/press-releases/national-restaurant-association-unveils-2026-culinary-forecast-smash-burgers-global-comfort",
+          "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+        ]
+      },
+      "preparationLabels": [
+        "냄비 하나로 끓이기",
+        "냉동 해산물 해동 시간 별도"
+      ]
     }
   ]
 }

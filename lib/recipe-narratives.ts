@@ -1,5 +1,5 @@
 import type { Recipe, SourceLink } from "./content";
-import { burgundyBeefSources, hanoiShrimpFritterSources } from "./daily-sources";
+import { burgundyBeefSources, cioppinoSources, hanoiShrimpFritterSources } from "./daily-sources";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
 import { genevaEscaladeSoupSources, toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
@@ -55,6 +55,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "san-francisco-winter-cod-cioppino": narrative(
+    ["제노바에서 샌프란시스코로 건너간 생선 수프", "샌프란시스코 관광청은 치오피노의 뿌리를 19세기 말 노스비치에서 일하던 이탈리아 제노바 출신 어부들에게서 찾습니다. 그날 잡고 남은 해산물로 저녁을 끓이니 냄비에 들어가는 생선은 날마다 달라졌겠지요."],
+    ["빈손으로 돌아온 어부의 냄비", "부둣가에는 빈손으로 돌아온 동료를 위해 이웃 배에서 생선 한 마리, 게 한 마리씩 보탰다는 이야기가 전합니다. 이름도 조금씩 보탠다는 영어 표현에서 왔다는 설과 제노바의 생선 수프 ‘추핀’에서 왔다는 설이 있어요. 오늘날 피셔맨스 워프에서는 이 스튜에 따뜻한 사워도우를 곁들입니다."],
+    ["빵 끝으로 건져 먹는 게살", "먼저 졸인 토마토에는 새콤한 맛이 남고 잘게 풀어진 게살이 국물에 단맛을 보탭니다. 숟가락을 대면 대구는 넓은 결을 따라 갈라지고 새우는 탱글하게 씹혀요. 빵 한쪽만 담그면 촉촉한 속과 바삭한 가장자리를 한입에 맛볼 수 있습니다."],
+    cioppinoSources,
+  ),
   "burgundy-beef-bourguignon": narrative(
     ["목초지와 포도밭이 만나는 냄비", "프랑스 부르고뉴에는 샤롤레 소를 키우는 목초지와 와인을 빚는 포도밭이 있습니다. 두 곳의 먹거리를 한 냄비에 담은 요리가 뵈프 부르기뇽입니다. 큼직하게 썬 소고기의 겉을 갈색으로 구운 뒤 레드와인을 부어 고기 결이 풀릴 때까지 천천히 익힙니다."],
     ["농가의 잔칫상에서 가족의 식탁으로", "예전 부르고뉴 농가에서는 잔칫날 이 스튜를 끓였다고 합니다. 오늘날에는 가족이 함께 먹는 일상 식탁에도 오릅니다. 2026년 입소스 조사에서 프랑스 사람들이 해외에서 프랑스를 가장 잘 대표하는 요리로 꼽은 음식도 뵈프 부르기뇽이었습니다."],

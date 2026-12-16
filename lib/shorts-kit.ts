@@ -9,6 +9,10 @@ export type ShortsAngle = "tip" | "story";
 // Keep the question and its answer together. Some recipes only have shopping,
 // safety or filming notes, so their cooking cue comes from the method instead.
 const closeUps: Record<string, [question: string, answer: string]> = {
+  "san-francisco-winter-cod-cioppino": [
+    "치오피노 속 대구살, 왜 자꾸 부서질까요?",
+    "먼저 토마토를 으깨고 충분히 졸여요. 국물을 만든 뒤 두툼한 대구를 한 겹으로 놓고, 뒤집지 말고 가장자리의 국물을 끼얹어 보세요. 가장 두꺼운 곳이 63도 이상으로 익으면 넓은 국자로 떠냅니다.",
+  ],
   "burgundy-beef-bourguignon": [
     "소고기를 구운 냄비, 바로 닦으시나요?",
     "바닥에 눌어붙은 갈색 자국이 소스 맛을 냅니다. 검게 타기 시작하면 불을 낮추세요. 양파와 마늘을 볶고 고기와 밀가루를 더한 뒤, 잠시 불을 끄고 와인을 부어 나무주걱으로 바닥을 긁어 주세요.",
@@ -57,6 +61,7 @@ const closeUps: Record<string, [question: string, answer: string]> = {
 };
 
 const storyHooks: Record<string, [question: string, story: string]> = {
+  "san-francisco-winter-cod-cioppino": ["빈손으로 돌아온 어부의 냄비에는 뭐가 담겼을까요?", "샌프란시스코 부둣가에는 이웃 배에서 생선과 게를 조금씩 보태 줬다는 이야기가 전합니다. 오늘은 그 항구의 해산물 스튜에 겨울 대구와 붉은대게살을 넣고 구운 빵을 곁들였어요."],
   "burgundy-beef-bourguignon": ["목초지와 포도밭을 한 냄비에 담으면?", "프랑스 부르고뉴에는 샤롤레 소를 키우는 목초지와 와인을 빚는 포도밭이 있어요. 그 둘을 잇는 요리가 소고기를 레드와인에 푹 익히는 뵈프 부르기뇽입니다. 예전에는 농가의 잔칫상에 오르던 스튜가 오늘날엔 가족이 함께 먹는 일상식이 됐죠."],
   "japanese-beef-bean-sprout-stir-fry": ["이자카야의 작은 접시가 집밥이 되면?", "일본 이자카야에서는 하루 일을 마치고 모여 여러 요리를 조금씩 주문해 나눠 먹습니다. 그 작은 접시에서 아이디어를 얻어 차돌박이와 숙주를 간장에 볶는 집밥으로 풀어냈어요."],
   "mala-tteokbokki": ["익숙한 분식에 얼얼한 끝맛을 더하면?", "고추장 떡볶이의 떡과 어묵은 그대로 씁니다. 여기에 마라소스를 풀고 알배추와 대파를 더해 집에서 끓이는 마라떡볶이예요. 부드러운 떡 사이로 배추가 아삭하게 씹혀요."],

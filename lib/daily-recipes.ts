@@ -1,11 +1,106 @@
 import type { Recipe } from "./content";
-import { burgundyBeefSources, cioppinoSources, genevaEscaladeSoupSources, hanoiShrimpFritterSources } from "./daily-sources";
+import { burgundyBeefSources, cioppinoSources, genevaEscaladeSoupSources, hanoiShrimpFritterSources, jiaoziSources } from "./daily-sources";
 import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources, toyamaBuriDaikonSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "shandong-winter-cabbage-jiaozi",
+    "title": "산둥식 배추 돼지고기 물만두",
+    "country": "china",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "배추의 하얀 줄기를 잘게 썰어 살짝 절인 뒤 돼지고기에 섞어 보세요. 반달 모양으로 빚어 삶은 만두에 생강채를 한두 가닥 얹으면 달큰한 배추 맛이 더 또렷해집니다.",
+    "culturalNote": "산둥 중부에서는 동지에 서리 맞은 배추와 돼지고기를 소로 넣어 만두를 빚습니다. 그 겨울 식탁에서 아이디어를 얻어 국내산 생배추와 시판 만두피로 만드는 가정용 물만두입니다.",
+    "localTable": {
+      "region": "중국 · 산둥성",
+      "ingredient": "산둥성 자오저우 배추와 우리 집 생배추",
+      "season": "산둥의 11월 배추 수확과 12월 동지 만두",
+      "note": "산둥성의 지리적 표시 농산물인 자오저우 배추는 11월 하순이면 수확이 한창입니다. 한국의 12월 중순은 가을배추 수확 막바지예요. 남부의 겨울배추는 보통 12월 하순부터 3월 중순까지 거두고 저장해 두었다가 봄에도 출하합니다. 장을 볼 때는 흰 줄기가 단단한 생배추를 고르세요."
+    },
+    "cookingTime": 55,
+    "servings": 2,
+    "difficulty": "보통",
+    "visualLabel": "SHANDONG / JIAOZI",
+    "visualCaption": "만두피의 상아빛과 배추 속잎의 노랑, 산둥 밀밭에서 떠올린 낟알 무늬",
+    "keywords": [
+      "물만두",
+      "배추만두",
+      "돼지고기",
+      "산둥요리",
+      "동지",
+      "자오쯔",
+      "수이자오",
+      "jiaozi"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "물만두 24개",
+        "items": [
+          "물만두용 원형 만두피 1봉 → 지름 9~10cm짜리 24장",
+          "생배추 ¼포기 또는 알배추 1통 → 잎과 흰 줄기 합쳐 200g",
+          "돼지고기 다짐육 1팩 → 지방이 약간 섞인 고기 180g",
+          "대파 1대 → 흰 부분 20g, 생강 1쪽 → 다질 것 5g과 채 썰 것 5g"
+        ]
+      },
+      {
+        "title": "만두소 양념과 생강 초간장",
+        "items": [
+          "고운 소금 1봉 → 배추 절임용 ½작은술(약 3g)",
+          "진간장 1병 → 만두소에 2작은술(10mL), 초간장에 1큰술(15mL)",
+          "참기름 1병 → 1작은술(5mL), 후추 1통 → 두 꼬집",
+          "쌀식초 1병 → 1큰술(15mL)",
+          "물 → 초간장에 1큰술(15mL), 피에 바를 물 2큰술(30mL), 삶을 물 2.5L"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "배추를 잘게 썰어 10분 절이기",
+        "description": "생배추를 한 잎씩 씻어 물기를 털고 흰 줄기는 3~4mm 크기로, 잎은 그보다 조금 굵게 썹니다. 소금 ½작은술을 골고루 섞어 10분 두세요."
+      },
+      {
+        "title": "생강을 두 가지로 썰기",
+        "description": "배추가 절여지는 동안 대파를 잘게 다집니다. 씻어 껍질을 벗긴 생강은 반은 다지고 반은 가늘게 채 써세요. 생강채에 간장과 쌀식초, 물을 1큰술씩 섞어 두 종지에 나눠 둡니다. 절여 둔 배추는 한 줌씩 쥐어 물이 뚝뚝 떨어지지 않을 만큼 짭니다."
+      },
+      {
+        "title": "고기에 끈기가 생기면 배추 섞기",
+        "description": "차가운 돼지고기에 다진 대파와 생강, 간장 2작은술, 참기름 1작은술과 후추를 넣습니다. 젓가락으로 한 방향으로 저어 고기가 한 덩이로 뭉치면 짜 둔 배추를 가볍게 섞으세요. 소를 네 등분하고 쓸 몫만 꺼내 나머지는 냉장합니다."
+      },
+      {
+        "title": "여섯 알씩 반달 모양으로 빚기",
+        "description": "소 한 몫을 여섯 등분해 피 한 장에 하나씩 올립니다. 가장자리에 물을 살짝 바르고 반으로 접어 공기를 빼며 가운데부터 양 끝까지 눌러 붙이세요. 총 24개를 빚어 서로 닿지 않게 쟁반에 놓고 덮어 냉장합니다.",
+        "tip": "주름을 넣고 싶다면 앞쪽 피만 두세 번 접어 뒤쪽에 눌러 붙이세요. 쓰지 않는 피는 마르지 않게 덮어 둡니다."
+      },
+      {
+        "title": "열두 알씩 삶아 소까지 익히기",
+        "description": "넓고 깊은 냄비에 물 2.5L를 끓여 만두 12개를 넣고 바닥을 살살 저어 주세요. 다시 끓으면 중불에서 약 7분 삶습니다. 매번 가장 큰 만두의 고기소 한가운데를 온도계로 재서 75°C 이상으로 1분 이상 익히세요. 떠올라도 속이 덜 익었으면 더 삶습니다."
+      },
+      {
+        "title": "건져서 생강 초간장 곁들이기",
+        "description": "깨끗한 뜰채로 건져 물을 빼고 넓은 접시 두 개에 여섯 알씩 펼쳐 담으세요. 먼저 익힌 만두를 뜨거울 때 나누고, 남은 열두 알도 같은 방법으로 삶아 냅니다. 초간장에 만두 끝을 찍고 생강채를 얹어 드세요."
+      }
+    ],
+    "substitutions": [
+      "배추 대신 양배추 180g을 잘게 썰어 같은 방법으로 절여 짜면 조금 더 아삭합니다.",
+      "대파 대신 쪽파 20g을 다져 넣어도 좋아요. 쌀식초 대신 일반 양조식초를 같은 양 쓰고, 진한 식초라면 조금씩 넣어 맛을 봅니다."
+    ],
+    "tips": [
+      "55분은 바로 쓸 수 있는 만두피 기준입니다. 냉동 만두피는 포장지의 해동 방법을 따르세요. 생배추를 쓰면 소금 양을 조절하기 쉽습니다.",
+      "생고기와 닿은 손은 비누로 씻고 도구와 작업대도 깨끗이 세척하세요. 만두를 빚을 때 쓴 물은 버리고 익힌 만두는 새 접시에 담으세요."
+    ],
+    "publishedAt": "2026-12-17",
+    "relatedStorySlugs": [],
+    "sources": jiaoziSources,
+    "palette": {
+      "from": "#fff0cf",
+      "mid": "#f0c558",
+      "to": "#a33b50",
+      "ink": "#39253a"
+    }
+  },
   {
     "slug": "san-francisco-winter-cod-cioppino",
     "title": "샌프란시스코식 겨울 대구 치오피노",

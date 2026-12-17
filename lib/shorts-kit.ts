@@ -9,6 +9,10 @@ export type ShortsAngle = "tip" | "story";
 // Keep the question and its answer together. Some recipes only have shopping,
 // safety or filming notes, so their cooking cue comes from the method instead.
 const closeUps: Record<string, [question: string, answer: string]> = {
+  "shandong-winter-cabbage-jiaozi": [
+    "배추만두를 빚다 보면 왜 자꾸 피가 젖을까요?",
+    "잘게 썬 배추를 소금에 십 분만 절여 보세요. 한 줌씩 쥐어 물이 뚝뚝 떨어지지 않을 때까지 짜요. 돼지고기는 먼저 한 방향으로 저어 끈기를 내고, 배추는 마지막에 섞어야 만두를 빚기 편해요.",
+  ],
   "san-francisco-winter-cod-cioppino": [
     "치오피노 속 대구살, 왜 자꾸 부서질까요?",
     "먼저 토마토를 으깨고 충분히 졸여요. 국물을 만든 뒤 두툼한 대구를 한 겹으로 놓고, 뒤집지 말고 가장자리의 국물을 끼얹어 보세요. 가장 두꺼운 곳이 63도 이상으로 익으면 넓은 국자로 떠냅니다.",
@@ -61,6 +65,7 @@ const closeUps: Record<string, [question: string, answer: string]> = {
 };
 
 const storyHooks: Record<string, [question: string, story: string]> = {
+  "shandong-winter-cabbage-jiaozi": ["산둥에서 동지 만두를 반으로 가르면 뭐가 나올까요?", "산둥 북부에선 부추와 달걀, 자오둥 어촌에선 삼치와 삼겹살을 넣기도 해요. 오늘은 산둥 중부의 밥상을 따라 달큰한 배추와 돼지고기를 넣고 반달 모양으로 빚었습니다."],
   "san-francisco-winter-cod-cioppino": ["빈손으로 돌아온 어부의 냄비에는 뭐가 담겼을까요?", "샌프란시스코 부둣가에는 이웃 배에서 생선과 게를 조금씩 보태 줬다는 이야기가 전합니다. 오늘은 그 항구의 해산물 스튜에 겨울 대구와 붉은대게살을 넣고 구운 빵을 곁들였어요."],
   "burgundy-beef-bourguignon": ["목초지와 포도밭을 한 냄비에 담으면?", "프랑스 부르고뉴에는 샤롤레 소를 키우는 목초지와 와인을 빚는 포도밭이 있어요. 그 둘을 잇는 요리가 소고기를 레드와인에 푹 익히는 뵈프 부르기뇽입니다. 예전에는 농가의 잔칫상에 오르던 스튜가 오늘날엔 가족이 함께 먹는 일상식이 됐죠."],
   "japanese-beef-bean-sprout-stir-fry": ["이자카야의 작은 접시가 집밥이 되면?", "일본 이자카야에서는 하루 일을 마치고 모여 여러 요리를 조금씩 주문해 나눠 먹습니다. 그 작은 접시에서 아이디어를 얻어 차돌박이와 숙주를 간장에 볶는 집밥으로 풀어냈어요."],

@@ -1,5 +1,5 @@
 import type { Recipe, SourceLink } from "./content";
-import { burgundyBeefSources, cioppinoSources, hanoiShrimpFritterSources } from "./daily-sources";
+import { burgundyBeefSources, cioppinoSources, hanoiShrimpFritterSources, jiaoziSources } from "./daily-sources";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
 import { genevaEscaladeSoupSources, toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
@@ -55,6 +55,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "shandong-winter-cabbage-jiaozi": narrative(
+    ["당나라 무덤에서 나온 만두 한 그릇", "1960년대에 중국 투루판의 당나라 무덤을 발굴하던 사람들이 나무 그릇 하나를 발견했습니다. 그 안에는 오늘날 우리가 빚는 만두와 모양이 비슷한 음식이 담겨 있었어요. 당시 만두의 생김새를 짐작할 수 있지만, 그 안에 오늘과 같은 배추소를 넣었는지는 알 수 없습니다."],
+    ["같은 산둥에서도 동지 만두는 제각각", "산둥 중부에서는 서리 맞아 달큰해진 배추를 돼지고기와 섞어 동지 만두를 빚습니다. 북부에서는 부추와 달걀을, 자오둥의 어촌에서는 잘게 다진 삼치와 삼겹살을 넣기도 해요. 만두 하나를 갈라 보면 그 집 가까이에 밭이 있었는지, 바다가 있었는지 상상하게 됩니다."],
+    ["주름부터 한입, 다음엔 생강채와 함께", "두 겹으로 접힌 가장자리는 쫀득하고 얇은 가운데는 부드럽게 터집니다. 배추 줄기가 사각거리며 돼지고기의 고소한 육즙에 단맛을 보태요. 두 번째 만두에 가느다란 생강채를 얹으면 알싸한 향과 식초의 산미가 입안에 남습니다."],
+    jiaoziSources,
+  ),
   "san-francisco-winter-cod-cioppino": narrative(
     ["제노바에서 샌프란시스코로 건너간 생선 수프", "샌프란시스코 관광청은 치오피노의 뿌리를 19세기 말 노스비치에서 일하던 이탈리아 제노바 출신 어부들에게서 찾습니다. 그날 잡고 남은 해산물로 저녁을 끓이니 냄비에 들어가는 생선은 날마다 달라졌겠지요."],
     ["빈손으로 돌아온 어부의 냄비", "부둣가에는 빈손으로 돌아온 동료를 위해 이웃 배에서 생선 한 마리, 게 한 마리씩 보탰다는 이야기가 전합니다. 이름도 조금씩 보탠다는 영어 표현에서 왔다는 설과 제노바의 생선 수프 ‘추핀’에서 왔다는 설이 있어요. 오늘날 피셔맨스 워프에서는 이 스튜에 따뜻한 사워도우를 곁들입니다."],

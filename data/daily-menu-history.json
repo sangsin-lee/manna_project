@@ -2637,6 +2637,52 @@
         "냄비 하나로 끓이기",
         "냉동 해산물 해동 시간 별도"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "recipeSlug": "shandong-winter-cabbage-jiaozi",
+      "title": "산둥식 배추 돼지고기 물만두",
+      "canonicalDish": "배추 돼지고기 수이자오",
+      "aliases": [
+        "산둥 물만두",
+        "배추고기만두",
+        "돼지고기 배추 교자",
+        "배추 자오쯔",
+        "바이차이 주러우 수이자오",
+        "白菜猪肉水饺",
+        "猪肉白菜饺子",
+        "pork and napa cabbage jiaozi",
+        "Shandong cabbage and pork dumplings"
+      ],
+      "keyIngredients": [
+        "생배추",
+        "돼지고기 다짐육",
+        "원형 만두피",
+        "대파",
+        "생강",
+        "쌀식초"
+      ],
+      "method": "잘게 썬 배추를 짧게 절여 짠 뒤 끈기 있게 저은 돼지고기에 섞는다. 둥근 피로 반달 모양을 빚어 물에 삶고 건져 생강 초간장을 곁들인다.",
+      "selectionReason": "동지를 앞두고 달큰한 배추를 만두소에 듬뿍 넣었어요. 도톰하게 주름 잡힌 피와 촉촉한 돼지고기가 어우러져 한 사람 앞에 열두 알이면 든든합니다.",
+      "videoIdea": "잘게 썬 배추를 짜면서 물이 떨어지는 소리를 담고, 만두피 한쪽에만 주름을 잡는 손을 가까이서 찍으세요. 익힌 만두를 반으로 갈라 노란 배추와 고기 사이에 맺힌 육즙을 보여 주세요.",
+      "duplicateReview": "양저우 사자머리 완자 배추탕은 고기 완자를 배추와 국물에 끓이고 디트마르셴 양배추말이는 잎으로 고기소를 감싼다. 슈바벤 마울타셴은 달걀 반죽을 넓게 밀어 네모로 잘라 육수에 낸다. 이번 물만두는 물기를 짠 배추를 고기소에 섞어 둥근 피에 한 알씩 빚고 삶아 건진다.",
+      "research": {
+        "checkedAt": "2026-12-17",
+        "seasonalNote": "산둥 중부의 동지 만두와 11월 하순에 거두는 산둥성 자오저우 배추를 함께 소개한다. 국내 12월 중순은 가을배추 수확 막바지로, 겨울배추는 보통 12월 하순부터 수확한다. 핀터레스트 2026 전망에서 양배추류와 만두를 함께 다룬 점을 참고했다. 특정 지역 음식의 국내 유행을 뜻하지 않는다.",
+        "sources": [
+          "https://www.sdxc.gov.cn/sy/xcdt/202512/t20251221_17204914.htm",
+          "https://nyncw.sh.gov.cn/xyyw/20251205/d34bf03b0abc498d86cfa67dabe59961.html",
+          "https://mzj.sh.gov.cn/lnb-wsws/20240219/0fabcb012d7f420d97c6368fe1a6014d.html",
+          "https://www.mafra.go.kr/bbs/mafra/68/244519/download.do#page=4",
+          "https://uhs.berkeley.edu/sites/default/files/student_recipe-pork_and_cabbage_dumplings.pdf#page=2",
+          "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs400&menu_grp=MENU_NEW02&menu_no=4418&ntctxt_no=1068747",
+          "https://business.pinterest.com/nb/pdf/pinterest-predicts/2026-trend-report/#page=6"
+        ]
+      },
+      "preparationLabels": [
+        "시판 만두피로 24개",
+        "냉동 만두피 해동 시간 별도"
+      ]
     }
   ]
 }

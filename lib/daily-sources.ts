@@ -1,6 +1,16 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const jiaoziSources: SourceLink[] = [
+  { label: "산둥선전망 — 산둥 중부의 배추 돼지고기 만두와 동지 풍습", url: "https://www.sdxc.gov.cn/sy/xcdt/202512/t20251221_17204914.htm" },
+  { label: "상하이시 농업농촌위원회 — 산둥 자오저우 배추의 수확기와 지리적 표시", url: "https://nyncw.sh.gov.cn/xyyw/20251205/d34bf03b0abc498d86cfa67dabe59961.html" },
+  { label: "상하이시 민정국 — 투루판 당나라 무덤에서 나온 만두와 중국 북부의 명절 음식", url: "https://mzj.sh.gov.cn/lnb-wsws/20240219/0fabcb012d7f420d97c6368fe1a6014d.html" },
+  { label: "농림축산식품부 — 국내 가을배추와 겨울배추 수확·저장 시기 (4쪽)", url: "https://www.mafra.go.kr/bbs/mafra/68/244519/download.do#page=4" },
+  { label: "UC 버클리 보건서비스 — 배추 물기 빼기와 물만두 빚고 삶는 법", url: "https://uhs.berkeley.edu/sites/default/files/student_recipe-pork_and_cabbage_dumplings.pdf#page=2" },
+  { label: "식품의약품안전처 식품안전나라 — 다진 고기의 중심온도와 위생 관리", url: "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs400&menu_grp=MENU_NEW02&menu_no=4418&ntctxt_no=1068747" },
+  { label: "핀터레스트 2026 트렌드 보고서 — 배추·양배추를 활용한 요리와 만두", url: "https://business.pinterest.com/nb/pdf/pinterest-predicts/2026-trend-report/#page=6" },
+];
+
 export const cioppinoSources: SourceLink[] = [
   { label: "샌프란시스코 관광청 — 치오피노의 이주 역사와 항구의 식탁", url: "https://www.sftravel.com/article/your-guide-to-cioppino-san-franciscos-beloved-bowl-bay" },
   { label: "피셔맨스 워프 상인회 — 어부들이 재료를 나누던 이야기", url: "https://www.fishermanswharf.org/listing/cioppinos/112/" },

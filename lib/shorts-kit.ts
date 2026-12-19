@@ -9,6 +9,10 @@ export type ShortsAngle = "tip" | "story";
 // Keep the question and its answer together. Some recipes only have shopping,
 // safety or filming notes, so their cooking cue comes from the method instead.
 const closeUps: Record<string, [question: string, answer: string]> = {
+  "kagawa-winter-shippoku-udon": [
+    "우동 국물을 한입 가득 맛보려면 뭘 먼저 넣을까요?",
+    "무와 당근을 넣을 때 길쭉하게 썬 유부도 같이 넣어 보세요. 채소의 단맛이 멸치 국물에 우러나는 동안 유부가 그 맛을 쏙 빨아들여요. 따로 데운 면에 건더기째 붓고 유부로 면을 감싸 드세요.",
+  ],
   "shandong-winter-cabbage-jiaozi": [
     "배추만두를 빚다 보면 왜 자꾸 피가 젖을까요?",
     "잘게 썬 배추를 소금에 십 분만 절여 보세요. 한 줌씩 쥐어 물이 뚝뚝 떨어지지 않을 때까지 짜요. 돼지고기는 먼저 한 방향으로 저어 끈기를 내고, 배추는 마지막에 섞어야 만두를 빚기 편해요.",
@@ -65,6 +69,10 @@ const closeUps: Record<string, [question: string, answer: string]> = {
 };
 
 const storyHooks: Record<string, [question: string, story: string]> = {
+  "kagawa-winter-shippoku-udon": [
+    "사누키에서는 한 해의 마지막 날에 어떤 면을 먹을까요?",
+    "가가와현에는 해를 넘기며 메밀국수 대신 싯포쿠 우동을 먹는 집도 있어요. 겨울 손님이 오면 내던 음식이기도 합니다. 무와 당근, 유부를 푸짐하게 끓여서 따끈한 우동 위에 한 국자씩 얹어요.",
+  ],
   "shandong-winter-cabbage-jiaozi": ["산둥에서 동지 만두를 반으로 가르면 뭐가 나올까요?", "산둥 북부에선 부추와 달걀, 자오둥 어촌에선 삼치와 삼겹살을 넣기도 해요. 오늘은 산둥 중부의 밥상을 따라 달큰한 배추와 돼지고기를 넣고 반달 모양으로 빚었습니다."],
   "san-francisco-winter-cod-cioppino": ["빈손으로 돌아온 어부의 냄비에는 뭐가 담겼을까요?", "샌프란시스코 부둣가에는 이웃 배에서 생선과 게를 조금씩 보태 줬다는 이야기가 전합니다. 오늘은 그 항구의 해산물 스튜에 겨울 대구와 붉은대게살을 넣고 구운 빵을 곁들였어요."],
   "burgundy-beef-bourguignon": ["목초지와 포도밭을 한 냄비에 담으면?", "프랑스 부르고뉴에는 샤롤레 소를 키우는 목초지와 와인을 빚는 포도밭이 있어요. 그 둘을 잇는 요리가 소고기를 레드와인에 푹 익히는 뵈프 부르기뇽입니다. 예전에는 농가의 잔칫상에 오르던 스튜가 오늘날엔 가족이 함께 먹는 일상식이 됐죠."],

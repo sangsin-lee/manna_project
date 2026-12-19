@@ -1,11 +1,107 @@
 import type { Recipe } from "./content";
-import { burgundyBeefSources, cioppinoSources, genevaEscaladeSoupSources, hanoiShrimpFritterSources, jiaoziSources } from "./daily-sources";
+import { burgundyBeefSources, cioppinoSources, genevaEscaladeSoupSources, hanoiShrimpFritterSources, jiaoziSources, shippokuSources } from "./daily-sources";
 import { bagnaCaudaSources, beijingLambHotpotSources, oldenburgKaleSources, palermoArancineSources, tongyeongOysterRiceSources, toyamaBuriDaikonSources } from "./daily-sources";
 import { oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { alpineMacaroniSources, barleySoupSources, bavarianDumplingSources, buckwheatGaletteSources, cabbageRollSources, calabacitasSources, chaCaSources, chanchanyakiSources, crabCurrySources, imoniSources, kiritanpoSources, lotusRibSoupSources, normandyChickenSources, onionTartSources, pumpkinRisottoSources, ribollitaSources, shrimpEtouffeeSources } from "./daily-sources";
 
 // Append new dinners here; previous recipe URLs remain available.
 export const dailyRecipes: Recipe[] = [
+  {
+    "slug": "kagawa-winter-shippoku-udon",
+    "title": "가가와식 겨울 채소 싯포쿠 우동",
+    "country": "japan",
+    "category": "main",
+    "experienceStatus": "researched",
+    "summary": "따로 데운 우동면 위에 무와 당근, 유부를 듬뿍 떠 올려요. 투명해진 무를 먼저 한 입 베어 물고, 멸치 국물이 밴 유부로 통통한 면을 감싸 드세요.",
+    "culturalNote": "가가와현에서는 겨울 채소와 유부를 멸치 국물에 끓여 삶은 우동에 건더기째 부어 냅니다. 이곳의 싯포쿠 우동을 제주 월동당근과 시판 냉동 사누키 우동면으로 간편하게 만드는 가정용 레시피예요.",
+    "localTable": {
+      "region": "일본 · 가가와현",
+      "ingredient": "사카이데의 긴토키 당근과 제주의 월동당근",
+      "season": "사카이데는 12월 수확 절정, 제주는 12월부터 이듬해 4월까지 수확",
+      "note": "가가와현 사카이데에서는 선명한 붉은빛의 긴토키 당근을 12월에 한창 거둬요. 싯포쿠 우동에 꼭 이 품종을 쓸 필요는 없어요. 한국에서는 이맘때 출하를 시작하는 제주 월동당근을 써 보세요. 국내산 당근은 봄과 가을에 거둔 것과 저장 물량도 있어 사계절 구할 수 있습니다."
+    },
+    "cookingTime": 30,
+    "servings": 2,
+    "difficulty": "쉬움",
+    "visualLabel": "KAGAWA / SHIPPOKU UDON",
+    "visualCaption": "주홍빛 당근과 세토내해를 닮은 잔물결",
+    "keywords": [
+      "싯포쿠 우동",
+      "사누키 우동",
+      "가가와현",
+      "겨울 무",
+      "제주 당근",
+      "유부",
+      "두부",
+      "しっぽくうどん",
+      "shippoku udon"
+    ],
+    "ingredientGroups": [
+      {
+        "title": "우동 두 그릇과 건더기",
+        "items": [
+          "냉동 사누키 우동면 1봉 → 200g짜리 2개(총 400g)",
+          "무 ¼개 → 껍질 벗겨 160g",
+          "제주 월동당근 1개 → 손질한 것 80g",
+          "무조미 유부 1봉 → 50g",
+          "단단한 두부 1모(300g) → 반 모(150g)",
+          "쪽파 1단 → 2대(약 15g)"
+        ]
+      },
+      {
+        "title": "멸치 국물과 면 데칠 물",
+        "items": [
+          "국물용 마른 멸치 1봉 → 머리와 내장을 떼고 16g",
+          "국간장 1병 → 1큰술(15mL)부터 최대 1½큰술(약 22mL)",
+          "물 → 육수용 900mL, 면 데칠 물 1.5L, 유부에 끼얹을 끓는 물 200mL"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "멸치 국물 우리기",
+        "description": "머리와 내장을 뗀 멸치에 찬물 900mL를 붓고 끓입니다. 끓기 시작하면 중약불로 줄여 뚜껑을 열고 8분 더 우린 뒤 멸치를 건지세요."
+      },
+      {
+        "title": "무와 당근을 같은 두께로 썰기",
+        "description": "국물이 우러나는 동안 무와 당근, 쪽파를 흐르는 물에 씻습니다. 껍질을 벗긴 무와 당근은 길이 3cm, 폭 1cm, 두께 3mm의 납작한 직사각형으로 썰고 쪽파는 송송 썰어요."
+      },
+      {
+        "title": "유부는 길쭉하게, 두부는 도톰하게",
+        "description": "유부를 체에 펼쳐 끓는 물 200mL를 끼얹어 기름기를 덜어요. 한김 식으면 물기를 눌러 짜고 폭 1cm로 썹니다. 두부는 길이 3cm, 두께 1cm로 도톰하게 썰어 두세요."
+      },
+      {
+        "title": "겨울 채소와 유부를 함께 끓이기",
+        "description": "다시 끓인 멸치 국물에 무와 당근, 유부를 함께 넣고 중불에서 6~8분 끓입니다. 무 가장자리가 투명해지고 젓가락이 부드럽게 들어가면 돼요. 그사이 옆 냄비에 면 데칠 물 1.5L를 끓이세요."
+      },
+      {
+        "title": "두부에 간을 들이며 면 데우기",
+        "description": "채소 국물에 두부와 국간장 1큰술을 넣고 약불에서 3분 정도 더 끓입니다. 맛을 보고 싱거우면 간장을 ½큰술까지 조금씩 더하세요. 옆 냄비의 끓는 물에 냉동면을 넣어 포장지에 적힌 시간만큼 익힙니다.",
+        "tip": "면이 풀리기 시작할 때 젓가락으로 가볍게 흔들어 주세요. 얼어 있는 면을 억지로 떼면 짧게 끊어져요."
+      },
+      {
+        "title": "면 위에 건더기째 한 국자",
+        "description": "뜨거운 면을 체에 건져 물기를 충분히 털고 두 그릇에 나눕니다. 무와 당근, 유부, 두부를 먼저 한 국자씩 얹고 남은 국물을 고루 부어요. 쪽파를 흩뿌려 면이 탱탱할 때 바로 드세요."
+      }
+    ],
+    "substitutions": [
+      "제주 월동당근 대신 보통 당근 80g을 써도 좋습니다. 무조미 유부가 없으면 두부를 100g 더 넣으세요.",
+      "멸치 대신 무염 멸치 다시팩을 쓰면 물 900mL에 맞춰 포장에 적힌 개수와 우리는 시간을 따르세요. 냉장 우동면도 같은 중량으로 준비해 제품 조리법대로 익혀요."
+    ],
+    "tips": [
+      "유부초밥용으로 달게 조린 유부는 국물 맛을 크게 바꿔요. 장을 볼 때 우동이나 전골에 쓰는 무조미 유부를 고르세요.",
+      "남길 국물은 면을 넣기 전에 건더기와 함께 얕은 용기에 나눠 담고 조리 후 2시간 안에 냉장하세요. 주위 온도가 32°C를 넘으면 1시간 이내입니다. 다시 먹을 때는 건더기 중심까지 74°C 이상으로 데우세요."
+    ],
+    "publishedAt": "2026-12-19",
+    "relatedStorySlugs": [],
+    "sources": shippokuSources,
+    "palette": {
+      "from": "#fff0d6",
+      "mid": "#efae65",
+      "to": "#b84d32",
+      "ink": "#233653"
+    }
+  },
   {
     "slug": "shandong-winter-cabbage-jiaozi",
     "title": "산둥식 배추 돼지고기 물만두",

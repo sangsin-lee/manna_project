@@ -1,5 +1,5 @@
 import type { Recipe, SourceLink } from "./content";
-import { burgundyBeefSources, cioppinoSources, hanoiShrimpFritterSources, jiaoziSources } from "./daily-sources";
+import { burgundyBeefSources, cioppinoSources, hanoiShrimpFritterSources, jiaoziSources, shippokuSources } from "./daily-sources";
 import { hanjeongseonSources } from "./hanjeongseon-sources";
 import { genevaEscaladeSoupSources, toyamaBuriDaikonSources, palermoArancineSources, beijingLambHotpotSources, tongyeongOysterRiceSources, oldenburgKaleSources, bagnaCaudaSources, oyakiSources, clamChowderSources, radishCakeSources, papetSources, broccoliPastaSources, riceSteamedPorkSources } from "./daily-sources";
 import { usMexicanSources } from "./us-mexican-sources";
@@ -55,6 +55,12 @@ const references = {
 // Every published recipe has an individually written opening. A new recipe can
 // still render its existing culturalNote until its sourced narrative is added.
 export const recipeNarratives: Record<string, RecipeNarrative> = {
+  "kagawa-winter-shippoku-udon": narrative(
+    ["에도 시대 병풍 속 우동 가게", "가가와현의 옛 사누키 땅에는 비가 적어 밀이 잘 자랐고, 앞바다의 이부키섬 일대에서는 국물을 낼 멸치가 많이 잡혔습니다. 에도 시대에 그린 곤피라 축제 병풍에도 우동 가게가 보여요. 당시 우동이 얼마나 친숙했는지 짐작할 수 있지만, 싯포쿠 우동을 처음 만든 시기는 분명하지 않습니다."],
+    ["한 해의 마지막 날에도 우동 한 그릇", "가가와에서는 겨울 손님을 맞을 때 무와 당근을 넉넉히 썰고 유부와 함께 끓여 우동 위에 얹어 내곤 합니다. 섣달그믐이면 해를 넘기며 먹는 메밀국수 대신 이 싯포쿠 우동을 차리는 집도 있어요. 식당에서 겨울 한정 메뉴로 만날 수 있는 이유도 이맘때 나는 채소에 있습니다."],
+    ["같은 국물을 품은 유부와 두부", "얇게 썬 무를 깨물면 달큰한 즙이 배어 나와요. 곁에 있는 유부를 살짝 누르면 구멍마다 머금었던 멸치 국물이 퍼지고, 도톰한 두부는 혀끝에서 부드럽게 부서집니다. 유부 한 조각으로 매끈한 면을 감싸면 사누키 우동의 탄력이 한층 또렷해져요."],
+    shippokuSources,
+  ),
   "shandong-winter-cabbage-jiaozi": narrative(
     ["당나라 무덤에서 나온 만두 한 그릇", "1960년대에 중국 투루판의 당나라 무덤을 발굴하던 사람들이 나무 그릇 하나를 발견했습니다. 그 안에는 오늘날 우리가 빚는 만두와 모양이 비슷한 음식이 담겨 있었어요. 당시 만두의 생김새를 짐작할 수 있지만, 그 안에 오늘과 같은 배추소를 넣었는지는 알 수 없습니다."],
     ["같은 산둥에서도 동지 만두는 제각각", "산둥 중부에서는 서리 맞아 달큰해진 배추를 돼지고기와 섞어 동지 만두를 빚습니다. 북부에서는 부추와 달걀을, 자오둥의 어촌에서는 잘게 다진 삼치와 삼겹살을 넣기도 해요. 만두 하나를 갈라 보면 그 집 가까이에 밭이 있었는지, 바다가 있었는지 상상하게 됩니다."],

@@ -2683,6 +2683,53 @@
         "시판 만두피로 24개",
         "냉동 만두피 해동 시간 별도"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "recipeSlug": "kagawa-winter-shippoku-udon",
+      "title": "가가와식 겨울 채소 싯포쿠 우동",
+      "canonicalDish": "싯포쿠 우동",
+      "aliases": [
+        "싯포쿠우동",
+        "시포쿠 우동",
+        "십포쿠 우동",
+        "사누키 싯포쿠 우동",
+        "가가와 겨울 채소 우동",
+        "しっぽくうどん",
+        "讃岐しっぽくうどん",
+        "Shippoku udon",
+        "Sanuki shippoku udon"
+      ],
+      "keyIngredients": [
+        "사누키 우동면",
+        "무",
+        "당근",
+        "무조미 유부",
+        "두부",
+        "국물용 멸치",
+        "쪽파"
+      ],
+      "method": "무와 당근, 유부를 멸치 육수에 함께 익혀 두부와 간장을 더한다. 다른 냄비에서 데운 사누키 우동면을 그릇에 담고 건더기째 국물을 붓는다.",
+      "selectionReason": "제주 월동당근이 나오기 시작하는 12월, 무와 당근을 같이 끓이면 멸치 국물에 단맛이 우러나요. 국물을 품은 유부와 도톰한 우동면을 한입에 즐겨 보세요.",
+      "videoIdea": "하얀 무와 주황빛 당근을 나란히 써는 모습으로 시작하세요. 흰 면 위로 건더기 가득한 국물을 한 국자 붓고, 유부를 면발과 함께 들어 국물이 떨어지는 순간을 담아 보세요.",
+      "duplicateReview": "괴산 배추 들깨칼국수는 배추와 버섯이 든 들깨 국물에 면을 넣어 익힌다. 야마가타식 이모니는 토란과 소고기를 끓이고 도야마 부리다이콘은 방어와 무를 조린다. 싯포쿠 우동은 무·당근·유부를 함께 끓인 맑은 멸치 국물을 따로 익힌 굵은 면에 붓는다. 기존 전골의 사리나 오코노미야키의 대체 면과도 다르다.",
+      "research": {
+        "checkedAt": "2026-12-19",
+        "seasonalNote": "가가와현 사카이데에서는 붉은 긴토키 당근 수확이 12월에 절정이다. 한국에서는 12월부터 이듬해 4월까지 수확·출하하는 제주 월동당근을 활용한다. 다른 작형과 저장 출하로 국내 당근은 연중 유통된다. 미국 레스토랑협회의 2026년 전망에서 간편한 면에 개성 있는 맛을 더하는 흐름을 참고해 시판 우동면에 직접 끓인 겨울 채소 국물을 곁들였다.",
+        "sources": [
+          "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/sippoku_udon_kagawa.html",
+          "https://www.pref.kagawa.lg.jp/chusannokai/chusannokai/260115kintokininjin.html",
+          "https://agri.jeju.go.kr/agri/communication/hardship.htm?act=view&no=1&page=15&seq=57586",
+          "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2023/08/report_22_eco_02.pdf#page=2",
+          "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+          "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+          "https://restaurant.org/education-and-resources/resource-library/what-foods-will-be-hot-in-2026-healthy-and-spicy-top-list"
+        ]
+      },
+      "preparationLabels": [
+        "시판 사누키 우동면 사용",
+        "면과 국물은 따로 끓이기"
+      ]
     }
   ]
 }

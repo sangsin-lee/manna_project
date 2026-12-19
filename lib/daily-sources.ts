@@ -1,6 +1,16 @@
 import type { SourceLink } from "./content";
 import { gyeongnamSources } from "./gyeongnam-sources";
 
+export const shippokuSources: SourceLink[] = [
+  { label: "일본 농림수산성 — 가가와현 싯포쿠 우동의 조리법과 사누키의 우동 문화", url: "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/sippoku_udon_kagawa.html" },
+  { label: "가가와현 — 사카이데의 긴토키 당근과 12월 수확 절정기", url: "https://www.pref.kagawa.lg.jp/chusannokai/chusannokai/260115kintokininjin.html" },
+  { label: "제주특별자치도 농업기술원 — 제주 월동 무·당근의 수확과 저장 출하", url: "https://agri.jeju.go.kr/agri/communication/hardship.htm?act=view&no=1&page=15&seq=57586" },
+  { label: "경기도농업기술원 — 당근의 작형과 연중 출하 (2022년 시험연구보고서 711쪽)", url: "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2023/08/report_22_eco_02.pdf#page=2" },
+  { label: "미국 FoodSafety.gov — 채소 세척과 남은 음식의 냉장 보관", url: "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety" },
+  { label: "미국 FoodSafety.gov — 남은 음식의 재가열 온도", url: "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" },
+  { label: "미국 레스토랑협회 — 2026년 음식 전망과 간편한 면 요리의 응용", url: "https://restaurant.org/education-and-resources/resource-library/what-foods-will-be-hot-in-2026-healthy-and-spicy-top-list" },
+];
+
 export const jiaoziSources: SourceLink[] = [
   { label: "산둥선전망 — 산둥 중부의 배추 돼지고기 만두와 동지 풍습", url: "https://www.sdxc.gov.cn/sy/xcdt/202512/t20251221_17204914.htm" },
   { label: "상하이시 농업농촌위원회 — 산둥 자오저우 배추의 수확기와 지리적 표시", url: "https://nyncw.sh.gov.cn/xyyw/20251205/d34bf03b0abc498d86cfa67dabe59961.html" },
